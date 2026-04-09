@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanjay Travel Hub – Smart AI Travel Booking</title>
+    <meta name="description"
+        content="Book buses, trains, flights & ships with AI-powered smart recommendations. Sanjay Travel Hub - Your one-stop travel booking platform.">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <script src="shared-theme.js"></script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main dark:text-white min-h-screen">
+
+    <!-- Dynamic Navbar (injected by JS) -->
+    <div id="navbar-container"></div>
+
+    <!-- Hero Section -->
+    <section
+        class="relative bg-gradient-to-br from-[#0e9bc9] via-[#0b7da3] to-[#101d22] text-white py-20 sm:py-28 md:py-36 overflow-hidden">
+        <!-- Decorative blobs -->
+        <div class="absolute top-10 left-10 w-72 h-72 bg-primary/20 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl">
+        </div>
+
+        <div class="container mx-auto px-4 sm:px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center space-y-6 sth-slide-up">
+                <div
+                    class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-5 py-2 text-sm font-medium">
+                    <span class="material-symbols-outlined text-lg">auto_awesome</span>
+                    AI-Powered Travel Planning
+                </div>
+                <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight tracking-tight">Your
+                    Journey<br>Starts Here ✈️</h2>
+                <p class="text-lg sm:text-xl md:text-2xl opacity-90 leading-relaxed max-w-2xl mx-auto">Book Buses,
+                    Trains, Flights & Ships with AI-Powered Smart Recommendations</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
+                    <a href="/search"
+                        class="sth-btn bg-white text-[#0e9bc9] px-8 py-4 rounded-xl font-bold shadow-xl w-full sm:w-auto text-center text-base sm:text-lg flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined">search</span>Search Now
+                    </a>
+                    <a href="/ai-assistant"
+                        class="sth-btn bg-transparent border-2 border-white/60 text-white px-8 py-4 rounded-xl font-bold hover:bg-white hover:text-[#0e9bc9] transition w-full sm:w-auto text-center text-base sm:text-lg flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined">smart_toy</span>Try AI Assistant
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Search Section -->
+    <section class="container mx-auto px-4 sm:px-6 -mt-16 relative z-10 mb-20">
+        <div
+            class="bg-surface-light dark:bg-surface-dark rounded-2xl shadow-2xl p-8 sm:p-10 lg:p-12 border border-border-light dark:border-border-dark">
+            <div class="flex flex-wrap gap-2 sm:gap-3 mb-8">
+                <button type="button" data-transport="bus"
+                    class="transport-btn px-5 sm:px-6 py-2.5 bg-primary text-white rounded-lg font-semibold hover:bg-primaryDark transition text-sm sm:text-base flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">directions_bus</span>Bus
+                </button>
+                <button type="button" data-transport="train"
+                    class="transport-btn px-5 sm:px-6 py-2.5 bg-background-light dark:bg-background-dark text-text-main dark:text-white rounded-lg font-semibold hover:bg-border-light dark:hover:bg-border-dark transition text-sm sm:text-base flex items-center gap-2 border border-border-light dark:border-border-dark">
+                    <span class="material-symbols-outlined text-lg">train</span>Train
+                </button>
+                <button type="button" data-transport="flight"
+                    class="transport-btn px-5 sm:px-6 py-2.5 bg-background-light dark:bg-background-dark text-text-main dark:text-white rounded-lg font-semibold hover:bg-border-light dark:hover:bg-border-dark transition text-sm sm:text-base flex items-center gap-2 border border-border-light dark:border-border-dark">
+                    <span class="material-symbols-outlined text-lg">flight</span>Flight
+                </button>
+                <button type="button" data-transport="ship"
+                    class="transport-btn px-5 sm:px-6 py-2.5 bg-background-light dark:bg-background-dark text-text-main dark:text-white rounded-lg font-semibold hover:bg-border-light dark:hover:bg-border-dark transition text-sm sm:text-base flex items-center gap-2 border border-border-light dark:border-border-dark">
+                    <span class="material-symbols-outlined text-lg">sailing</span>Ship
+                </button>
+            </div>
+
+            <form id="search-form" class="space-y-4">
+                <input type="hidden" id="transport-type" name="type" value="bus">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-text-main dark:text-white mb-2">From</label>
+                        <input type="text" id="from-location" name="from" placeholder="e.g. Mumbai"
+                            class="w-full px-4 py-3 border-2 border-border-light dark:border-border-dark rounded-lg bg-surface-light dark:bg-background-dark text-text-main dark:text-white focus:border-primary focus:outline-none transition text-sm"
+                            required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-text-main dark:text-white mb-2">To</label>
+                        <input type="text" id="to-location" name="to" placeholder="e.g. Delhi"
+                            class="w-full px-4 py-3 border-2 border-border-light dark:border-border-dark rounded-lg bg-surface-light dark:bg-background-dark text-text-main dark:text-white focus:border-primary focus:outline-none transition text-sm"
+                            required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-text-main dark:text-white mb-2">Date</label>
+                        <input type="date" id="travel-date" name="date"
+                            class="w-full px-4 py-3 border-2 border-border-light dark:border-border-dark rounded-lg bg-surface-light dark:bg-background-dark text-text-main dark:text-white focus:border-primary focus:outline-none transition text-sm"
+                            required>
+                    </div>
+                    <div>
+                        <label
+                            class="block text-sm font-semibold text-text-main dark:text-white mb-2">Passengers</label>
+                        <input type="number" id="passengers" name="passengers" value="1" min="1" max="50"
+                            class="w-full px-4 py-3 border-2 border-border-light dark:border-border-dark rounded-lg bg-surface-light dark:bg-background-dark text-text-main dark:text-white focus:border-primary focus:outline-none transition text-sm">
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <button type="submit" id="search-btn"
+                        class="sth-btn flex-1 bg-primary text-white py-3.5 rounded-lg font-bold hover:bg-primaryDark transition shadow-lg text-base flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined">search</span>Search Tickets
+                    </button>
+                    <button type="button" onclick="clearSearchForm()"
+                        class="bg-background-light dark:bg-background-dark text-text-main dark:text-white px-6 py-3.5 rounded-lg font-bold hover:bg-border-light dark:hover:bg-border-dark transition text-base border border-border-light dark:border-border-dark">
+                        <span class="material-symbols-outlined text-lg">refresh</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 sm:py-24 bg-surface-light dark:bg-surface-dark">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-3xl sm:text-4xl md:text-5xl font-bold text-text-main dark:text-white mb-4">Our Services
+                </h3>
+                <p class="text-text-muted text-lg max-w-2xl mx-auto">Comprehensive travel solutions powered by AI
+                    technology</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div
+                    class="bg-background-light dark:bg-background-dark p-8 rounded-xl border border-border-light dark:border-border-dark hover:shadow-xl transition group hover:border-primary/30">
+                    <div
+                        class="bg-primary/10 w-14 h-14 rounded-xl flex items-center justify-center mb-5 group-hover:bg-primary/20 transition">
+                        <span class="material-symbols-outlined text-primary text-2xl">psychology</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-text-main dark:text-white mb-2">AI Recommendations</h4>
+                    <p class="text-text-muted text-sm leading-relaxed">Smart suggestions based on your preferences and
+                        travel history</p>
+                </div>
+                <div
+                    class="bg-background-light dark:bg-background-dark p-8 rounded-xl border border-border-light dark:border-border-dark hover:shadow-xl transition group hover:border-green-500/30">
+                    <div
+                        class="bg-green-500/10 w-14 h-14 rounded-xl flex items-center justify-center mb-5 group-hover:bg-green-500/20 transition">
+                        <span class="material-symbols-outlined text-green-500 text-2xl">confirmation_number</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-text-main dark:text-white mb-2">Multi-Mode Booking</h4>
+                    <p class="text-text-muted text-sm leading-relaxed">Book buses, trains, flights, and ships all in one
+                        place</p>
+                </div>
+                <div
+                    class="bg-background-light dark:bg-background-dark p-8 rounded-xl border border-border-light dark:border-border-dark hover:shadow-xl transition group hover:border-purple-500/30">
+                    <div
+                        class="bg-purple-500/10 w-14 h-14 rounded-xl flex items-center justify-center mb-5 group-hover:bg-purple-500/20 transition">
+                        <span class="material-symbols-outlined text-purple-500 text-2xl">shield</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-text-main dark:text-white mb-2">Secure Payment</h4>
+                    <p class="text-text-muted text-sm leading-relaxed">Safe, encrypted transactions with multiple
+                        payment options</p>
+                </div>
+                <div
+                    class="bg-background-light dark:bg-background-dark p-8 rounded-xl border border-border-light dark:border-border-dark hover:shadow-xl transition group hover:border-orange-500/30">
+                    <div
+                        class="bg-orange-500/10 w-14 h-14 rounded-xl flex items-center justify-center mb-5 group-hover:bg-orange-500/20 transition">
+                        <span class="material-symbols-outlined text-orange-500 text-2xl">support_agent</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-text-main dark:text-white mb-2">24/7 Support</h4>
+                    <p class="text-text-muted text-sm leading-relaxed">Round-the-clock AI-powered assistance for all
+                        your queries</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Routes Section -->
+    <section class="bg-background-light dark:bg-background-dark py-20 sm:py-24">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-3xl sm:text-4xl md:text-5xl font-bold text-text-main dark:text-white mb-4">Popular
+                    Routes</h3>
+                <p class="text-text-muted text-lg max-w-2xl mx-auto">Trending destinations this season</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <a href="/search?from=Mumbai&to=Delhi"
+                    class="bg-surface-light dark:bg-surface-dark rounded-xl overflow-hidden border border-border-light dark:border-border-dark hover:shadow-xl transition group hover:-translate-y-1">
+                    <div
+                        class="h-48 bg-gradient-to-br from-primary/80 to-primaryDark flex items-center justify-center overflow-hidden">
+                        <span
+                            class="material-symbols-outlined text-white text-6xl group-hover:scale-110 transition duration-300">location_city</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-text-main dark:text-white mb-2">Mumbai → Delhi</h4>
+                        <p class="text-primary font-bold mb-3">Starting from ₹1,299</p>
+                        <div class="flex items-center gap-3 text-sm text-text-muted">
+                            <span class="flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">flight</span>Flight</span>
+                            <span class="flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">train</span>Train</span>
+                            <span class="flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">directions_bus</span>Bus</span>
+                        </div>
+                    </div>
+                </a>
+                <a href="/search?from=Delhi&to=Goa"
+                    class="bg-surface-light dark:bg-surface-dark rounded-xl overflow-hidden border border-border-light dark:border-border-dark hover:shadow-xl transition group hover:-translate-y-1">
+                    <div
+                        class="h-48 bg-gradient-to-br from-green-500/80 to-green-700 flex items-center justify-center overflow-hidden">
+                        <span
+                            class="material-symbols-outlined text-white text-6xl group-hover:scale-110 transition duration-300">beach_access</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-text-main dark:text-white mb-2">Delhi → Goa</h4>
+                        <p class="text-green-500 font-bold mb-3">Starting from ₹2,499</p>
+                        <div class="flex items-center gap-3 text-sm text-text-muted">
+                            <span class="flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">flight</span>Flight</span>
+                            <span class="flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">train</span>Train</span>
+                            <span class="flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">sailing</span>Ship</span>
+                        </div>
+                    </div>
+                </a>
+                <a href="/search?from=Bangalore&to=Mumbai"
+                    class="bg-surface-light dark:bg-surface-dark rounded-xl overflow-hidden border border-border-light dark:border-border-dark hover:shadow-xl transition group hover:-translate-y-1">
+                    <div
+                        class="h-48 bg-gradient-to-br from-purple-500/80 to-purple-700 flex items-center justify-center overflow-hidden">
+                        <span
+                            class="material-symbols-outlined text-white text-6xl group-hover:scale-110 transition duration-300">apartment</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-text-main dark:text-white mb-2">Bangalore → Mumbai</h4>
+                        <p class="text-purple-500 font-bold mb-3">Starting from ₹999</p>
+                        <div class="flex items-center gap-3 text-sm text-text-muted">
+                            <span class="flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">flight</span>Flight</span>
+                            <span class="flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">directions_bus</span>Bus</span>
+                            <span class="flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">train</span>Train</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="text-center">
+                <a href="/search"
+                    class="sth-btn inline-flex items-center gap-2 bg-primary text-white px-10 py-4 rounded-xl font-bold shadow-lg shadow-primary/20 text-base">
+                    View All Routes <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Assistant CTA -->
+    <section class="container mx-auto px-4 sm:px-6 py-20 sm:py-24">
+        <div
+            class="bg-gradient-to-br from-[#0e9bc9] to-[#101d22] rounded-2xl p-10 sm:p-14 lg:p-16 text-white shadow-2xl border border-primary/20 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl"></div>
+            <div class="max-w-3xl mx-auto text-center space-y-6 relative z-10">
+                <span class="material-symbols-outlined text-7xl block">smart_toy</span>
+                <h3 class="text-3xl sm:text-4xl md:text-5xl font-bold">Meet Your AI Travel Assistant</h3>
+                <p class="text-lg sm:text-xl opacity-90 leading-relaxed max-w-2xl mx-auto">Get personalized
+                    recommendations, instant answers, and smart travel planning assistance</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+                    <a href="/ai-assistant"
+                        class="sth-btn bg-white text-[#0e9bc9] px-10 py-4 rounded-xl font-bold shadow-lg text-base sm:text-lg flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined">chat</span>Chat with AI
+                    </a>
+                    <a href="/trip-planner"
+                        class="sth-btn bg-transparent border-2 border-white/60 text-white px-10 py-4 rounded-xl font-bold hover:bg-white hover:text-[#0e9bc9] transition text-base sm:text-lg flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined">route</span>Plan Smart Trip
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="bg-surface-light dark:bg-surface-dark py-20 sm:py-24">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-3xl sm:text-4xl font-bold text-text-main dark:text-white mb-4">What Our Users Say</h3>
+                <p class="text-text-muted text-lg max-w-2xl mx-auto">Trusted by thousands of travelers</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div
+                    class="bg-background-light dark:bg-background-dark p-8 rounded-xl border border-border-light dark:border-border-dark hover:shadow-lg transition">
+                    <div class="flex items-start mb-4">
+                        <div
+                            class="bg-primary/10 w-12 h-12 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                            <span class="text-primary font-bold">RS</span>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-text-main dark:text-white">Rahul Sharma</h5>
+                            <div class="text-yellow-400 text-sm">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="text-text-muted text-sm leading-relaxed">"The AI assistant helped me find the best travel
+                        options within my budget. Highly recommended!"</p>
+                </div>
+                <div
+                    class="bg-background-light dark:bg-background-dark p-8 rounded-xl border border-border-light dark:border-border-dark hover:shadow-lg transition">
+                    <div class="flex items-start mb-4">
+                        <div
+                            class="bg-green-500/10 w-12 h-12 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                            <span class="text-green-500 font-bold">PP</span>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-text-main dark:text-white">Priya Patel</h5>
+                            <div class="text-yellow-400 text-sm">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="text-text-muted text-sm leading-relaxed">"Booking multiple transport modes in one place is
+                        so convenient. Saved me so much time!"</p>
+                </div>
+                <div
+                    class="bg-background-light dark:bg-background-dark p-8 rounded-xl border border-border-light dark:border-border-dark hover:shadow-lg transition">
+                    <div class="flex items-start mb-4">
+                        <div
+                            class="bg-purple-500/10 w-12 h-12 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                            <span class="text-purple-500 font-bold">AK</span>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-text-main dark:text-white">Amit Kumar</h5>
+                            <div class="text-yellow-400 text-sm">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="text-text-muted text-sm leading-relaxed">"Excellent platform with great customer support.
+                        The payment process is secure and hassle-free."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 sm:py-24 bg-background-light dark:bg-background-dark">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-3xl sm:text-4xl font-bold text-text-main dark:text-white mb-4">Contact Us</h3>
+                <p class="text-text-muted text-lg max-w-2xl mx-auto">We'd love to hear from you</p>
+            </div>
+            <div
+                class="max-w-5xl mx-auto bg-surface-light dark:bg-surface-dark rounded-2xl overflow-hidden md:flex border border-border-light dark:border-border-dark shadow-lg">
+                <div class="md:w-2/5 bg-gradient-to-br from-[#0e9bc9] to-[#101d22] text-white p-8 md:p-10">
+                    <h4 class="text-2xl font-bold mb-6">Get in Touch</h4>
+                    <p class="mb-8 opacity-90 text-base">Reach us through any of these channels</p>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <span class="material-symbols-outlined text-xl flex-shrink-0 mt-0.5">mail</span>
+                            <div>
+                                <h5 class="font-bold text-sm uppercase opacity-70 mb-1">Email</h5>
+                                <p class="text-lg">support@sanjaytravelhub.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <span class="material-symbols-outlined text-xl flex-shrink-0 mt-0.5">call</span>
+                            <div>
+                                <h5 class="font-bold text-sm uppercase opacity-70 mb-1">Phone</h5>
+                                <p class="text-lg">+91 98765 43210</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <span class="material-symbols-outlined text-xl flex-shrink-0 mt-0.5">location_on</span>
+                            <div>
+                                <h5 class="font-bold text-sm uppercase opacity-70 mb-1">Address</h5>
+                                <p class="text-base">123 Travel Street<br>Mumbai, India 400001</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-3/5 p-8 md:p-10">
+                    <h4 class="text-2xl font-bold text-text-main dark:text-white mb-6">Send us a Message</h4>
+                    <form id="contact-form" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label
+                                    class="block text-sm font-semibold text-text-main dark:text-white mb-2">Name</label>
+                                <input type="text" placeholder="John Doe" required
+                                    class="w-full px-4 py-3 border-2 border-border-light dark:border-border-dark rounded-lg bg-surface-light dark:bg-background-dark text-text-main dark:text-white focus:border-primary focus:outline-none transition">
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-sm font-semibold text-text-main dark:text-white mb-2">Email</label>
+                                <input type="email" placeholder="john@example.com" required
+                                    class="w-full px-4 py-3 border-2 border-border-light dark:border-border-dark rounded-lg bg-surface-light dark:bg-background-dark text-text-main dark:text-white focus:border-primary focus:outline-none transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label
+                                class="block text-sm font-semibold text-text-main dark:text-white mb-2">Subject</label>
+                            <select
+                                class="w-full px-4 py-3 border-2 border-border-light dark:border-border-dark rounded-lg bg-surface-light dark:bg-background-dark text-text-main dark:text-white focus:border-primary focus:outline-none transition">
+                                <option>General Inquiry</option>
+                                <option>Booking Issue</option>
+                                <option>Feedback</option>
+                                <option>Partnership</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label
+                                class="block text-sm font-semibold text-text-main dark:text-white mb-2">Message</label>
+                            <textarea rows="4" placeholder="How can we help you?" required
+                                class="w-full px-4 py-3 border-2 border-border-light dark:border-border-dark rounded-lg bg-surface-light dark:bg-background-dark text-text-main dark:text-white focus:border-primary focus:outline-none transition resize-none"></textarea>
+                        </div>
+                        <button type="submit"
+                            class="sth-btn w-full bg-primary text-white py-4 rounded-lg font-bold hover:bg-primaryDark transition shadow-lg text-base flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined">send</span>Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0d181b] text-gray-300 py-16 sm:py-20 border-t border-border-dark">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <div>
+                    <a href="/" class="flex items-center space-x-2 mb-5 hover:opacity-80 transition">
+                        <span class="material-symbols-outlined text-primary text-2xl">travel_explore</span>
+                        <h4 class="text-lg font-bold text-white">Sanjay Travel Hub</h4>
+                    </a>
+                    <p class="text-sm mb-6 leading-relaxed text-gray-400">Your one-stop solution for all travel booking
+                        needs with AI-powered recommendations.</p>
+                </div>
+                <div>
+                    <h5 class="text-lg font-bold text-white mb-6">Quick Links</h5>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="/" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="/search" class="text-gray-400 hover:text-white transition">Search Trips</a></li>
+                        <li><a href="/ai-assistant" class="text-gray-400 hover:text-white transition">AI Assistant</a>
+                        </li>
+                        <li><a href="/auth" class="text-gray-400 hover:text-white transition">Login / Sign Up</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-lg font-bold text-white mb-6">Services</h5>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="/search?type=bus" class="text-gray-400 hover:text-white transition">Bus Booking</a>
+                        </li>
+                        <li><a href="/search?type=train" class="text-gray-400 hover:text-white transition">Train
+                                Booking</a></li>
+                        <li><a href="/search?type=flight" class="text-gray-400 hover:text-white transition">Flight
+                                Booking</a></li>
+                        <li><a href="/search?type=ship" class="text-gray-400 hover:text-white transition">Ship
+                                Booking</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-lg font-bold text-white mb-6">Contact Info</h5>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start"><span
+                                class="material-symbols-outlined text-primary text-sm mr-2 mt-0.5">location_on</span><span>123
+                                Travel Street, Mumbai, India</span></li>
+                        <li class="flex items-center"><span
+                                class="material-symbols-outlined text-primary text-sm mr-2">call</span><span>+91 98765
+                                43210</span></li>
+                        <li class="flex items-center"><span
+                                class="material-symbols-outlined text-primary text-sm mr-2">mail</span><a
+                                href="mailto:support@sanjaytravelhub.com"
+                                class="text-gray-400 hover:text-white transition">support@sanjaytravelhub.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-500">
+                <p>&copy; 2026 Sanjay Travel Hub. All rights reserved. | <a href="#"
+                        class="hover:text-white transition">Privacy Policy</a> | <a href="#"
+                        class="hover:text-white transition">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating AI Button -->
+    <a href="/ai-assistant"
+        class="fixed bottom-8 right-8 bg-primary text-white w-14 h-14 rounded-full shadow-2xl hover:bg-primaryDark transition flex items-center justify-center z-40 border-4 border-surface-light dark:border-surface-dark hover:scale-110 transform duration-200"
+        title="Chat with AI">
+        <span class="material-symbols-outlined text-2xl">smart_toy</span>
+    </a>
+
+    <script>
+        // Inject unified navbar
+        document.getElementById('navbar-container').innerHTML = NavRenderer.render('home');
+
+        // Transport button switching
+        const transportBtns = document.querySelectorAll('.transport-btn');
+        const transportInput = document.getElementById('transport-type');
+        transportBtns.forEach(btn => {
+            btn.addEventListener('click', function () {
+                transportBtns.forEach(b => {
+                    b.className = 'transport-btn px-5 sm:px-6 py-2.5 bg-background-light dark:bg-background-dark text-text-main dark:text-white rounded-lg font-semibold hover:bg-border-light dark:hover:bg-border-dark transition text-sm sm:text-base flex items-center gap-2 border border-border-light dark:border-border-dark';
+                });
+                this.className = 'transport-btn px-5 sm:px-6 py-2.5 bg-primary text-white rounded-lg font-semibold hover:bg-primaryDark transition text-sm sm:text-base flex items-center gap-2';
+                transportInput.value = this.dataset.transport;
+            });
+        });
+
+        // Set min date to today
+        const dateInput = document.getElementById('travel-date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        // Search form submission
+        document.getElementById('search-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const from = document.getElementById('from-location').value.trim();
+            const to = document.getElementById('to-location').value.trim();
+            const date = document.getElementById('travel-date').value;
+            const passengers = document.getElementById('passengers').value;
+            const type = transportInput.value;
+
+            if (!from) { ToastManager.show('Please enter origin location', 'error'); return; }
+            if (!to) { ToastManager.show('Please enter destination', 'error'); return; }
+            if (from.toLowerCase() === to.toLowerCase()) { ToastManager.show('Origin and destination cannot be the same', 'error'); return; }
+            if (!date) { ToastManager.show('Please select a travel date', 'error'); return; }
+
+            // Save search data
+            BookingManager.saveSearch({ from, to, date, passengers, type });
+
+            // Navigate to search results
+            const params = new URLSearchParams({ from, to, date, passengers, type });
+            LoadingManager.show(document.getElementById('search-btn'), 'Searching...');
+            setTimeout(() => { window.location.href = `/search?${params.toString()}`; }, 600);
+        });
+
+        function clearSearchForm() {
+            document.getElementById('search-form').reset();
+            transportInput.value = 'bus';
+            transportBtns.forEach((b, i) => {
+                if (i === 0) {
+                    b.className = 'transport-btn px-5 sm:px-6 py-2.5 bg-primary text-white rounded-lg font-semibold hover:bg-primaryDark transition text-sm sm:text-base flex items-center gap-2';
+                } else {
+                    b.className = 'transport-btn px-5 sm:px-6 py-2.5 bg-background-light dark:bg-background-dark text-text-main dark:text-white rounded-lg font-semibold hover:bg-border-light dark:hover:bg-border-dark transition text-sm sm:text-base flex items-center gap-2 border border-border-light dark:border-border-dark';
+                }
+            });
+            ToastManager.show('Form cleared!', 'success', 2000);
+        }
+
+        // Contact form
+        document.getElementById('contact-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            ToastManager.show('Thank you! Your message has been sent. 📧', 'success');
+            this.reset();
+        });
+
+        console.log('🏠 Sanjay Travel Hub - Home Page v3.0 loaded');
+    </script>
+</body>
+
+</html>

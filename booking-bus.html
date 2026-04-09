@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Booking | Sanjay Travel Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; }
+        .bus-seat { width: 40px; height: 40px; margin: 4px; border: 2px solid #ddd; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; transition: all 0.3s; }
+        .bus-seat.sleeper { width: 60px; height: 32px; border-radius: 8px; font-size: 11px; }
+        .deck-title { font-weight: bold; color: #1f2937; margin: 12px 0 8px; display: flex; align-items: center; gap: 8px; }
+        .bus-seat.available { background-color: #e8f4f8; border-color: #06b6d4; }
+        .bus-seat.available:hover { background-color: #06b6d4; color: white; }
+        .bus-seat.selected { background-color: #06b6d4; color: white; border-color: #0891b2; }
+        .bus-seat.occupied { background-color: #d1d5db; cursor: not-allowed; }
+        .bus-seat.ladies { background-color: #fce7f3; border-color: #ec4899; }
+        .bus-seat.ladies.selected { background-color: #ec4899; color: white; }
+        .bus-layout { background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%); padding: 20px; border-radius: 12px; border: 2px solid #e5e7eb; }
+        .bus-driver { text-align: center; margin-bottom: 20px; font-size: 24px; font-weight: bold; }
+        .bus-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+        .seat-label { width: 30px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #666; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50 border-b-4 border-orange-600">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center space-x-3 hover:opacity-80 transition">
+                    <i class="fas fa-plane-departure text-3xl text-blue-600"></i>
+                    <h1 class="text-2xl font-bold text-gray-900">Sanjay Travel Hub</h1>
+                </a>
+                <a href="search_results_&_filters.html" class="text-gray-700 hover:text-blue-600 transition font-medium">
+                    <i class="fas fa-arrow-left mr-2"></i>Back to Search
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container mx-auto px-4 py-12">
+        <!-- Trip Summary -->
+        <div class="max-w-6xl mx-auto mb-8">
+            <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-orange-500">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-4xl text-orange-500"><i class="fas fa-bus"></i></div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-900" id="operator">Bus Operator</h2>
+                            <p class="text-sm text-gray-600" id="category">Category</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center">
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-gray-900"><span id="departure">--:--</span> → <span id="arrival">--:--</span></p>
+                            <p class="text-sm text-gray-600 mt-2" id="duration">Duration</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end justify-between">
+                        <div>
+                            <p class="text-3xl font-bold text-orange-600">₹<span id="basePrice">0</span></p>
+                            <p class="text-xs text-gray-600 text-right">per seat</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-yellow-400"><i class="fas fa-star"></i></span>
+                            <span class="font-bold text-gray-900" id="rating">0</span>
+                            <span class="text-gray-600" id="reviews">(0)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Bus Seat Layout Section -->
+            <div class="lg:col-span-2">
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Select Your Seats</h2>
+                    
+                    <!-- Bus Layout -->
+                    <div class="bus-layout">
+                        <div class="bus-driver">
+                            <i class="fas fa-user-tie"></i> DRIVER
+                        </div>
+
+                        <div class="deck-title"><i class="fas fa-arrow-down"></i> Lower Deck (Seater)</div>
+                        <div id="lowerDeck"></div>
+
+                        <div class="deck-title"><i class="fas fa-arrow-up"></i> Upper Deck (Sleeper)</div>
+                        <div id="upperDeck"></div>
+                    </div>
+
+                    <!-- Seat Legend -->
+                    <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="flex items-center gap-2">
+                            <div class="bus-seat available"></div>
+                            <span class="text-sm text-gray-600">Available</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="bus-seat selected"></div>
+                            <span class="text-sm text-gray-600">Selected</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="bus-seat occupied"></div>
+                            <span class="text-sm text-gray-600">Booked</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="bus-seat ladies"></div>
+                            <span class="text-sm text-gray-600">Ladies Seat</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="bus-seat available sleeper"></div>
+                            <span class="text-sm text-gray-600">Sleeper</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="bus-seat available"></div>
+                            <span class="text-sm text-gray-600">Seater</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Summary Section -->
+            <div class="lg:col-span-1">
+                <div class="bg-white p-6 rounded-xl shadow-lg sticky top-24">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Booking Summary</h3>
+
+                    <!-- Selected Seats Display -->
+                    <div class="mb-6 pb-4 border-b-2 border-gray-200">
+                        <p class="text-sm text-gray-600 mb-2">Selected Seats</p>
+                        <div id="selectedSeatsDisplay" class="flex flex-wrap gap-2">
+                            <p class="text-gray-400">No seats selected</p>
+                        </div>
+                    </div>
+
+                    <!-- Pricing Breakdown -->
+                    <div class="mb-6 pb-4 border-b-2 border-gray-200 space-y-2">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Base Fare</span>
+                            <span class="font-semibold text-gray-900">₹<span id="baseFareTotal">0</span></span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">GST (5%)</span>
+                            <span class="font-semibold text-gray-900">₹<span id="gstAmount">0</span></span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Convenience Fee</span>
+                            <span class="font-semibold text-gray-900">₹<span id="convenienceFee">0</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Total Price -->
+                    <div class="mb-6 p-4 bg-orange-50 rounded-lg border-2 border-orange-200">
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-gray-900">Total</span>
+                            <span class="text-2xl font-bold text-orange-600">₹<span id="totalPrice">0</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Passenger Details -->
+                    <div class="mb-6 pb-4 border-b-2 border-gray-200">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Passenger Name</label>
+                        <input type="text" id="passengerName" placeholder="Enter your full name" class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none text-sm">
+                    </div>
+
+                    <!-- Amenities -->
+                    <div class="mb-6 pb-4 border-b-2 border-gray-200">
+                        <p class="text-sm font-semibold text-gray-700 mb-3">Add-ons</p>
+                        <label class="flex items-center gap-2 mb-2 cursor-pointer">
+                            <input type="checkbox" id="pillow" class="w-4 h-4 accent-orange-600">
+                            <span class="text-sm text-gray-600">Pillow & Blanket (+₹50)</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="insurance" class="w-4 h-4 accent-orange-600">
+                            <span class="text-sm text-gray-600">Travel Insurance (+₹99)</span>
+                        </label>
+                    </div>
+
+                    <!-- Booking Button -->
+                    <button onclick="proceedToPayment()" class="w-full bg-orange-600 text-white py-3 rounded-lg font-bold hover:bg-orange-700 transition shadow-lg disabled:opacity-50 disabled:cursor-not-allowed" id="bookBtn" disabled>
+                        <i class="fas fa-lock mr-2"></i>Proceed to Payment
+                    </button>
+
+                    <p class="text-xs text-gray-500 text-center mt-3">Secure payment with industry-leading encryption</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="booking-bus.js"></script>
+</body>
+</html>

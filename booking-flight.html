@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Booking | Sanjay Travel Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; }
+        .aircraft-seat { width: 32px; height: 32px; margin: 2px; border: 2px solid #ddd; border-radius: 3px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; transition: all 0.3s; }
+        .aircraft-seat.economy { background-color: #e0e7ff; border-color: #818cf8; }
+        .aircraft-seat.economy:hover { background-color: #818cf8; color: white; }
+        .aircraft-seat.economy.selected { background-color: #818cf8; color: white; border-color: #4f46e5; }
+        .aircraft-seat.premium { background-color: #fef3c7; border-color: #f59e0b; }
+        .aircraft-seat.premium:hover { background-color: #f59e0b; color: white; }
+        .aircraft-seat.premium.selected { background-color: #f59e0b; color: white; }
+        .aircraft-seat.occupied { background-color: #d1d5db; cursor: not-allowed; }
+        .aircraft-seat.legroom { outline: 2px dashed #f97316; position: relative; }
+        .seat-row { display: flex; justify-content: center; gap: 10px; margin-bottom: 8px; align-items: center; }
+        .row-label { width: 30px; font-weight: bold; color: #666; font-size: 12px; }
+        .seat-columns { display: flex; gap: 2px; }
+        .seat-gap { width: 15px; }
+        .cabin-exit { background-color: #e5e7eb; padding: 8px; border-radius: 4px; margin: 8px 0; font-size: 12px; text-align: center; color: #666; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50 border-b-4 border-blue-600">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center space-x-3 hover:opacity-80 transition">
+                    <i class="fas fa-plane-departure text-3xl text-blue-600"></i>
+                    <h1 class="text-2xl font-bold text-gray-900">Sanjay Travel Hub</h1>
+                </a>
+                <a href="search_results_&_filters.html" class="text-gray-700 hover:text-blue-600 transition font-medium">
+                    <i class="fas fa-arrow-left mr-2"></i>Back to Search
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container mx-auto px-4 py-12">
+        <!-- Flight Summary -->
+        <div class="max-w-6xl mx-auto mb-8">
+            <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-blue-500">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-4xl text-blue-500"><i class="fas fa-plane"></i></div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-900" id="airline">Airline</h2>
+                            <p class="text-sm text-gray-600" id="flightClass">Class</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center">
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-gray-900"><span id="departure">--:--</span> → <span id="arrival">--:--</span></p>
+                            <p class="text-sm text-gray-600 mt-2" id="duration">Duration</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end justify-between">
+                        <div>
+                            <p class="text-3xl font-bold text-blue-600">₹<span id="basePrice">0</span></p>
+                            <p class="text-xs text-gray-600 text-right">per seat</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-yellow-400"><i class="fas fa-star"></i></span>
+                            <span class="font-bold text-gray-900" id="rating">0</span>
+                            <span class="text-gray-600" id="reviews">(0)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Aircraft Seat Map Section -->
+            <div class="lg:col-span-2">
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Select Your Seats</h2>
+                    
+                    <!-- Cabin Selection -->
+                    <div class="mb-6 flex gap-4">
+                        <button class="cabin-btn active px-4 py-2 rounded-lg font-semibold text-sm transition" data-cabin="economy" style="background-color: #e0e7ff; color: #4f46e5;">
+                            <i class="fas fa-chair mr-2"></i>Economy
+                        </button>
+                        <button class="cabin-btn px-4 py-2 rounded-lg font-semibold text-sm transition text-gray-600" data-cabin="premium" style="background-color: #f3f4f6;">
+                            <i class="fas fa-crown mr-2"></i>Premium Economy
+                        </button>
+                        <div class="ml-auto text-xs text-gray-500 flex items-center">
+                            <span class="inline-block w-2 h-2 bg-orange-400 rounded-full mr-2"></span>Extra Legroom Rows
+                        </div>
+                    </div>
+
+                    <!-- Aircraft Seat Map -->
+                    <div id="aircraftMap" style="background: linear-gradient(135deg, #f3f4f6 0%, #ffffff 100%); padding: 20px; border-radius: 12px; border: 2px solid #e5e7eb; overflow-x: auto;">
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <div style="width: 100%; height: 10px; background-color: #60a5fa; border-radius: 50%; margin-bottom: 10px;"></div>
+                            <small class="text-gray-500">Cockpit</small>
+                        </div>
+                    </div>
+
+                    <!-- Seat Legend -->
+                    <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="flex items-center gap-2">
+                            <div class="aircraft-seat economy" style="margin: 0;"></div>
+                            <span class="text-sm text-gray-600">Economy</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="aircraft-seat premium" style="margin: 0;"></div>
+                            <span class="text-sm text-gray-600">Premium</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="aircraft-seat selected" style="margin: 0;"></div>
+                            <span class="text-sm text-gray-600">Selected</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="aircraft-seat occupied" style="margin: 0;"></div>
+                            <span class="text-sm text-gray-600">Booked</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="aircraft-seat economy legroom" style="margin: 0;"></div>
+                            <span class="text-sm text-gray-600">Extra Legroom</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-gray-600">A/F Window • B/E Middle • C/D Aisle</span>
+                        </div>
+                    </div>
+
+                    <!-- Meal & Baggage Options -->
+                    <div class="mt-8 border-t-2 border-gray-200 pt-6">
+                        <h3 class="font-bold text-gray-900 mb-4">Add-ons</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 p-3 border-2 border-gray-200 rounded-lg hover:border-blue-500 cursor-pointer transition">
+                                <input type="checkbox" id="mealOption" class="w-4 h-4 accent-blue-600">
+                                <div>
+                                    <p class="font-semibold text-sm text-gray-900">Meal</p>
+                                    <p class="text-xs text-gray-500">Breakfast / Lunch / Dinner</p>
+                                </div>
+                                <span class="ml-auto text-orange-600 font-bold">+₹299</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border-2 border-gray-200 rounded-lg hover:border-blue-500 cursor-pointer transition">
+                                <input type="checkbox" id="extraBaggage" class="w-4 h-4 accent-blue-600">
+                                <div>
+                                    <p class="font-semibold text-sm text-gray-900">Extra Baggage (15kg)</p>
+                                    <p class="text-xs text-gray-500">Includes 7kg free + 15kg additional</p>
+                                </div>
+                                <span class="ml-auto text-orange-600 font-bold">+₹599</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border-2 border-gray-200 rounded-lg hover:border-blue-500 cursor-pointer transition">
+                                <input type="checkbox" id="prioritySeating" class="w-4 h-4 accent-blue-600">
+                                <div>
+                                    <p class="font-semibold text-sm text-gray-900">Priority Boarding</p>
+                                    <p class="text-xs text-gray-500">Board before general passengers</p>
+                                </div>
+                                <span class="ml-auto text-orange-600 font-bold">+₹499</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Summary Section -->
+            <div class="lg:col-span-1">
+                <div class="bg-white p-6 rounded-xl shadow-lg sticky top-24">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Booking Summary</h3>
+
+                    <!-- Selected Seats Display -->
+                    <div class="mb-6 pb-4 border-b-2 border-gray-200">
+                        <p class="text-sm text-gray-600 mb-2">Selected Seats</p>
+                        <div id="selectedSeatsDisplay" class="flex flex-wrap gap-2">
+                            <p class="text-gray-400">No seats selected</p>
+                        </div>
+                    </div>
+
+                    <!-- Pricing Breakdown -->
+                    <div class="mb-6 pb-4 border-b-2 border-gray-200 space-y-2">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Base Fare</span>
+                            <span class="font-semibold text-gray-900">₹<span id="baseFareTotal">0</span></span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Taxes & Fees</span>
+                            <span class="font-semibold text-gray-900">₹<span id="taxesAmount">0</span></span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Add-ons</span>
+                            <span class="font-semibold text-gray-900">₹<span id="addOnsAmount">0</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Total Price -->
+                    <div class="mb-6 p-4 bg-blue-50 rounded-lg border-2 border-blue-200">
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-gray-900">Total</span>
+                            <span class="text-2xl font-bold text-blue-600">₹<span id="totalPrice">0</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Passenger Details -->
+                    <div class="mb-6 pb-4 border-b-2 border-gray-200">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Passenger Name</label>
+                        <input type="text" id="passengerName" placeholder="Enter your full name" class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none text-sm">
+                    </div>
+
+                    <!-- Booking Button -->
+                    <button onclick="proceedToPayment()" class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition shadow-lg disabled:opacity-50 disabled:cursor-not-allowed" id="bookBtn" disabled>
+                        <i class="fas fa-lock mr-2"></i>Proceed to Payment
+                    </button>
+
+                    <p class="text-xs text-gray-500 text-center mt-3">✓ Secure payment • Money-back guarantee</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="booking-flight.js"></script>
+</body>
+</html>

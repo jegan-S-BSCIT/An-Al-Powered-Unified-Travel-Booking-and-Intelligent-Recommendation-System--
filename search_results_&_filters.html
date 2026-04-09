@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results | Sanjay Travel Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; }
+    </style>
+    <script src="search_filters_enhanced.js" defer></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    
+    <!-- Navigation Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50 border-b-4 border-blue-600">
+        <nav class="container mx-auto px-4 sm:px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html#home" class="flex items-center space-x-3 hover:opacity-80 transition">
+                    <i class="fas fa-plane-departure text-3xl text-blue-600"></i>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">Sanjay Travel Hub</h1>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html#home" class="text-gray-700 hover:text-blue-600 transition font-medium">Home</a>
+                    <a href="index.html#services" class="text-gray-700 hover:text-blue-600 transition font-medium">Services</a>
+                    <a href="index.html#about" class="text-gray-700 hover:text-blue-600 transition font-medium">About</a>
+                    <a href="index.html#contact" class="text-gray-700 hover:text-blue-600 transition font-medium">Contact</a>
+                </div>
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <a href="assi.html" class="hidden sm:flex items-center space-x-1 text-gray-700 hover:text-blue-600 transition font-medium">
+                        <i class="fas fa-robot"></i>
+                        <span>AI</span>
+                    </a>
+                    <a href="user_authentication_screen.html" class="bg-blue-600 text-white px-4 sm:px-6 py-2.5 rounded-lg hover:bg-blue-700 transition font-semibold text-sm shadow-md">
+                        <i class="fas fa-user-circle mr-1"></i>Login
+                    </a>
+                    <a href="user_authentication_screen.html" class="hidden sm:block bg-gray-200 text-gray-900 px-4 sm:px-6 py-2.5 rounded-lg hover:bg-gray-300 transition font-semibold text-sm shadow-md">
+                        Sign Up
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Search Bar Section -->
+    <section class="bg-white border-b-2 border-gray-200">
+        <div class="container mx-auto px-4 sm:px-6 py-6">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Search Results</h2>
+                <form action="search_results_&_filters.html" method="GET" class="bg-gray-50 p-6 rounded-xl border-2 border-gray-200">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">From</label>
+                            <input type="text" name="from" id="search-from" placeholder="Enter origin" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">To</label>
+                            <input type="text" name="to" id="search-to" placeholder="Enter destination" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Date</label>
+                            <input type="date" name="date" id="search-date" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Passengers</label>
+                            <select name="passengers" id="search-passengers" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition text-sm">
+                                <option>1</option>
+                                <option>2</option>
+                                <option>3</option>
+                                <option>4</option>
+                                <option>5+</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition shadow-lg">
+                        <i class="fas fa-search mr-2"></i>Search Again
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter & Results Section -->
+    <section class="container mx-auto px-4 sm:px-6 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            
+            <!-- Filters Sidebar -->
+            <aside class="lg:col-span-1">
+                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-blue-600 sticky top-24">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">Filters</h3>
+                    
+                    <!-- Transport Type -->
+                    <div class="mb-8">
+                        <h4 class="font-bold text-gray-900 mb-4">Transport Type</h4>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 cursor-pointer hover:text-blue-600 transition">
+                                <input type="checkbox" class="w-5 h-5 accent-blue-600" data-filter="all" checked>
+                                <span class="text-gray-700">All Types</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer hover:text-blue-600 transition">
+                                <input type="checkbox" class="w-5 h-5 accent-blue-600" data-filter="bus">
+                                <span class="text-gray-700"><i class="fas fa-bus mr-2 text-orange-500"></i>Bus</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer hover:text-blue-600 transition">
+                                <input type="checkbox" class="w-5 h-5 accent-blue-600" data-filter="train">
+                                <span class="text-gray-700"><i class="fas fa-train mr-2 text-green-500"></i>Train</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer hover:text-blue-600 transition">
+                                <input type="checkbox" class="w-5 h-5 accent-blue-600" data-filter="flight">
+                                <span class="text-gray-700"><i class="fas fa-plane mr-2 text-blue-500"></i>Flight</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer hover:text-blue-600 transition">
+                                <input type="checkbox" class="w-5 h-5 accent-blue-600" data-filter="ship">
+                                <span class="text-gray-700"><i class="fas fa-ship mr-2 text-purple-500"></i>Ship</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Price Range -->
+                    <div class="mb-8 pb-8 border-b-2 border-gray-200">
+                        <h4 class="font-bold text-gray-900 mb-4">Price Range</h4>
+                        <input type="range" min="0" max="10000" step="100" class="w-full accent-blue-600" value="10000" id="price-range">
+                        <div class="flex justify-between text-sm text-gray-600 mt-2">
+                            <span>₹0</span>
+                            <span>₹10,000+</span>
+                        </div>
+                    </div>
+
+                    <!-- Rating -->
+                    <div>
+                        <h4 class="font-bold text-gray-900 mb-4">Rating</h4>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 cursor-pointer hover:text-blue-600 transition">
+                                <input type="checkbox" class="w-5 h-5 accent-blue-600" data-rating="5">
+                                <span class="text-yellow-400"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                                <span class="text-gray-700">5 Star</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer hover:text-blue-600 transition">
+                                <input type="checkbox" class="w-5 h-5 accent-blue-600" data-rating="4" checked>
+                                <span class="text-yellow-400"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                                <span class="text-gray-700">4+ Star</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Results Grid -->
+            <div class="lg:col-span-3">
+                <div class="mb-6 flex justify-between items-center">
+                    <h3 class="text-xl font-bold text-gray-900">
+                        <i class="fas fa-list-ul mr-2 text-blue-600"></i>
+                        <span id="results-count">0</span> Options Available
+                    </h3>
+                    <select class="px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none text-sm">
+                        <option>Recommended</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                        <option>Fastest</option>
+                        <option>Rating</option>
+                    </select>
+                </div>
+
+                <!-- Result Cards -->
+                <div class="space-y-6" id="trips-results"></div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-16 border-t-4 border-blue-600 mt-20">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <div>
+                    <a href="index.html" class="flex items-center space-x-2 mb-5">
+                        <i class="fas fa-plane-departure text-2xl text-blue-400"></i>
+                        <h4 class="text-lg font-bold text-white">Sanjay Travel Hub</h4>
+                    </a>
+                    <p class="text-sm mb-4">Your one-stop solution for all travel booking needs.</p>
+                </div>
+                <div>
+                    <h5 class="text-lg font-bold text-white mb-6">Quick Links</h5>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="search_results_&_filters.html" class="text-gray-400 hover:text-white transition">Search</a></li>
+                        <li><a href="assi.html" class="text-gray-400 hover:text-white transition">AI Assistant</a></li>
+                        <li><a href="user_central_dashboard.html" class="text-gray-400 hover:text-white transition">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-lg font-bold text-white mb-6">Services</h5>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="search_results_&_filters.html" class="text-gray-400 hover:text-white transition">Bus Booking</a></li>
+                        <li><a href="search_results_&_filters.html" class="text-gray-400 hover:text-white transition">Train Booking</a></li>
+                        <li><a href="search_results_&_filters.html" class="text-gray-400 hover:text-white transition">Flight Booking</a></li>
+                        <li><a href="search_results_&_filters.html" class="text-gray-400 hover:text-white transition">Ship Booking</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-lg font-bold text-white mb-6">Contact</h5>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-blue-400 flex-shrink-0"></i>
+                            <span>123 Travel Street, Mumbai</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-blue-400"></i>
+                            <span>+91 98765 43210</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-blue-400"></i>
+                            <span>support@sanjaytravelhub.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-400">
+                <p>&copy; 2024 Sanjay Travel Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+                </span>
+<span class="flex items-center gap-1.5 bg-white dark:bg-slate-800 px-3 py-1 rounded-full shadow-sm border border-slate-100 dark:border-slate-700">
+<span class="material-symbols-outlined text-[16px] text-primary">group</span>
+                    1 Traveler
+                </span>
+<span class="flex items-center gap-1.5 bg-white dark:bg-slate-800 px-3 py-1 rounded-full shadow-sm border border-slate-100 dark:border-slate-700">
+<span class="material-symbols-outlined text-[16px] text-primary">airline_seat_recline_normal</span>
+                    Economy
+                </span>
+</div>
+</div>
+<div class="flex flex-col lg:flex-row gap-8">
+<!-- Sidebar: Filters -->
+<aside class="w-full lg:w-72 flex-shrink-0 space-y-8">
+<!-- Price Filter -->
+<div class="bg-white dark:bg-surface-dark p-5 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-bold text-lg text-slate-900 dark:text-white">Price Range</h3>
+<span class="text-xs font-semibold text-primary cursor-pointer hover:underline">Reset</span>
+</div>
+<div class="space-y-4">
+<div class="h-1.5 w-full bg-slate-100 dark:bg-slate-700 rounded-full relative">
+<div class="absolute left-[10%] right-[30%] h-full bg-primary rounded-full"></div>
+<div class="absolute left-[10%] top-1/2 -translate-y-1/2 h-4 w-4 bg-white border-2 border-primary rounded-full shadow cursor-pointer hover:scale-110 transition-transform"></div>
+<div class="absolute right-[30%] top-1/2 -translate-y-1/2 h-4 w-4 bg-white border-2 border-primary rounded-full shadow cursor-pointer hover:scale-110 transition-transform"></div>
+</div>
+<div class="flex items-center justify-between text-sm text-slate-600 dark:text-slate-300 font-medium">
+<span>$350</span>
+<span>$1,200</span>
+</div>
+</div>
+</div>
+<!-- Stops Filter -->
+<div class="bg-white dark:bg-surface-dark p-5 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm">
+<h3 class="font-bold text-lg text-slate-900 dark:text-white mb-4">Stops</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary/20 dark:bg-slate-700 dark:border-slate-600 transition-colors" type="checkbox"/>
+<span class="text-slate-700 dark:text-slate-300 text-sm group-hover:text-primary transition-colors">Non-stop</span>
+<span class="ml-auto text-xs text-slate-400">$450</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary/20 dark:bg-slate-700 dark:border-slate-600 transition-colors" type="checkbox"/>
+<span class="text-slate-700 dark:text-slate-300 text-sm group-hover:text-primary transition-colors">1 Stop</span>
+<span class="ml-auto text-xs text-slate-400">$380</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary/20 dark:bg-slate-700 dark:border-slate-600 transition-colors" type="checkbox"/>
+<span class="text-slate-700 dark:text-slate-300 text-sm group-hover:text-primary transition-colors">2+ Stops</span>
+<span class="ml-auto text-xs text-slate-400">$320</span>
+</label>
+</div>
+</div>
+<!-- Departure Time -->
+<div class="bg-white dark:bg-surface-dark p-5 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm">
+<h3 class="font-bold text-lg text-slate-900 dark:text-white mb-4">Departure Time</h3>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex flex-col items-center justify-center p-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-primary hover:bg-primary/5 transition-all bg-slate-50 dark:bg-slate-800/50">
+<span class="material-symbols-outlined text-slate-500 mb-1">wb_twilight</span>
+<span class="text-xs font-semibold">Morning</span>
+</button>
+<button class="flex flex-col items-center justify-center p-3 rounded-lg border-2 border-primary bg-primary/10 text-primary transition-all">
+<span class="material-symbols-outlined mb-1">sunny</span>
+<span class="text-xs font-bold">Afternoon</span>
+</button>
+<button class="flex flex-col items-center justify-center p-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-primary hover:bg-primary/5 transition-all bg-slate-50 dark:bg-slate-800/50">
+<span class="material-symbols-outlined text-slate-500 mb-1">wb_twilight</span>
+<span class="text-xs font-semibold">Evening</span>
+</button>
+<button class="flex flex-col items-center justify-center p-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-primary hover:bg-primary/5 transition-all bg-slate-50 dark:bg-slate-800/50">
+<span class="material-symbols-outlined text-slate-500 mb-1">bedtime</span>
+<span class="text-xs font-semibold">Night</span>
+</button>
+</div>
+</div>
+<!-- Carriers -->
+<div class="bg-white dark:bg-surface-dark p-5 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm">
+<h3 class="font-bold text-lg text-slate-900 dark:text-white mb-4">Airlines</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary/20 dark:bg-slate-700 dark:border-slate-600 transition-colors" type="checkbox"/>
+<span class="text-slate-700 dark:text-slate-300 text-sm group-hover:text-primary transition-colors">Delta Airlines</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary/20 dark:bg-slate-700 dark:border-slate-600 transition-colors" type="checkbox"/>
+<span class="text-slate-700 dark:text-slate-300 text-sm group-hover:text-primary transition-colors">British Airways</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary/20 dark:bg-slate-700 dark:border-slate-600 transition-colors" type="checkbox"/>
+<span class="text-slate-700 dark:text-slate-300 text-sm group-hover:text-primary transition-colors">Virgin Atlantic</span>
+</label>
+</div>
+</div>
+</aside>
+<!-- Main Content: Results -->
+<section class="flex-1 min-w-0">
+<!-- AI Insight Banner -->
+<div class="mb-6 bg-gradient-to-r from-primary/10 to-transparent border-l-4 border-primary rounded-r-lg p-4 flex items-start gap-4 shadow-sm">
+<div class="bg-primary/20 p-2 rounded-full text-primary shrink-0">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-slate-900 dark:text-white mb-1">AI Travel Assistant Tip</h4>
+<p class="text-sm text-slate-600 dark:text-slate-300">
+                            💡 Student Tip: Traveling 2 days later (Sep 14) could save you approx. <span class="font-bold text-emerald-600 dark:text-emerald-400">$50</span> on this route.
+                        </p>
+</div>
+<button class="ml-auto text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Sort & View Controls -->
+<div class="flex flex-wrap items-center justify-between mb-6 gap-4">
+<div class="flex bg-white dark:bg-surface-dark p-1 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm">
+<button class="px-4 py-2 rounded-md bg-primary text-white text-sm font-semibold shadow-sm transition-all">Recommended</button>
+<button class="px-4 py-2 rounded-md text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">Cheapest</button>
+<button class="px-4 py-2 rounded-md text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">Fastest</button>
+</div>
+<div class="text-sm text-slate-500 font-medium">
+                        Showing 43 results
+                    </div>
+</div>
+<!-- Results List -->
+<div class="space-y-4">
+<!-- Card 1: Best Value -->
+<div class="group bg-white dark:bg-surface-dark rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-primary/30 transition-all duration-300 relative overflow-hidden">
+<div class="absolute top-0 left-0 bg-[#22c55e] text-white text-[10px] font-bold px-3 py-1 rounded-br-lg uppercase tracking-wider">Best Value</div>
+<div class="p-6 flex flex-col md:flex-row items-center gap-6">
+<!-- Airline Logo -->
+<div class="flex flex-col items-center gap-2 w-full md:w-24 shrink-0">
+<div class="w-12 h-12 rounded-full bg-contain bg-center bg-no-repeat" data-alt="Delta Airlines Logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDDvpaaZUInTjNXkRuWEOEigzlLCq0gqmRSxUxvWN1swRyizl4HJ3tQUKGkbO5R_H0NFjZGLjvETExch6nYlH3AdUtGnyA2kJoDJqOupCockrhNTvrXNyHAtRIsaDIH4F45wd4ChuBWZEuSxEmFXq_0sKFrQjEVrdbtgZn6Moi-x7Z6MjAefFZI8f6CfSFbAHj-I5GEYbb3lUpUaYcHQ9zpbIjLa262NEu13d6SrYeOeDk0xQUAfuH2XClQwXMkrsvCCVx4riE9czE");'></div>
+<span class="text-xs font-semibold text-slate-500">Delta</span>
+</div>
+<!-- Flight Path Visual -->
+<div class="flex-1 w-full flex flex-col items-center justify-center text-center">
+<div class="flex items-center justify-between w-full max-w-sm mb-1">
+<span class="text-xl font-bold text-slate-900 dark:text-white">10:00 AM</span>
+<span class="text-xs font-medium text-slate-400">7h 30m</span>
+<span class="text-xl font-bold text-slate-900 dark:text-white">5:30 PM</span>
+</div>
+<div class="flex items-center w-full max-w-sm gap-2">
+<div class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-600"></div>
+<div class="h-[2px] flex-1 bg-slate-200 dark:bg-slate-700 relative flex items-center justify-center">
+<div class="absolute bg-white dark:bg-surface-dark px-2 text-[10px] text-slate-500 uppercase font-semibold">Non-stop</div>
+</div>
+<div class="h-2 w-2 rounded-full bg-primary ring-4 ring-primary/20"></div>
+</div>
+<div class="flex items-center justify-between w-full max-w-sm mt-1">
+<span class="text-xs font-bold text-slate-500">LGA</span>
+<span class="text-xs font-bold text-slate-500">LHR</span>
+</div>
+</div>
+<!-- Price & CTA -->
+<div class="flex flex-row md:flex-col items-center md:items-end justify-between w-full md:w-auto gap-4 md:gap-1 mt-4 md:mt-0 pt-4 md:pt-0 border-t md:border-t-0 border-slate-100 dark:border-slate-800">
+<div class="text-left md:text-right">
+<div class="text-2xl font-bold text-slate-900 dark:text-white">$450</div>
+<div class="text-xs text-slate-500">Round trip</div>
+</div>
+<a href="advancedbooking.html" class="bg-primary hover:bg-[#0ea5d6] text-white px-6 py-2.5 rounded-lg font-semibold shadow-sm shadow-primary/30 transition-colors w-full md:w-auto whitespace-nowrap">
+                                    Select Seat
+                                </a>
+</div>
+</div>
+</div>
+<!-- Card 2: Fastest -->
+<div class="group bg-white dark:bg-surface-dark rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-primary/30 transition-all duration-300 relative">
+<div class="p-6 flex flex-col md:flex-row items-center gap-6">
+<!-- Airline Logo -->
+<div class="flex flex-col items-center gap-2 w-full md:w-24 shrink-0">
+<div class="w-12 h-12 rounded-full bg-contain bg-center bg-no-repeat" data-alt="British Airways Logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBlV8XOwdYb_Wg-nEgF2T6gm24ScTr5mUv3JY1e36DXEJ1Uz0q21Gcg6tif8FcRTiDcn7mHE1oC7KiXtPV3JSiPnRAR64TZcfamPUOByjPMnUyCi2teYs5K6NhBgfCwt6wjnxfA58gXi0oyrGvmVO4b4Y-CtS_STc2rbCuCnJVZGZ1h8qvLMaHWN6fAnJNm8EzqJShLYVPK0C04KdZBU5j5zqWVyMUrco61qzR3PJrlstru8w75U2OboCGdNpuL7VKrG_ERqVGrxEg");'></div>
+<span class="text-xs font-semibold text-slate-500">British Airways</span>
+</div>
+<!-- Flight Path Visual -->
+<div class="flex-1 w-full flex flex-col items-center justify-center text-center">
+<div class="flex items-center justify-between w-full max-w-sm mb-1">
+<span class="text-xl font-bold text-slate-900 dark:text-white">1:15 PM</span>
+<span class="text-xs font-medium text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+                                        6h 55m
+                                    </span>
+<span class="text-xl font-bold text-slate-900 dark:text-white">8:10 PM</span>
+</div>
+<div class="flex items-center w-full max-w-sm gap-2">
+<div class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-600"></div>
+<div class="h-[2px] flex-1 bg-slate-200 dark:bg-slate-700 relative flex items-center justify-center">
+<div class="absolute bg-white dark:bg-surface-dark px-2 text-[10px] text-slate-500 uppercase font-semibold">Non-stop</div>
+</div>
+<div class="h-2 w-2 rounded-full bg-primary ring-4 ring-primary/20"></div>
+</div>
+<div class="flex items-center justify-between w-full max-w-sm mt-1">
+<span class="text-xs font-bold text-slate-500">JFK</span>
+<span class="text-xs font-bold text-slate-500">LHR</span>
+</div>
+</div>
+<!-- Price & CTA -->
+<div class="flex flex-row md:flex-col items-center md:items-end justify-between w-full md:w-auto gap-4 md:gap-1 mt-4 md:mt-0 pt-4 md:pt-0 border-t md:border-t-0 border-slate-100 dark:border-slate-800">
+<div class="text-left md:text-right">
+<div class="text-2xl font-bold text-slate-900 dark:text-white">$520</div>
+<div class="text-xs text-slate-500">Round trip</div>
+</div>
+<a href="advancedbooking.html" class="bg-primary/10 hover:bg-primary/20 text-primary border border-primary/20 px-6 py-2.5 rounded-lg font-semibold transition-colors w-full md:w-auto whitespace-nowrap\">
+                                    Select Seat
+                                </a>
+</div>
+</div>
+</div>
+<!-- Card 3: Multi-modal (Train) Example -->
+<div class="group bg-white dark:bg-surface-dark rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-primary/30 transition-all duration-300 relative">
+<div class="p-6 flex flex-col md:flex-row items-center gap-6">
+<!-- Transport Icon -->
+<div class="flex flex-col items-center gap-2 w-full md:w-24 shrink-0">
+<div class="w-12 h-12 rounded-full bg-indigo-50 dark:bg-indigo-900/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+<span class="material-symbols-outlined text-[28px]">train</span>
+</div>
+<span class="text-xs font-semibold text-slate-500">Eurostar</span>
+</div>
+<!-- Path Visual -->
+<div class="flex-1 w-full flex flex-col items-center justify-center text-center opacity-70">
+<div class="flex items-center justify-between w-full max-w-sm mb-1">
+<span class="text-xl font-bold text-slate-900 dark:text-white">08:00 AM</span>
+<span class="text-xs font-medium text-slate-400">Multi-modal</span>
+<span class="text-xl font-bold text-slate-900 dark:text-white">10:00 PM</span>
+</div>
+<div class="flex items-center w-full max-w-sm gap-2">
+<div class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-600"></div>
+<div class="h-[2px] flex-1 bg-slate-200 dark:bg-slate-700 relative flex items-center justify-center">
+<div class="absolute bg-white dark:bg-surface-dark px-2 text-[10px] text-slate-500 uppercase font-semibold">1 Stop (Paris)</div>
+</div>
+<div class="h-2 w-2 rounded-full bg-slate-400"></div>
+</div>
+<div class="flex items-center justify-between w-full max-w-sm mt-1">
+<span class="text-xs font-bold text-slate-500">NYC</span>
+<span class="text-xs font-bold text-slate-500">LON</span>
+</div>
+</div>
+<!-- Price & CTA -->
+<div class="flex flex-row md:flex-col items-center md:items-end justify-between w-full md:w-auto gap-4 md:gap-1 mt-4 md:mt-0 pt-4 md:pt-0 border-t md:border-t-0 border-slate-100 dark:border-slate-800 opacity-70">
+<div class="text-left md:text-right">
+<div class="text-2xl font-bold text-slate-900 dark:text-white">$890</div>
+<div class="text-xs text-slate-500">Complex Route</div>
+</div>
+<button class="bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-600 dark:text-slate-300 px-6 py-2.5 rounded-lg font-semibold transition-colors w-full md:w-auto whitespace-nowrap">
+                                    View Details
+                                </button>
+</div>
+</div>
+</div>
+<!-- Card 4: 1 Stop -->
+<div class="group bg-white dark:bg-surface-dark rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-primary/30 transition-all duration-300 relative">
+<div class="p-6 flex flex-col md:flex-row items-center gap-6">
+<!-- Airline Logo -->
+<div class="flex flex-col items-center gap-2 w-full md:w-24 shrink-0">
+<div class="w-12 h-12 rounded-full bg-contain bg-center bg-no-repeat" data-alt="Virgin Atlantic Logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCcVaMe8MXABBNkRynBLn6BB9jeDy8EKd00TvoJn3YOdctMSg3_ApktR-QzLcHFh7EYxn4JX-zkSuZeD-MwEoU0NjF_oUJK45t0j36f8iN8jCIw8Q61IYiXtIcQn8biy0696shvQs9NrmltvTAAyBgLc7l0QxoO6nSbMnsj89lC5kxNuqmyTfYFmZqgUo3t7Xz4XDkI_2s6Kjqu2g0kN6mw4avbht3faG8yE6IlA6VX5BnjS81ea3d0O0D3AarpIqKyXM-2JRXozR8");'></div>
+<span class="text-xs font-semibold text-slate-500">Virgin</span>
+</div>
+<!-- Flight Path Visual -->
+<div class="flex-1 w-full flex flex-col items-center justify-center text-center">
+<div class="flex items-center justify-between w-full max-w-sm mb-1">
+<span class="text-xl font-bold text-slate-900 dark:text-white">6:00 AM</span>
+<span class="text-xs font-medium text-slate-400">9h 15m</span>
+<span class="text-xl font-bold text-slate-900 dark:text-white">3:15 PM</span>
+</div>
+<div class="flex items-center w-full max-w-sm gap-2">
+<div class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-600"></div>
+<div class="h-[2px] flex-1 bg-slate-200 dark:bg-slate-700 relative flex items-center justify-center">
+<div class="absolute bg-white dark:bg-surface-dark px-2 text-[10px] text-amber-600 font-semibold uppercase">1 Stop (2h)</div>
+</div>
+<div class="h-2 w-2 rounded-full bg-slate-400"></div>
+</div>
+<div class="flex items-center justify-between w-full max-w-sm mt-1">
+<span class="text-xs font-bold text-slate-500">EWR</span>
+<span class="text-xs font-bold text-slate-500">LHR</span>
+</div>
+</div>
+<!-- Price & CTA -->
+<div class="flex flex-row md:flex-col items-center md:items-end justify-between w-full md:w-auto gap-4 md:gap-1 mt-4 md:mt-0 pt-4 md:pt-0 border-t md:border-t-0 border-slate-100 dark:border-slate-800">
+<div class="text-left md:text-right">
+<div class="text-2xl font-bold text-slate-900 dark:text-white">$380</div>
+<div class="text-xs text-slate-500">Round trip</div>
+</div>
+<a href="advancedbooking.html" class="bg-primary/10 hover:bg-primary/20 text-primary border border-primary/20 px-6 py-2.5 rounded-lg font-semibold transition-colors w-full md:w-auto whitespace-nowrap\">
+                                    Select Seat
+                                </a>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-8 flex justify-center">
+<button class="flex items-center gap-2 px-4 py-2 text-slate-500 hover:text-primary font-medium transition-colors">
+                        Show more results
+                        <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+</section>
+</div>
+</main>
+
+<!-- Floating AI Button -->
+<a href="assi.html" class="fixed bottom-8 right-8 bg-blue-600 text-white w-14 h-14 rounded-full shadow-2xl hover:bg-blue-700 transition flex items-center justify-center text-2xl z-40 border-4 border-white hover:scale-110 transform duration-200">
+    <i class="fas fa-robot"></i>
+</a>
+
+</body></html>

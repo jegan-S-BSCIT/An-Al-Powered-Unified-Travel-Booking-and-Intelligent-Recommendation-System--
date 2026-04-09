@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Payment Confirmation | Sanjay Travel Hub</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="shared-theme.js"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13b6ec",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#101d22",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a2c32",
+                        "border-light": "#e7f0f3",
+                        "border-dark": "#2a3c42",
+                        "text-main": "#0d181b",
+                        "text-secondary": "#4c869a",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for cleaner look if needed */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-text-main dark:text-white antialiased transition-colors duration-200">
+    <!-- Top Navigation -->
+    <header
+        class="sticky top-0 z-50 w-full border-b border-border-light dark:border-border-dark bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+        <div class="px-4 md:px-10 py-3 flex items-center justify-between max-w-[1280px] mx-auto">
+            <div class="flex items-center gap-4 text-text-main dark:text-white">
+                <div class="size-8 flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-3xl">flight_takeoff</span>
+                </div>
+                <h2 class="text-xl font-bold leading-tight tracking-[-0.015em]">Sanjay Travel Hub</h2>
+            </div>
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-9">
+                <a class="text-sm font-medium hover:text-primary transition-colors" href="index.html">Home</a>
+                <a class="text-sm font-medium hover:text-primary transition-colors" href="services.html">Services</a>
+                <a class="text-sm font-medium hover:text-primary transition-colors" href="about.html">About</a>
+                <a class="text-sm font-medium hover:text-primary transition-colors" href="contact.html">Contact</a>
+                <a class="text-sm font-medium hover:text-primary transition-colors" href="assi.html">AI</a>
+                <a class="text-sm font-medium hover:text-primary transition-colors"
+                    href="user_authentication_screen.html">Login</a>
+                <a class="text-sm font-medium hover:text-primary transition-colors" href="signup.html">Sign Up</a>
+            </div>
+            <!-- User Profile -->
+            <div class="flex items-center gap-4">
+                <div class="hidden md:block text-right">
+                    <p class="text-xs font-medium opacity-70" id="userGreeting">Hello, Traveler</p>
+                </div>
+                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-primary/20"
+                    data-alt="User profile avatar showing a smiling person"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB9yB-nY4i4oXxF3i3JVhQes9tuYwlDR9_2AkTXmsPb2lJRLBTj8nqEPbmFAAx09J4bd2jinpPuHmCxhBCFFVfDIytznVc_cMKOCATkyKh8mBvkxbdXC1pEcj6ZlO0VGQU7WB2w9gciI-CveY88zYHGZWHicDjRdJiNrAEwtIczxJI8ejJ1Z4dQYoJVu4ihTr5p0hyI2q1AYdU4pzQTfXkseRkw7gbWTAeXGZWaIJSLi-CwgltFH43o0AiKaEK5I6L8lYUuBsdVj74");'>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="flex flex-col items-center justify-center min-h-[calc(100vh-80px)] w-full py-12 px-4 gap-16">
+        <!-- SUCCESS STATE CARD -->
+        <section class="w-full max-w-[640px] flex flex-col items-center animate-fade-in-up">
+            <div
+                class="w-full bg-surface-light dark:bg-surface-dark rounded-xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.2)] border border-border-light dark:border-border-dark overflow-hidden p-6 md:p-10">
+                <!-- Success Header -->
+                <div class="flex flex-col items-center text-center gap-4 mb-8">
+                    <div
+                        class="size-20 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center mb-2">
+                        <span
+                            class="material-symbols-outlined text-5xl text-green-600 dark:text-green-400 fill-1">check_circle</span>
+                    </div>
+                    <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-text-main dark:text-white">Booking
+                        Confirmed!</h1>
+                    <p class="text-text-secondary dark:text-gray-400 max-w-md">
+                        Pack your bags! A confirmation email has been sent to <span
+                            class="text-text-main dark:text-white font-medium"
+                            id="confirmationEmail">traveler@example.com</span>. Get ready for your journey!
+                    </p>
+                </div>
+                <!-- Trip Summary Widget -->
+                <div
+                    class="bg-background-light dark:bg-background-dark/50 rounded-lg p-5 border border-border-light dark:border-border-dark mb-8">
+                    <div class="flex flex-col md:flex-row gap-5 items-stretch">
+                        <!-- Trip Info -->
+                        <div class="flex-1 flex flex-col justify-center gap-3">
+                            <div class="flex items-center justify-between">
+                                <span
+                                    class="px-2 py-1 rounded bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">Flight</span>
+                                <span class="text-xs text-text-secondary dark:text-gray-400">Ref: #TRV-8829</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-text-main dark:text-white leading-snug">London (LHR)
+                                    <span class="text-primary mx-1">➔</span> New York (JFK)</h3>
+                                <div
+                                    class="flex items-center gap-2 mt-1 text-sm text-text-secondary dark:text-gray-400">
+                                    <span class="material-symbols-outlined text-base">calendar_month</span>
+                                    <span>Oct 24 - Oct 30</span>
+                                    <span class="mx-1">•</span>
+                                    <span class="material-symbols-outlined text-base">person</span>
+                                    <span>1 Traveler</span>
+                                </div>
+                            </div>
+                            <div
+                                class="mt-2 pt-3 border-t border-dashed border-border-light dark:border-border-dark flex justify-between items-center">
+                                <span class="text-sm font-medium text-text-secondary dark:text-gray-400">Total
+                                    Paid</span>
+                                <span class="text-lg font-bold text-text-main dark:text-white">$540.00</span>
+                            </div>
+                        </div>
+                        <!-- Destination Image -->
+                        <div class="w-full md:w-40 h-32 md:h-auto rounded-lg overflow-hidden relative shrink-0">
+                            <div class="w-full h-full bg-center bg-cover"
+                                data-alt="Scenic view of New York City skyline at sunset" data-location="New York"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA0BijIbOfqm6_MdwiAU30kWqy_UaevG-tjX-yxXjwVbfqWKaWJPa8qbS_U3ysdRmUZQZ4nLEDjsuyw24MMVVANWfy6yXvTwO1zOJYP0OpVCqUb5Vun45RRpSxDEIfQq9PtU1hFd7j0HgAuT53MGDogPUPzdxfknJNwt9FxW77kLVftwHMEMpx3j4VcQODMsWN0Hq71HSvI_OVLv4ew09Y0NC8mOOMIgIsmiBkjuLB-u4CHya9wDeHcE-2moTVMo5NOKNYin2iVSrA");'>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Actions -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="/traveler"
+                        class="flex-1 h-12 flex items-center justify-center gap-2 rounded-lg bg-primary hover:bg-primary/90 text-text-main font-bold text-base transition-all shadow-md shadow-primary/20">
+                        <span class="material-symbols-outlined">receipt_long</span>
+                        <span>View My Trips</span>
+                    </a>
+                    <button
+                        class="flex-1 h-12 flex items-center justify-center gap-2 rounded-lg bg-background-light dark:bg-background-dark hover:bg-gray-200 dark:hover:bg-gray-800 text-text-main dark:text-white font-semibold text-base transition-all border border-border-light dark:border-border-dark">
+                        <span class="material-symbols-outlined">calendar_add_on</span>
+                        <span>Add to Calendar</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Context Label for Demo -->
+            <p class="mt-4 text-xs font-mono text-gray-400 uppercase tracking-widest">State: Success</p>
+        </section>
+        <!-- FAILURE STATE CARD -->
+        <section
+            class="w-full max-w-[500px] flex flex-col items-center opacity-90 hover:opacity-100 transition-opacity">
+            <div
+                class="w-full bg-surface-light dark:bg-surface-dark rounded-xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.2)] border border-border-light dark:border-border-dark overflow-hidden p-6 md:p-10 relative">
+                <!-- Top Warning Accent -->
+                <div class="absolute top-0 left-0 w-full h-1.5 bg-red-500"></div>
+                <!-- Failure Header -->
+                <div class="flex flex-col items-center text-center gap-4 mb-8">
+                    <div
+                        class="size-16 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center mb-2">
+                        <span class="material-symbols-outlined text-4xl text-red-500 fill-1">error</span>
+                    </div>
+                    <h1 class="text-2xl font-bold tracking-tight text-text-main dark:text-white">Oops! Payment Failed
+                    </h1>
+                    <p class="text-text-secondary dark:text-gray-400 text-sm leading-relaxed">
+                        We couldn't process your payment of <strong
+                            class="text-text-main dark:text-white">$540.00</strong> with Visa ending in 4242.
+                    </p>
+                    <div
+                        class="w-full bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/20 p-3 rounded text-sm text-red-600 dark:text-red-400 font-medium">
+                        Reason: The bank declined the transaction.
+                    </div>
+                </div>
+                <!-- Actions -->
+                <div class="flex flex-col gap-3 w-full">
+                    <a href="/booking"
+                        class="w-full h-12 flex items-center justify-center gap-2 rounded-lg bg-primary hover:bg-primary/90 text-text-main font-bold text-base transition-all shadow-md shadow-primary/20">
+                        <span class="material-symbols-outlined">refresh</span>
+                        <span>Retry Payment</span>
+                    </a>
+                    <button
+                        class="w-full h-12 flex items-center justify-center gap-2 rounded-lg bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800 text-text-main dark:text-white font-semibold text-base transition-all border border-border-light dark:border-border-dark">
+                        <span>Change Payment Method</span>
+                    </button>
+                </div>
+                <!-- Footer Link -->
+                <div class="mt-6 text-center">
+                    <a class="text-sm text-text-secondary hover:text-primary dark:text-gray-500 dark:hover:text-primary transition-colors flex items-center justify-center gap-1"
+                        href="#">
+                        <span>Need help? Contact Support</span>
+                        <span class="material-symbols-outlined text-sm">open_in_new</span>
+                    </a>
+                </div>
+            </div>
+            <!-- Context Label for Demo -->
+            <p class="mt-4 text-xs font-mono text-gray-400 uppercase tracking-widest">State: Failure</p>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (!AuthManager.isLoggedIn()) {
+                ToastManager.show('Please login to view payment status', 'warning');
+                setTimeout(() => { window.location.href = '/auth'; }, 1000);
+                return;
+            }
+            const user = AuthManager.getUser();
+            const greetingEl = document.getElementById('userGreeting');
+            if (greetingEl && user?.fullName) greetingEl.textContent = `Hello, ${AuthManager.getFirstName()}`;
+            const emailEl = document.getElementById('confirmationEmail');
+            if (emailEl && user?.email) emailEl.textContent = user.email;
+            console.log('✅ Payment status page loaded');
+        });
+    </script>
+
+</body>
+
+</html>

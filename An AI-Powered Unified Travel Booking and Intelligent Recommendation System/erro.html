@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Error | Sanjay Travel Hub</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13b6ec",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#101d22",
+                        "surface-dark": "#192d33",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #233f48;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background-color: #3b5a66;
+        }
+        
+        /* Focus styles for accessibility demo */
+        .focus-visible-demo:focus-visible {
+            outline: 3px solid #13b6ec;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased transition-colors duration-300">
+<div class="relative flex min-h-screen flex-col w-full overflow-x-hidden group/design-root">
+<!-- Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-[#233f48] bg-surface-light dark:bg-background-dark px-6 py-3 lg:px-10 sticky top-0 z-40">
+<div class="flex items-center gap-4 text-slate-900 dark:text-white">
+<div class="size-8 text-primary">
+<svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.57829 8.57829C5.52816 11.6284 3.451 15.5145 2.60947 19.7452C1.76794 23.9758 2.19984 28.361 3.85056 32.3462C5.50128 36.3314 8.29667 39.7376 11.8832 42.134C15.4698 44.5305 19.6865 45.8096 24 45.8096C28.3135 45.8096 32.5302 44.5305 36.1168 42.134C39.7033 39.7375 42.4987 36.3314 44.1494 32.3462C45.8002 28.361 46.2321 23.9758 45.3905 19.7452C44.549 15.5145 42.4718 11.6284 39.4217 8.57829L24 24L8.57829 8.57829Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Sanjay Travel Hub</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-end gap-8">
+<nav class="flex items-center gap-9">
+<a class="text-slate-600 dark:text-slate-200 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors focus-visible-demo rounded-sm" href="search_results_&_filters.html">Flights</a>
+<a class="text-slate-600 dark:text-slate-200 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors focus-visible-demo rounded-sm" href="search_results_&_filters.html">Trains</a>
+<a class="text-slate-600 dark:text-slate-200 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors focus-visible-demo rounded-sm" href="search_results_&_filters.html">Hotels</a>
+<a class="text-slate-600 dark:text-slate-200 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors focus-visible-demo rounded-sm" href="user_profile_&_history.html">Deals</a>
+<div class="w-px h-4 bg-slate-300 dark:bg-slate-700"></div>
+<a class="text-slate-600 dark:text-slate-200 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors focus-visible-demo rounded-sm" href="traveler_dashboard.html">My Trips</a>
+</nav>
+<a href="user_authentication_screen.html" class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary hover:bg-sky-400 text-slate-900 text-sm font-bold leading-normal tracking-[0.015em] transition-colors focus-visible-demo shadow-lg shadow-primary/20">
+<span class="truncate">Sign In</span>
+</a>
+</div>
+<div class="md:hidden text-slate-900 dark:text-white">
+<span class="material-symbols-outlined">menu</span>
+</div>
+</header>
+<!-- Main Content -->
+<div class="layout-container flex flex-col flex-1 w-full max-w-[1024px] mx-auto px-4 sm:px-6 lg:px-8 py-6 gap-8">
+<!-- Search Bar Redesign -->
+<div class="w-full">
+<label class="flex flex-col w-full group">
+<span class="sr-only">Search Travel</span>
+<div class="flex w-full items-stretch rounded-xl h-14 shadow-sm bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-transparent focus-within:ring-2 focus-within:ring-primary focus-within:border-transparent transition-all overflow-hidden">
+<div class="text-slate-400 dark:text-[#92bbc9] flex items-center justify-center pl-4 pr-2">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="flex w-full min-w-0 flex-1 resize-none bg-transparent border-none text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-[#6d8d99] px-2 text-base font-normal focus:ring-0 focus:outline-none" placeholder="Try 'London to Paris tomorrow' or 'Cheap flights to Tokyo'" value="New York to London, Oct 10 - Oct 20"/>
+<button class="px-6 bg-slate-100 dark:bg-[#233f48] text-slate-600 dark:text-[#92bbc9] hover:text-primary dark:hover:text-primary font-medium text-sm transition-colors border-l border-slate-200 dark:border-[#2f4f5a] focus-visible-demo">
+                            Modify
+                        </button>
+</div>
+</label>
+</div>
+<!-- Empty State / Error Handling -->
+<section aria-labelledby="error-heading" class="flex flex-col items-center justify-center py-8 animate-fade-in">
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-8 w-full flex flex-col items-center text-center max-w-[720px] shadow-sm">
+<div class="w-32 h-32 mb-6 rounded-full bg-slate-100 dark:bg-[#233f48] flex items-center justify-center relative">
+<span class="material-symbols-outlined text-5xl text-slate-400 dark:text-[#587a8a]">flight</span>
+<div class="absolute bottom-0 right-0 bg-orange-500 rounded-full p-1.5 border-4 border-surface-light dark:border-surface-dark">
+<span class="material-symbols-outlined text-white text-sm font-bold">priority_high</span>
+</div>
+</div>
+<h1 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-3" id="error-heading">
+                        No exact matches for these dates
+                    </h1>
+<p class="text-slate-600 dark:text-slate-300 text-base max-w-[500px] mb-8 leading-relaxed">
+                        We couldn't find flights matching your exact criteria for <span class="font-semibold text-slate-900 dark:text-white">Oct 10 - Oct 20</span>.
+                        <br class="hidden sm:block"/>Don't worry, our AI has found some smart alternatives.
+                    </p>
+<div class="flex flex-wrap gap-3 justify-center">
+<button class="flex items-center gap-2 h-10 px-5 rounded-full bg-slate-200 dark:bg-[#233f48] text-slate-700 dark:text-slate-200 text-sm font-bold hover:bg-slate-300 dark:hover:bg-[#2f4f5a] transition-colors focus-visible-demo">
+<span class="material-symbols-outlined text-[18px]">notifications_active</span>
+                            Set Alert
+                        </button>
+<button class="flex items-center gap-2 h-10 px-5 rounded-full border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 text-sm font-bold hover:border-slate-400 dark:hover:border-slate-500 transition-colors focus-visible-demo">
+<span class="material-symbols-outlined text-[18px]">edit_calendar</span>
+                            Change Dates
+                        </button>
+</div>
+</div>
+</section>
+<!-- AI Suggestions Section -->
+<section aria-labelledby="ai-suggestions" class="flex flex-col gap-5">
+<div class="flex items-center gap-3 px-1">
+<div class="flex items-center justify-center w-8 h-8 rounded-full bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-lg">auto_awesome</span>
+</div>
+<h2 class="text-xl md:text-2xl font-bold text-slate-900 dark:text-white" id="ai-suggestions">
+                        AI Smart Alternatives
+                    </h2>
+<span class="ml-auto text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Powered by Sanjay Travel Hub</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<!-- Card 1 -->
+<article class="group relative flex flex-col sm:flex-row rounded-xl bg-surface-light dark:bg-surface-dark p-4 shadow-sm border border-slate-200 dark:border-transparent hover:border-primary/50 dark:hover:border-primary/50 transition-all duration-300 overflow-hidden">
+<!-- Glow effect -->
+<div class="absolute top-0 right-0 -mt-8 -mr-8 w-24 h-24 bg-primary/20 blur-2xl rounded-full group-hover:bg-primary/30 transition-all"></div>
+<div class="w-full sm:w-32 h-32 sm:h-auto rounded-lg bg-cover bg-center shrink-0 mb-4 sm:mb-0 sm:mr-4" data-alt="Street view of London with a red bus" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB0MCYK0xIsfPDgpHokqFRp0buk4MVai73Iks4VYuefI7Ifnu-2LfR4SckB1v5FKVdjeBJX5cWlbV0KggbnN9LHXyJggOSciceDd_2T8nKhsg3tPK33NJun1UdCQuaAlG6uXb2YFeU-4s3wqVUcLxrh4OVkBnjiRtHLDQn2cPh92KNe8Ogct2BO_H9gwDwLhdFHos4ExD1NReQvsMCIQn6XNZk3TZhkuceWjgeFXQbBtaNoGEEs0mbSrNUEK6H4-XXaRBUVjcFD0Sw');">
+</div>
+<div class="flex flex-col justify-between flex-1 relative z-10">
+<div>
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">London to Paris</h3>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">
+                                        Save $45
+                                    </span>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 mb-2">Oct 12 • 2h 15m duration</p>
+<div class="flex items-center gap-2 text-xs text-slate-500 dark:text-[#92bbc9]">
+<span class="material-symbols-outlined text-[16px]">train</span>
+<span>Eurostar Direct</span>
+</div>
+</div>
+<div class="mt-4 flex justify-end">
+<button class="flex items-center gap-1 text-sm font-bold text-primary hover:text-sky-300 transition-colors focus-visible-demo">
+                                    View Deal
+                                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="group relative flex flex-col sm:flex-row rounded-xl bg-surface-light dark:bg-surface-dark p-4 shadow-sm border border-slate-200 dark:border-transparent hover:border-primary/50 dark:hover:border-primary/50 transition-all duration-300 overflow-hidden">
+<!-- Glow effect -->
+<div class="absolute top-0 right-0 -mt-8 -mr-8 w-24 h-24 bg-purple-500/20 blur-2xl rounded-full group-hover:bg-purple-500/30 transition-all"></div>
+<div class="w-full sm:w-32 h-32 sm:h-auto rounded-lg bg-cover bg-center shrink-0 mb-4 sm:mb-0 sm:mr-4" data-alt="Eiffel Tower view in Paris from a street" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBoEdth2E9uMArpMhN2Qzsdad7V6-dxGAQgxfxGF827GZexaZPF_S7UslJWvliUIAxqhx5U483U1CjFXLP303MBgygYBLYSoWn5MRCfzvZgx6SEXw6aqOoeiDzgNbQT2A91hXMfCRRgi6XexVILFmZWPnYvuI6FwHzMYCsgfOhpw50uUoVfauZuu0RbWiW4FGZ27MBoCu6z2o9kAT-jXG0_JGPaBw64C8O1xd0VP3zJDwBaO8uelkjKfqbZcM15sTRDqvudjKo8TBk');">
+</div>
+<div class="flex flex-col justify-between flex-1 relative z-10">
+<div>
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">London to Paris</h3>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400">
+                                        -2 Days
+                                    </span>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 mb-2">Oct 08 • 1h 15m flight</p>
+<div class="flex items-center gap-2 text-xs text-slate-500 dark:text-[#92bbc9]">
+<span class="material-symbols-outlined text-[16px]">flight</span>
+<span>British Airways</span>
+</div>
+</div>
+<div class="mt-4 flex justify-end">
+<button class="flex items-center gap-1 text-sm font-bold text-primary hover:text-sky-300 transition-colors focus-visible-demo">
+                                    View Deal
+                                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Pending Reviews Section -->
+<section aria-labelledby="reviews-heading" class="pt-4 border-t border-slate-200 dark:border-slate-800">
+<h2 class="text-lg font-bold text-slate-900 dark:text-white mb-4 px-1" id="reviews-heading">
+                    Pending Reviews
+                </h2>
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl p-5 border border-slate-200 dark:border-transparent shadow-sm">
+<div class="flex flex-col md:flex-row gap-6">
+<div class="flex flex-col gap-3 md:w-1/3 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 pb-4 md:pb-0 md:pr-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-300">directions_bus</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">FlixBus Trip</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Manchester to London • Sep 28</p>
+</div>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                                Help the community by rating your recent trip. Was the Wi-Fi working?
+                            </p>
+</div>
+<div class="flex-1 flex flex-col gap-4">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">Rate your experience</span>
+<div class="flex gap-1 text-slate-300 dark:text-slate-600">
+<button class="hover:text-amber-400 hover:scale-110 transition-transform focus-visible-demo"><span class="material-symbols-outlined fill-current">star</span></button>
+<button class="hover:text-amber-400 hover:scale-110 transition-transform focus-visible-demo"><span class="material-symbols-outlined fill-current">star</span></button>
+<button class="hover:text-amber-400 hover:scale-110 transition-transform focus-visible-demo"><span class="material-symbols-outlined fill-current">star</span></button>
+<button class="hover:text-amber-400 hover:scale-110 transition-transform focus-visible-demo"><span class="material-symbols-outlined fill-current">star</span></button>
+<button class="hover:text-amber-400 hover:scale-110 transition-transform focus-visible-demo"><span class="material-symbols-outlined fill-current">star</span></button>
+</div>
+</div>
+<textarea class="w-full rounded-lg bg-slate-50 dark:bg-[#111e22] border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-sm p-3 focus:ring-1 focus:ring-primary focus:border-primary resize-none h-20" placeholder="Write a short review..."></textarea>
+<div class="flex justify-end">
+<button class="px-4 py-2 bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 dark:hover:bg-slate-600 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition-colors focus-visible-demo">
+                                    Submit Review
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Floating Accessibility Widget -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 group/accessibility">
+<!-- Expanded Menu (Visible on hover/focus of parent for demo, normally toggled) -->
+<div class="mb-2 p-4 rounded-xl bg-surface-light/95 dark:bg-surface-dark/95 backdrop-blur-md shadow-2xl border border-slate-200 dark:border-slate-600 w-64 transform transition-all duration-300 opacity-100 scale-100 origin-bottom-right">
+<div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-200 dark:border-slate-700">
+<h3 class="font-bold text-slate-900 dark:text-white text-sm">Accessibility</h3>
+<span class="text-[10px] bg-primary/20 text-primary px-1.5 py-0.5 rounded font-bold uppercase">Beta</span>
+</div>
+<div class="space-y-4">
+<!-- Dark Mode Toggle -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-slate-700 dark:text-slate-200 text-sm">
+<span class="material-symbols-outlined text-[18px]">dark_mode</span>
+<span>Dark Mode</span>
+</div>
+<button aria-pressed="true" class="w-10 h-5 rounded-full bg-primary relative transition-colors focus-visible-demo">
+<span class="absolute right-1 top-1 w-3 h-3 bg-slate-900 rounded-full shadow-sm transition-transform"></span>
+</button>
+</div>
+<!-- Font Size -->
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-slate-700 dark:text-slate-200 text-sm">
+<span class="material-symbols-outlined text-[18px]">format_size</span>
+<span>Text Size</span>
+</div>
+<div class="flex items-center gap-2 bg-slate-100 dark:bg-black/20 p-1 rounded-lg">
+<button class="flex-1 h-7 flex items-center justify-center hover:bg-white dark:hover:bg-slate-700 rounded text-xs font-bold text-slate-600 dark:text-slate-400 focus-visible-demo">A-</button>
+<div class="w-px h-4 bg-slate-300 dark:bg-slate-600"></div>
+<button class="flex-1 h-7 flex items-center justify-center bg-white dark:bg-slate-600 shadow-sm rounded text-sm font-bold text-primary focus-visible-demo">A</button>
+<div class="w-px h-4 bg-slate-300 dark:bg-slate-600"></div>
+<button class="flex-1 h-7 flex items-center justify-center hover:bg-white dark:hover:bg-slate-700 rounded text-base font-bold text-slate-600 dark:text-slate-400 focus-visible-demo">A+</button>
+</div>
+</div>
+<!-- High Contrast -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-slate-700 dark:text-slate-200 text-sm">
+<span class="material-symbols-outlined text-[18px]">contrast</span>
+<span>High Contrast</span>
+</div>
+<button aria-pressed="false" class="w-10 h-5 rounded-full bg-slate-300 dark:bg-slate-600 relative transition-colors focus-visible-demo">
+<span class="absolute left-1 top-1 w-3 h-3 bg-white rounded-full shadow-sm transition-transform"></span>
+</button>
+</div>
+</div>
+</div>
+<!-- FAB Trigger -->
+<button aria-label="Open Accessibility Menu" class="h-14 w-14 rounded-full bg-primary hover:bg-sky-400 text-slate-900 shadow-lg shadow-primary/30 flex items-center justify-center transition-all hover:scale-105 active:scale-95 focus-visible-demo">
+<span class="material-symbols-outlined text-3xl">accessibility_new</span>
+</button>
+</div>
+</div>
+</body></html>

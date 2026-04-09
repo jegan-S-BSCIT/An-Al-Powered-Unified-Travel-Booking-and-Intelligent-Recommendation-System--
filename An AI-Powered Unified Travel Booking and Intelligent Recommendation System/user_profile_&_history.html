@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile & Bookings | Sanjay Travel Hub</title>
+    <meta name="description" content="View your profile, booking history, tickets and manage your travel account">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="shared-theme.js"></script>
+    <style>
+        .tab-btn {
+            position: relative;
+        }
+
+        .tab-btn.active {
+            color: #13b6ec;
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #13b6ec;
+            border-radius: 3px 3px 0 0;
+        }
+
+        .status-confirmed {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-pending {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+
+        .status-cancelled {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-completed {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .dark .status-confirmed {
+            background: rgba(22, 101, 52, .2);
+            color: #4ade80;
+        }
+
+        .dark .status-pending {
+            background: rgba(133, 77, 14, .2);
+            color: #fbbf24;
+        }
+
+        .dark .status-cancelled {
+            background: rgba(153, 27, 27, .2);
+            color: #f87171;
+        }
+
+        .dark .status-completed {
+            background: rgba(55, 48, 163, .2);
+            color: #818cf8;
+        }
+
+        .ticket-modal-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, .5);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-anim {
+            animation: slideUp 0.25s ease-out;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main dark:text-white min-h-screen">
+    <div id="navbar-container"></div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- ============ LEFT SIDEBAR ============ -->
+            <aside class="lg:col-span-4 xl:col-span-3 space-y-6">
+                <!-- Profile Card -->
+                <div
+                    class="bg-surface-light dark:bg-surface-dark rounded-2xl p-6 border border-border-light dark:border-border-dark shadow-sm flex flex-col items-center text-center">
+                    <div class="relative group cursor-pointer mb-3" id="avatar-wrapper">
+                        <div class="w-28 h-28 rounded-full bg-gradient-to-br from-primary to-primaryDark flex items-center justify-center text-white text-4xl font-extrabold shadow-lg"
+                            id="profile-avatar">?</div>
+                        <button onclick="openEditProfile()"
+                            class="absolute bottom-0 right-0 bg-primary text-white p-1.5 rounded-full shadow-md hover:bg-primaryDark transition"
+                            title="Edit Profile">
+                            <span class="material-symbols-outlined text-sm">edit</span>
+                        </button>
+                    </div>
+                    <h2 class="text-xl font-bold" id="profile-name">Loading...</h2>
+                    <div class="flex items-center gap-1.5 px-3 py-1 bg-primary/10 rounded-full mt-1 mb-4">
+                        <span class="material-symbols-outlined text-primary text-sm"
+                            style="font-variation-settings:'FILL' 1">verified</span>
+                        <span class="text-[10px] font-bold text-primary uppercase tracking-wide">Verified Member</span>
+                    </div>
+                    <div class="w-full space-y-2.5 pt-4 border-t border-border-light dark:border-border-dark text-sm">
+                        <div class="flex items-center gap-3 text-text-muted"><span
+                                class="material-symbols-outlined text-lg">mail</span><span id="profile-email">---</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-text-muted"><span
+                                class="material-symbols-outlined text-lg">call</span><span id="profile-phone">---</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-text-muted"><span
+                                class="material-symbols-outlined text-lg">calendar_month</span><span
+                                id="profile-joined">Member since ---</span></div>
+                    </div>
+                    <button onclick="openEditProfile()"
+                        class="mt-4 w-full py-2 rounded-lg bg-primary/10 text-primary font-bold text-xs hover:bg-primary/20 transition flex items-center justify-center gap-1">
+                        <span class="material-symbols-outlined text-sm">edit</span>Edit Profile
+                    </button>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div
+                        class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl border border-border-light dark:border-border-dark shadow-sm text-center">
+                        <p class="text-2xl font-extrabold text-text-main dark:text-white" id="stat-trips">0</p>
+                        <p class="text-[10px] text-text-muted font-bold uppercase mt-0.5">Total Trips</p>
+                    </div>
+                    <div
+                        class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl border border-border-light dark:border-border-dark shadow-sm text-center">
+                        <p class="text-2xl font-extrabold text-primary" id="stat-spent">₹0</p>
+                        <p class="text-[10px] text-text-muted font-bold uppercase mt-0.5">Total Spent</p>
+                    </div>
+                    <div
+                        class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl border border-border-light dark:border-border-dark shadow-sm text-center">
+                        <p class="text-2xl font-extrabold text-amber-500" id="stat-points">0</p>
+                        <p class="text-[10px] text-text-muted font-bold uppercase mt-0.5">Reward Points</p>
+                    </div>
+                    <div
+                        class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl border border-border-light dark:border-border-dark shadow-sm text-center">
+                        <p class="text-2xl font-extrabold text-green-500" id="stat-confirmed">0</p>
+                        <p class="text-[10px] text-text-muted font-bold uppercase mt-0.5">Confirmed</p>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div
+                    class="bg-surface-light dark:bg-surface-dark rounded-xl border border-border-light dark:border-border-dark p-4 space-y-2 shadow-sm">
+                    <h4 class="text-xs font-bold text-text-muted uppercase mb-2">Quick Actions</h4>
+                    <a href="/search"
+                        class="flex items-center gap-3 p-2.5 rounded-lg hover:bg-background-light dark:hover:bg-background-dark transition text-sm font-medium">
+                        <span class="material-symbols-outlined text-primary text-lg">search</span>New Booking
+                    </a>
+                    <button onclick="openChangePassword()"
+                        class="flex items-center gap-3 p-2.5 rounded-lg hover:bg-background-light dark:hover:bg-background-dark transition text-sm font-medium w-full text-left">
+                        <span class="material-symbols-outlined text-orange-500 text-lg">lock</span>Change Password
+                    </button>
+                    <a href="/ai-assistant"
+                        class="flex items-center gap-3 p-2.5 rounded-lg hover:bg-background-light dark:hover:bg-background-dark transition text-sm font-medium">
+                        <span class="material-symbols-outlined text-indigo-500 text-lg">smart_toy</span>AI Assistant
+                    </a>
+                </div>
+            </aside>
+
+            <!-- ============ MAIN CONTENT ============ -->
+            <div class="lg:col-span-8 xl:col-span-9 flex flex-col gap-6">
+                <!-- Tabs -->
+                <div
+                    class="bg-surface-light dark:bg-surface-dark rounded-2xl border border-border-light dark:border-border-dark shadow-sm overflow-hidden">
+                    <div class="flex border-b border-border-light dark:border-border-dark overflow-x-auto"
+                        id="tabs-bar">
+                        <button class="tab-btn active flex-1 min-w-[120px] py-4 text-sm font-bold text-center"
+                            data-tab="bookings">
+                            <span class="material-symbols-outlined text-sm align-text-bottom mr-1">luggage</span>Booking
+                            History
+                        </button>
+                        <button
+                            class="tab-btn flex-1 min-w-[120px] py-4 text-sm font-medium text-text-muted text-center"
+                            data-tab="personal">
+                            <span class="material-symbols-outlined text-sm align-text-bottom mr-1">person</span>Personal
+                            Info
+                        </button>
+                        <button
+                            class="tab-btn flex-1 min-w-[120px] py-4 text-sm font-medium text-text-muted text-center"
+                            data-tab="preferences">
+                            <span
+                                class="material-symbols-outlined text-sm align-text-bottom mr-1">tune</span>Preferences
+                        </button>
+                    </div>
+
+                    <!-- ===== TAB: BOOKING HISTORY ===== -->
+                    <div id="tab-bookings" class="tab-content p-6">
+                        <!-- Filters Row -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                            <h3 class="text-lg font-bold flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">history</span>Your Bookings
+                                <span
+                                    class="text-xs font-medium text-text-muted bg-background-light dark:bg-background-dark px-2 py-0.5 rounded-full"
+                                    id="booking-count-badge">0</span>
+                            </h3>
+                            <div class="flex gap-2 flex-wrap">
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-text-muted"><span
+                                            class="material-symbols-outlined text-lg">search</span></span>
+                                    <input id="search-input"
+                                        class="pl-10 pr-4 py-2 h-9 w-full sm:w-56 bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
+                                        placeholder="Search bookings..." type="text">
+                                </div>
+                                <select id="status-filter"
+                                    class="h-9 px-3 bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg text-xs font-semibold focus:ring-2 focus:ring-primary outline-none">
+                                    <option value="all">All Status</option>
+                                    <option value="Confirmed">Confirmed</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Completed">Completed</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                                <select id="type-filter"
+                                    class="h-9 px-3 bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg text-xs font-semibold focus:ring-2 focus:ring-primary outline-none">
+                                    <option value="all">All Types</option>
+                                    <option value="bus">🚌 Bus</option>
+                                    <option value="train">🚆 Train</option>
+                                    <option value="flight">✈️ Flight</option>
+                                    <option value="ship">🚢 Ship</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Loading Skeleton -->
+                        <div id="bookings-skeleton" class="space-y-3">
+                            <div class="h-16 sth-skeleton rounded-lg"></div>
+                            <div class="h-16 sth-skeleton rounded-lg"></div>
+                            <div class="h-16 sth-skeleton rounded-lg"></div>
+                        </div>
+
+                        <!-- Bookings Table -->
+                        <div id="bookings-table-wrap" class="hidden">
+                            <div class="overflow-x-auto rounded-xl border border-border-light dark:border-border-dark">
+                                <table class="w-full text-left text-sm border-collapse">
+                                    <thead
+                                        class="bg-background-light dark:bg-background-dark text-text-muted font-bold uppercase tracking-wider text-[10px]">
+                                        <tr>
+                                            <th class="px-4 py-3">Booking ID</th>
+                                            <th class="px-4 py-3">Date</th>
+                                            <th class="px-4 py-3">Route</th>
+                                            <th class="px-4 py-3">Mode</th>
+                                            <th class="px-4 py-3">Seat</th>
+                                            <th class="px-4 py-3">Amount</th>
+                                            <th class="px-4 py-3">Status</th>
+                                            <th class="px-4 py-3 text-right">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="bookings-tbody"
+                                        class="divide-y divide-border-light dark:divide-border-dark bg-surface-light dark:bg-surface-dark">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- No Bookings -->
+                        <div id="no-bookings" class="hidden text-center py-16">
+                            <span class="material-symbols-outlined text-6xl text-gray-300 block mb-3">luggage</span>
+                            <h3 class="text-lg font-bold mb-1">No bookings found</h3>
+                            <p class="text-text-muted text-sm mb-4">Start your journey by searching for transport
+                                options</p>
+                            <a href="/search"
+                                class="sth-btn inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-lg font-bold text-sm">
+                                <span class="material-symbols-outlined text-sm">search</span>Search Transports
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- ===== TAB: PERSONAL INFO ===== -->
+                    <div id="tab-personal" class="tab-content p-6 hidden">
+                        <h3 class="text-lg font-bold flex items-center gap-2 mb-6"><span
+                                class="material-symbols-outlined text-primary">badge</span>Personal Information</h3>
+                        <form id="profile-form" class="space-y-4 max-w-lg">
+                            <div>
+                                <label class="block text-xs font-bold text-text-muted mb-1">Full Name</label>
+                                <input type="text" id="edit-name"
+                                    class="w-full px-4 py-2.5 border-2 border-border-light dark:border-border-dark rounded-lg bg-background-light dark:bg-background-dark focus:border-primary focus:outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-text-muted mb-1">Email</label>
+                                <input type="email" id="edit-email" disabled
+                                    class="w-full px-4 py-2.5 border-2 border-border-light dark:border-border-dark rounded-lg bg-gray-100 dark:bg-gray-800 text-text-muted text-sm cursor-not-allowed">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-text-muted mb-1">Phone Number</label>
+                                <input type="tel" id="edit-phone"
+                                    class="w-full px-4 py-2.5 border-2 border-border-light dark:border-border-dark rounded-lg bg-background-light dark:bg-background-dark focus:border-primary focus:outline-none text-sm"
+                                    placeholder="+91 98765 43210">
+                            </div>
+                            <button type="submit"
+                                class="sth-btn bg-primary text-white px-6 py-2.5 rounded-lg font-bold text-sm flex items-center gap-2">
+                                <span class="material-symbols-outlined text-sm">save</span>Save Changes
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- ===== TAB: PREFERENCES ===== -->
+                    <div id="tab-preferences" class="tab-content p-6 hidden">
+                        <h3 class="text-lg font-bold flex items-center gap-2 mb-6"><span
+                                class="material-symbols-outlined text-primary">tune</span>Travel Preferences</h3>
+                        <div class="space-y-4 max-w-lg">
+                            <div>
+                                <label class="block text-xs font-bold text-text-muted mb-1">Preferred Transport</label>
+                                <select id="pref-transport"
+                                    class="w-full px-4 py-2.5 border-2 border-border-light dark:border-border-dark rounded-lg bg-background-light dark:bg-background-dark focus:border-primary focus:outline-none text-sm">
+                                    <option value="">No Preference</option>
+                                    <option value="bus">🚌 Bus</option>
+                                    <option value="train">🚆 Train</option>
+                                    <option value="flight">✈️ Flight</option>
+                                    <option value="ship">🚢 Ship</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-text-muted mb-1">Preferred Seat</label>
+                                <select id="pref-seat"
+                                    class="w-full px-4 py-2.5 border-2 border-border-light dark:border-border-dark rounded-lg bg-background-light dark:bg-background-dark focus:border-primary focus:outline-none text-sm">
+                                    <option value="">No Preference</option>
+                                    <option value="window">Window</option>
+                                    <option value="aisle">Aisle</option>
+                                    <option value="lower">Lower Berth</option>
+                                </select>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox" id="pref-notifications"
+                                    class="rounded border-border-light text-primary focus:ring-primary" checked>
+                                <label for="pref-notifications" class="text-sm">Email notifications for booking
+                                    updates</label>
+                            </div>
+                            <button onclick="savePreferences()"
+                                class="sth-btn bg-primary text-white px-6 py-2.5 rounded-lg font-bold text-sm flex items-center gap-2">
+                                <span class="material-symbols-outlined text-sm">save</span>Save Preferences
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Promo Banner -->
+                <div
+                    class="bg-gradient-to-r from-primary to-sky-400 rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 w-64 h-64 bg-white opacity-10 rounded-full -translate-y-1/2 translate-x-1/4">
+                    </div>
+                    <div class="relative z-10">
+                        <h4 class="text-lg font-extrabold mb-1">🎁 Earn Reward Points!</h4>
+                        <p class="text-sky-50 text-sm mb-4 max-w-lg">Every ₹100 spent earns you 10 reward points. Redeem
+                            500 points for ₹250 discount on your next trip!</p>
+                        <a href="/search"
+                            class="inline-block px-5 py-2.5 bg-white text-primary text-sm font-bold rounded-lg hover:bg-sky-50 transition shadow-sm">Book
+                            Now & Earn</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== TICKET MODAL ===== -->
+    <div id="ticket-modal" class="ticket-modal-bg hidden">
+        <div class="modal-anim bg-surface-light dark:bg-surface-dark rounded-2xl shadow-2xl border border-border-light dark:border-border-dark max-w-lg w-full max-h-[90vh] overflow-y-auto"
+            id="ticket-modal-content"></div>
+    </div>
+
+    <!-- ===== CHANGE PASSWORD MODAL ===== -->
+    <div id="password-modal" class="ticket-modal-bg hidden">
+        <div
+            class="modal-anim bg-surface-light dark:bg-surface-dark rounded-2xl shadow-2xl border border-border-light dark:border-border-dark max-w-md w-full p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-lg font-bold flex items-center gap-2"><span
+                        class="material-symbols-outlined text-primary">lock</span>Change Password</h3>
+                <button onclick="closePasswordModal()"
+                    class="p-1 rounded-lg hover:bg-background-light dark:hover:bg-background-dark"><span
+                        class="material-symbols-outlined">close</span></button>
+            </div>
+            <form id="password-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-text-muted mb-1">Current Password</label>
+                    <input type="password" id="pw-current" required
+                        class="w-full px-4 py-2.5 border-2 border-border-light dark:border-border-dark rounded-lg bg-background-light dark:bg-background-dark focus:border-primary focus:outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-text-muted mb-1">New Password</label>
+                    <input type="password" id="pw-new" required minlength="6"
+                        class="w-full px-4 py-2.5 border-2 border-border-light dark:border-border-dark rounded-lg bg-background-light dark:bg-background-dark focus:border-primary focus:outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-text-muted mb-1">Confirm New Password</label>
+                    <input type="password" id="pw-confirm" required
+                        class="w-full px-4 py-2.5 border-2 border-border-light dark:border-border-dark rounded-lg bg-background-light dark:bg-background-dark focus:border-primary focus:outline-none text-sm">
+                </div>
+                <button type="submit"
+                    class="sth-btn w-full bg-primary text-white py-2.5 rounded-lg font-bold text-sm">Update
+                    Password</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ==================== STATE ====================
+        let allBookings = [];
+        let filteredBookings = [];
+
+        // ==================== INIT ====================
+        document.addEventListener('DOMContentLoaded', async function () {
+            document.getElementById('navbar-container').innerHTML = NavRenderer.render('profile');
+
+            if (!AuthManager.requireAuth()) return;
+
+            const user = AuthManager.getUser();
+
+            // Profile sidebar
+            const initials = (user.fullName || 'U').split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+            document.getElementById('profile-avatar').textContent = initials;
+            document.getElementById('profile-name').textContent = user.fullName || 'Traveler';
+            document.getElementById('profile-email').textContent = user.email || '---';
+
+            // Fetch profile from API
+            try {
+                const res = await fetch(`/api/users/${user.id}/profile`);
+                const data = await res.json();
+                if (data.success) {
+                    document.getElementById('profile-phone').textContent = data.user.phone || '+91 ---';
+                    document.getElementById('edit-name').value = data.user.fullName || '';
+                    document.getElementById('edit-email').value = data.user.email || '';
+                    document.getElementById('edit-phone').value = data.user.phone || '';
+                }
+            } catch { /* use cached data */ }
+
+            document.getElementById('profile-joined').textContent = `Member since ${new Date().toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}`;
+
+            // Tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+            });
+
+            // Search & Filters
+            document.getElementById('search-input').addEventListener('input', applyFilters);
+            document.getElementById('status-filter').addEventListener('change', applyFilters);
+            document.getElementById('type-filter').addEventListener('change', applyFilters);
+
+            // Profile form
+            document.getElementById('profile-form').addEventListener('submit', saveProfile);
+
+            // Password form
+            document.getElementById('password-form').addEventListener('submit', handleChangePassword);
+
+            // Close modal on backdrop click
+            document.getElementById('ticket-modal').addEventListener('click', e => {
+                if (e.target.id === 'ticket-modal') closeTicketModal();
+            });
+            document.getElementById('password-modal').addEventListener('click', e => {
+                if (e.target.id === 'password-modal') closePasswordModal();
+            });
+
+            // Load bookings
+            await loadBookings();
+        });
+
+        // ==================== LOAD BOOKINGS ====================
+        async function loadBookings() {
+            const user = AuthManager.getUser();
+            const skeleton = document.getElementById('bookings-skeleton');
+            const tableWrap = document.getElementById('bookings-table-wrap');
+            const noBookings = document.getElementById('no-bookings');
+
+            skeleton.classList.remove('hidden');
+            tableWrap.classList.add('hidden');
+            noBookings.classList.add('hidden');
+
+            try {
+                const res = await fetch(`/api/users/${user.id}/bookings`);
+                const data = await res.json();
+                if (data.success) {
+                    allBookings = data.bookings || [];
+                }
+            } catch { /* fallback */ }
+
+            // Also merge localStorage history
+            const localHistory = BookingManager.getHistory();
+            if (localHistory.length > 0) {
+                const existingIds = new Set(allBookings.map(b => b.booking_id));
+                localHistory.forEach(b => {
+                    if (b.booking_id && !existingIds.has(b.booking_id)) {
+                        allBookings.push(b);
+                    }
+                });
+            }
+
+            skeleton.classList.add('hidden');
+
+            if (allBookings.length === 0) {
+                noBookings.classList.remove('hidden');
+            } else {
+                tableWrap.classList.remove('hidden');
+                filteredBookings = [...allBookings];
+                renderBookings(filteredBookings);
+                updateStats();
+            }
+        }
+
+        // ==================== RENDER BOOKINGS ====================
+        function renderBookings(bookings) {
+            const tbody = document.getElementById('bookings-tbody');
+            document.getElementById('booking-count-badge').textContent = bookings.length;
+
+            if (bookings.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="px-4 py-8 text-center text-text-muted text-sm">No matching bookings found</td></tr>';
+                return;
+            }
+
+            const icons = { flight: 'flight', train: 'train', bus: 'directions_bus', ship: 'sailing' };
+            const colors = { flight: 'purple', train: 'green', bus: 'orange', ship: 'blue' };
+
+            tbody.innerHTML = bookings.map(b => {
+                const type = (b.transport_type || b.transportType || '').toLowerCase();
+                const icon = icons[type] || 'commute';
+                const color = colors[type] || 'gray';
+                const status = b.booking_status || 'Pending';
+                const statusCls = `status-${status.toLowerCase()}`;
+                const canCancel = status === 'Confirmed';
+                const isActive = status === 'Confirmed' || status === 'Pending';
+
+                return `<tr class="hover:bg-background-light dark:hover:bg-background-dark transition-colors">
+                <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="font-mono text-xs font-bold text-primary">${(b.booking_id || '---').slice(-10)}</span>
+                </td>
+                <td class="px-4 py-3 whitespace-nowrap">
+                    <div class="text-xs font-semibold">${b.journey_date || b.booking_date || '---'}</div>
+                    <div class="text-[10px] text-text-muted">${b.departure_time || ''}</div>
+                </td>
+                <td class="px-4 py-3">
+                    <div class="flex items-center gap-1 text-xs font-medium">
+                        <span>${b.source || '---'}</span>
+                        <span class="material-symbols-outlined text-[10px] text-text-muted">arrow_forward</span>
+                        <span>${b.destination || '---'}</span>
+                    </div>
+                    <div class="text-[10px] text-text-muted">${b.operator || ''}</div>
+                </td>
+                <td class="px-4 py-3 whitespace-nowrap">
+                    <div class="flex items-center gap-1.5">
+                        <div class="w-6 h-6 rounded-full bg-${color}-100 dark:bg-${color}-900/30 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-${color}-500 text-xs">${icon}</span>
+                        </div>
+                        <span class="text-xs font-medium capitalize">${type || '---'}</span>
+                    </div>
+                </td>
+                <td class="px-4 py-3 whitespace-nowrap text-xs font-bold">${b.seat_no || b.seatNumber || '---'}</td>
+                <td class="px-4 py-3 whitespace-nowrap text-xs font-bold">₹${(b.price || 0).toLocaleString()}</td>
+                <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${statusCls}">
+                        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>${status}
+                    </span>
+                </td>
+                <td class="px-4 py-3 text-right whitespace-nowrap">
+                    <div class="flex items-center justify-end gap-1">
+                        <button onclick="viewTicket('${b.booking_id}')" class="p-1.5 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition" title="View Ticket">
+                            <span class="material-symbols-outlined text-sm">visibility</span>
+                        </button>
+                        <button onclick="downloadTicket('${b.booking_id}')" class="p-1.5 rounded-lg bg-green-500/10 text-green-600 hover:bg-green-500/20 transition" title="Download PDF">
+                            <span class="material-symbols-outlined text-sm">download</span>
+                        </button>
+                        ${canCancel ? `<button onclick="cancelBooking('${b.booking_id}')" class="p-1.5 rounded-lg bg-red-500/10 text-red-500 hover:bg-red-500/20 transition" title="Cancel Booking">
+                            <span class="material-symbols-outlined text-sm">cancel</span>
+                        </button>` : ''}
+                    </div>
+                </td>
+            </tr>`;
+            }).join('');
+        }
+
+        // ==================== UPDATE STATS ====================
+        function updateStats() {
+            const total = allBookings.length;
+            const totalSpent = allBookings.filter(b => b.booking_status !== 'Cancelled').reduce((s, b) => s + (b.price || 0), 0);
+            const confirmed = allBookings.filter(b => b.booking_status === 'Confirmed').length;
+            const points = Math.floor(totalSpent / 10); // 10 points per ₹100
+
+            document.getElementById('stat-trips').textContent = total;
+            document.getElementById('stat-spent').textContent = `₹${totalSpent.toLocaleString()}`;
+            document.getElementById('stat-points').textContent = points;
+            document.getElementById('stat-confirmed').textContent = confirmed;
+        }
+
+        // ==================== FILTERS ====================
+        function applyFilters() {
+            const keyword = document.getElementById('search-input').value.toLowerCase();
+            const statusFilter = document.getElementById('status-filter').value;
+            const typeFilter = document.getElementById('type-filter').value;
+
+            filteredBookings = allBookings.filter(b => {
+                const text = JSON.stringify(b).toLowerCase();
+                if (keyword && !text.includes(keyword)) return false;
+                if (statusFilter !== 'all' && (b.booking_status || '') !== statusFilter) return false;
+                if (typeFilter !== 'all' && (b.transport_type || '').toLowerCase() !== typeFilter) return false;
+                return true;
+            });
+
+            renderBookings(filteredBookings);
+        }
+
+        // ==================== VIEW TICKET ====================
+        async function viewTicket(bookingId) {
+            // Try API first
+            let booking = allBookings.find(b => b.booking_id === bookingId);
+
+            if (!booking) {
+                try {
+                    const res = await fetch(`/api/bookings/${bookingId}`);
+                    const data = await res.json();
+                    if (data.success) booking = data.booking;
+                } catch { }
+            }
+
+            if (!booking) {
+                ToastManager.show('Booking not found', 'error');
+                return;
+            }
+
+            const type = (booking.transport_type || '').toLowerCase();
+            const icons = { flight: 'flight', train: 'train', bus: 'directions_bus', ship: 'sailing' };
+            const icon = icons[type] || 'commute';
+            const status = booking.booking_status || 'Pending';
+            const statusCls = `status-${status.toLowerCase()}`;
+
+            const modal = document.getElementById('ticket-modal');
+            const content = document.getElementById('ticket-modal-content');
+
+            content.innerHTML = `
+            <div class="bg-gradient-to-r from-primary to-primaryDark text-white p-6 rounded-t-2xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-[10px] font-semibold text-white/60 uppercase">E-Ticket</p>
+                        <h2 class="text-xl font-extrabold tracking-wider">${booking.booking_id}</h2>
+                    </div>
+                    <button onclick="closeTicketModal()" class="p-1 bg-white/20 rounded-lg hover:bg-white/30 transition"><span class="material-symbols-outlined">close</span></button>
+                </div>
+            </div>
+            <div class="p-6 space-y-5">
+                <!-- Operator -->
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center"><span class="material-symbols-outlined text-primary text-2xl">${icon}</span></div>
+                    <div>
+                        <h3 class="font-bold">${booking.operator || '---'}</h3>
+                        <span class="text-xs text-text-muted">${(type || '').toUpperCase()} • ${booking.duration || ''}</span>
+                    </div>
+                    <span class="ml-auto inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${statusCls}">
+                        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>${status}
+                    </span>
+                </div>
+                <!-- Route -->
+                <div class="grid grid-cols-3 gap-3 text-center">
+                    <div class="bg-background-light dark:bg-background-dark rounded-lg p-3">
+                        <p class="text-[9px] font-bold text-text-muted uppercase">From</p>
+                        <p class="text-sm font-bold">${booking.source || '---'}</p>
+                        <p class="text-[10px] text-text-muted">${booking.departure_time || ''}</p>
+                    </div>
+                    <div class="flex items-center justify-center">
+                        <div class="flex flex-col items-center">
+                            <span class="material-symbols-outlined text-primary text-lg">arrow_forward</span>
+                            <span class="text-[9px] text-text-muted">${booking.duration || ''}</span>
+                        </div>
+                    </div>
+                    <div class="bg-background-light dark:bg-background-dark rounded-lg p-3">
+                        <p class="text-[9px] font-bold text-text-muted uppercase">To</p>
+                        <p class="text-sm font-bold">${booking.destination || '---'}</p>
+                        <p class="text-[10px] text-text-muted">${booking.arrival_time || ''}</p>
+                    </div>
+                </div>
+                <!-- Details Grid -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="border border-border-light dark:border-border-dark rounded-lg p-3">
+                        <p class="text-[9px] font-bold text-text-muted uppercase">Passenger</p>
+                        <p class="text-sm font-bold">${booking.passengerName || AuthManager.getUser()?.fullName || '---'}</p>
+                    </div>
+                    <div class="border border-border-light dark:border-border-dark rounded-lg p-3">
+                        <p class="text-[9px] font-bold text-text-muted uppercase">Seat(s)</p>
+                        <p class="text-sm font-bold">${booking.seat_no || booking.seatNumber || '---'}</p>
+                    </div>
+                    <div class="border border-border-light dark:border-border-dark rounded-lg p-3">
+                        <p class="text-[9px] font-bold text-text-muted uppercase">Travel Date</p>
+                        <p class="text-sm font-bold">${booking.journey_date || '---'}</p>
+                    </div>
+                    <div class="border border-border-light dark:border-border-dark rounded-lg p-3">
+                        <p class="text-[9px] font-bold text-text-muted uppercase">Passengers</p>
+                        <p class="text-sm font-bold">${booking.passengers || 1}</p>
+                    </div>
+                </div>
+                <!-- Payment -->
+                <div class="bg-background-light dark:bg-background-dark rounded-xl p-4 space-y-2">
+                    <div class="flex justify-between text-xs"><span class="text-text-muted">Payment Status</span><span class="font-bold ${booking.payment_status === 'Completed' ? 'text-green-600' : 'text-amber-600'}">${booking.payment_status || 'Pending'}</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-text-muted">Payment Method</span><span class="font-bold">${(booking.payment_method || '---').toUpperCase()}</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-text-muted">Transaction ID</span><span class="font-mono font-bold text-[10px]">${booking.transaction_id || '---'}</span></div>
+                    <div class="border-t border-border-light dark:border-border-dark pt-2 flex justify-between items-center">
+                        <span class="font-bold text-sm">Total Paid</span>
+                        <span class="text-xl font-extrabold text-primary">₹${(booking.price || 0).toLocaleString()}</span>
+                    </div>
+                </div>
+                <!-- Actions -->
+                <div class="flex gap-2">
+                    <button onclick="downloadTicket('${booking.booking_id}')" class="flex-1 sth-btn flex items-center justify-center gap-2 bg-primary text-white py-2.5 rounded-lg font-bold text-sm">
+                        <span class="material-symbols-outlined text-sm">download</span>Download PDF
+                    </button>
+                    ${status === 'Confirmed' ? `<button onclick="cancelBooking('${booking.booking_id}')" class="flex-1 flex items-center justify-center gap-2 bg-red-500/10 text-red-500 py-2.5 rounded-lg font-bold text-sm border border-red-200 dark:border-red-900 hover:bg-red-500/20 transition">
+                        <span class="material-symbols-outlined text-sm">cancel</span>Cancel
+                    </button>` : ''}
+                </div>
+            </div>
+        `;
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeTicketModal() {
+            document.getElementById('ticket-modal').classList.add('hidden');
+        }
+
+        // ==================== DOWNLOAD TICKET PDF ====================
+        function downloadTicket(bookingId) {
+            const booking = allBookings.find(b => b.booking_id === bookingId);
+            if (!booking) { ToastManager.show('Booking not found', 'error'); return; }
+
+            try {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+
+                // Header
+                doc.setFillColor(19, 182, 236);
+                doc.rect(0, 0, 210, 35, 'F');
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(22);
+                doc.setFont('helvetica', 'bold');
+                doc.text('Sanjay Travel Hub', 15, 18);
+                doc.setFontSize(10);
+                doc.setFont('helvetica', 'normal');
+                doc.text('E-Ticket / Boarding Pass', 15, 28);
+
+                // Booking ref
+                doc.setTextColor(0, 0, 0);
+                doc.setFontSize(10);
+                doc.setFont('helvetica', 'bold');
+                doc.text('BOOKING REFERENCE', 15, 48);
+                doc.setFontSize(16);
+                doc.text(booking.booking_id || '---', 15, 58);
+
+                // Status
+                doc.setFontSize(10);
+                doc.setFont('helvetica', 'normal');
+                doc.text(`Status: ${booking.booking_status || 'Pending'}`, 140, 58);
+
+                // Divider
+                doc.setDrawColor(200, 200, 200);
+                doc.line(15, 65, 195, 65);
+
+                // Details
+                const details = [
+                    ['Operator', booking.operator || '---'],
+                    ['Transport Type', (booking.transport_type || '').toUpperCase()],
+                    ['From', booking.source || '---'],
+                    ['To', booking.destination || '---'],
+                    ['Travel Date', booking.journey_date || '---'],
+                    ['Departure', booking.departure_time || '---'],
+                    ['Duration', booking.duration || '---'],
+                    ['Seat(s)', booking.seat_no || booking.seatNumber || '---'],
+                    ['Passengers', String(booking.passengers || 1)],
+                    ['Passenger Name', booking.passengerName || '---'],
+                    ['Amount Paid', `INR ${(booking.price || 0).toLocaleString()}`],
+                    ['Payment Status', booking.payment_status || 'Pending'],
+                    ['Payment Method', (booking.payment_method || '---').toUpperCase()],
+                    ['Transaction ID', booking.transaction_id || '---'],
+                ];
+
+                let y = 78;
+                details.forEach(([label, value]) => {
+                    doc.setFont('helvetica', 'normal');
+                    doc.setTextColor(100, 100, 100);
+                    doc.setFontSize(9);
+                    doc.text(label, 15, y);
+                    doc.setFont('helvetica', 'bold');
+                    doc.setTextColor(0, 0, 0);
+                    doc.text(value, 80, y);
+                    y += 10;
+                });
+
+                // Footer
+                doc.setDrawColor(200, 200, 200);
+                doc.line(15, y + 5, 195, y + 5);
+                doc.setFontSize(8);
+                doc.setFont('helvetica', 'italic');
+                doc.setTextColor(150, 150, 150);
+                doc.text('This is a system-generated e-ticket. Please carry a valid ID proof.', 15, y + 15);
+                doc.text(`Generated on ${new Date().toLocaleString('en-IN')}`, 15, y + 22);
+                doc.text('Sanjay Travel Hub - AI-Powered Unified Travel Booking', 15, y + 29);
+
+                doc.save(`ticket_${booking.booking_id}.pdf`);
+                ToastManager.show('📥 Ticket PDF downloaded!', 'success');
+            } catch (err) {
+                console.error('PDF generation failed:', err);
+                ToastManager.show('PDF generation failed. Trying server download...', 'warning');
+                // Fallback: try server-generated receipt
+                window.open(`/api/bookings/${bookingId}/receipt`, '_blank');
+            }
+        }
+
+        // ==================== CANCEL BOOKING ====================
+        async function cancelBooking(bookingId) {
+            if (!confirm('Are you sure you want to cancel this booking? Refund will be processed in 5-7 business days.')) return;
+
+            LoadingManager.showOverlay('Cancelling booking...');
+
+            try {
+                const res = await fetch(`/api/bookings/${bookingId}/cancel`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const data = await res.json();
+                LoadingManager.hideOverlay();
+
+                if (data.success) {
+                    ToastManager.show('✅ ' + data.message, 'success');
+                    // Update local data
+                    const idx = allBookings.findIndex(b => b.booking_id === bookingId);
+                    if (idx >= 0) {
+                        allBookings[idx].booking_status = 'Cancelled';
+                        allBookings[idx].payment_status = 'Refund Initiated';
+                    }
+                    applyFilters();
+                    updateStats();
+                    closeTicketModal();
+                } else {
+                    ToastManager.show('❌ ' + (data.message || 'Cancellation failed'), 'error');
+                }
+            } catch {
+                LoadingManager.hideOverlay();
+                ToastManager.show('Network error. Try again.', 'error');
+            }
+        }
+
+        // ==================== TABS ====================
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('active');
+                b.classList.add('text-text-muted', 'font-medium');
+                b.classList.remove('font-bold');
+            });
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+
+            const activeBtn = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+                activeBtn.classList.remove('text-text-muted', 'font-medium');
+                activeBtn.classList.add('font-bold');
+            }
+            const activeContent = document.getElementById(`tab-${tab}`);
+            if (activeContent) activeContent.classList.remove('hidden');
+        }
+
+        // ==================== PROFILE EDIT ====================
+        function openEditProfile() {
+            switchTab('personal');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function saveProfile(e) {
+            e.preventDefault();
+            const user = AuthManager.getUser();
+            const name = document.getElementById('edit-name').value.trim();
+            const phone = document.getElementById('edit-phone').value.trim();
+
+            if (!name) { ToastManager.show('Name is required', 'error'); return; }
+
+            try {
+                const res = await fetch(`/api/users/${user.id}/profile`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ fullName: name, phone })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    // Update local storage
+                    const updatedUser = { ...user, fullName: name };
+                    localStorage.setItem('sth_user', JSON.stringify(updatedUser));
+                    localStorage.setItem('user', JSON.stringify({ fullName: name, email: user.email }));
+
+                    document.getElementById('profile-name').textContent = name;
+                    document.getElementById('profile-phone').textContent = phone || '+91 ---';
+                    const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+                    document.getElementById('profile-avatar').textContent = initials;
+
+                    // Re-render nav
+                    document.getElementById('navbar-container').innerHTML = NavRenderer.render('profile');
+
+                    ToastManager.show('✅ Profile updated successfully!', 'success');
+                } else {
+                    ToastManager.show('Failed to update profile', 'error');
+                }
+            } catch {
+                ToastManager.show('Network error', 'error');
+            }
+        }
+
+        // ==================== CHANGE PASSWORD ====================
+        function openChangePassword() { document.getElementById('password-modal').classList.remove('hidden'); }
+        function closePasswordModal() { document.getElementById('password-modal').classList.add('hidden'); }
+
+        async function handleChangePassword(e) {
+            e.preventDefault();
+            const current = document.getElementById('pw-current').value;
+            const newPw = document.getElementById('pw-new').value;
+            const confirm = document.getElementById('pw-confirm').value;
+
+            if (newPw.length < 6) { ToastManager.show('Password must be at least 6 characters', 'error'); return; }
+            if (newPw !== confirm) { ToastManager.show('Passwords do not match', 'error'); return; }
+
+            const user = AuthManager.getUser();
+            try {
+                const res = await fetch(`/api/users/${user.id}/change-password`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ currentPassword: current, newPassword: newPw })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    ToastManager.show('✅ Password changed successfully!', 'success');
+                    closePasswordModal();
+                    document.getElementById('password-form').reset();
+                } else {
+                    ToastManager.show('❌ ' + (data.message || 'Failed'), 'error');
+                }
+            } catch {
+                ToastManager.show('Network error', 'error');
+            }
+        }
+
+        // ==================== PREFERENCES ====================
+        function savePreferences() {
+            const prefs = {
+                transport: document.getElementById('pref-transport').value,
+                seat: document.getElementById('pref-seat').value,
+                notifications: document.getElementById('pref-notifications').checked
+            };
+            localStorage.setItem('sth_preferences', JSON.stringify(prefs));
+            ToastManager.show('✅ Preferences saved!', 'success');
+        }
+
+        // Load saved preferences
+        (function loadPrefs() {
+            try {
+                const prefs = JSON.parse(localStorage.getItem('sth_preferences') || '{}');
+                if (prefs.transport) document.getElementById('pref-transport').value = prefs.transport;
+                if (prefs.seat) document.getElementById('pref-seat').value = prefs.seat;
+                if (prefs.notifications !== undefined) document.getElementById('pref-notifications').checked = prefs.notifications;
+            } catch { }
+        })();
+    </script>
+</body>
+
+</html>

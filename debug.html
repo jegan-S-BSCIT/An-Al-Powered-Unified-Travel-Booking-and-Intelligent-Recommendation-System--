@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant Debug & Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-lg p-6">
+        <h1 class="text-3xl font-bold mb-6 text-blue-600">
+            <i class="fas fa-bug mr-2"></i>AI Assistant Debug Console
+        </h1>
+
+        <!-- Status Section -->
+        <div class="mb-8 p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <h2 class="text-xl font-bold mb-4">System Status</h2>
+            <div id="statusContainer" class="space-y-2">
+                <div class="flex items-center">
+                    <i class="fas fa-circle text-gray-400 mr-2"></i>
+                    <span>Checking backend...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Controls -->
+        <div class="mb-8 space-y-4">
+            <h2 class="text-xl font-bold">Tests</h2>
+            
+            <button id="healthBtn" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded">
+                <i class="fas fa-heartbeat mr-2"></i>Test Health Endpoint
+            </button>
+
+            <div class="space-y-2">
+                <label class="block font-semibold">Test Message:</label>
+                <div class="flex gap-2">
+                    <input type="text" id="testMessage" placeholder="Enter test message..." value="Best places to visit in Goa" class="flex-1 px-4 py-2 border border-gray-300 rounded">
+                    <button id="sendBtn" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded">
+                        <i class="fas fa-paper-plane mr-2"></i>Send
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Output Section -->
+        <div class="mb-8">
+            <h2 class="text-xl font-bold mb-4">Console Output</h2>
+            <div id="output" class="bg-black text-green-400 p-4 rounded font-mono text-sm max-h-96 overflow-y-auto">
+                <div class="text-gray-500">Waiting for tests...</div>
+            </div>
+        </div>
+
+        <!-- Clear Button -->
+        <button id="clearBtn" class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded">
+            <i class="fas fa-trash mr-2"></i>Clear Console
+        </button>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000';
+        const output = document.getElementById('output');
+        const statusContainer = document.getElementById('statusContainer');
+
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const line = document.createElement('div');
+            let color = 'text-green-400';
+            let icon = '✓';
+
+            if (type === 'error') {
+                color = 'text-red-400';
+                icon = '✗';
+            } else if (type === 'warning') {
+                color = 'text-yellow-400';
+                icon = '⚠';
+            } else if (type === 'info') {
+                color = 'text-blue-400';
+                icon = 'ℹ';
+            }
+
+            line.className = color;
+            line.textContent = `[${timestamp}] ${icon} ${message}`;
+            output.appendChild(line);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function clearOutput() {
+            output.innerHTML = '';
+        }
+
+        async function checkHealth() {
+            log('Testing health endpoint...', 'info');
+            try {
+                const response = await fetch(`${API_URL}/api/health`);
+                if (response.ok) {
+                    const data = await response.json();
+                    log(`✓ Backend is healthy: ${JSON.stringify(data)}`, 'success');
+                    updateStatus('Backend', true);
+                    return true;
+                } else {
+                    log(`✗ Backend returned status ${response.status}`, 'error');
+                    updateStatus('Backend', false);
+                    return false;
+                }
+            } catch (error) {
+                log(`✗ Failed to reach backend: ${error.message}`, 'error');
+                updateStatus('Backend', false);
+                return false;
+            }
+        }
+
+        async function sendTestMessage() {
+            const message = document.getElementById('testMessage').value.trim();
+            if (!message) {
+                log('Please enter a message', 'warning');
+                return;
+            }
+
+            log(`Sending message: "${message}"`, 'info');
+            try {
+                const response = await fetch(`${API_URL}/api/chat`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ message })
+                });
+
+                log(`Backend response status: ${response.status}`, 'info');
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    log(`✗ Error response: ${JSON.stringify(error)}`, 'error');
+                    return;
+                }
+
+                const data = await response.json();
+                log('✓ Message processed successfully', 'success');
+                log(`✓ AI Reply (first 100 chars): ${data.reply.substring(0, 100)}...`, 'success');
+            } catch (error) {
+                log(`✗ Request failed: ${error.message}`, 'error');
+            }
+        }
+
+        function updateStatus(name, isOnline) {
+            const statusHTML = isOnline 
+                ? `<i class="fas fa-circle text-green-500 mr-2"></i><span class="text-green-700"><strong>${name}</strong>: Online</span>`
+                : `<i class="fas fa-circle text-red-500 mr-2"></i><span class="text-red-700"><strong>${name}</strong>: Offline</span>`;
+            
+            if (statusContainer.children.length === 0) {
+                const div = document.createElement('div');
+                div.className = 'flex items-center';
+                div.innerHTML = statusHTML;
+                statusContainer.appendChild(div);
+            }
+        }
+
+        // Event listeners
+        document.getElementById('healthBtn').addEventListener('click', checkHealth);
+        document.getElementById('sendBtn').addEventListener('click', sendTestMessage);
+        document.getElementById('clearBtn').addEventListener('click', clearOutput);
+        document.getElementById('testMessage').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendTestMessage();
+        });
+
+        // Initial check
+        window.addEventListener('load', () => {
+            log('Debug console initialized', 'info');
+            log(`API URL: ${API_URL}`, 'info');
+            checkHealth();
+        });
+    </script>
+</body>
+</html>

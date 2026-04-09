@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Travel Assistant | Sanjay Travel Hub</title>
+    <style>
+        /* Base layout */
+        :root {
+            --bg: #f4f6fb;
+            --card: #ffffff;
+            --primary: #2563eb;
+            --primary-strong: #1d4ed8;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --accent: #22c55e;
+            --user-bubble: #2563eb;
+            --ai-bubble: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+            background: radial-gradient(circle at 20% 20%, #e0eaff 0, #f4f6fb 25%, #f4f6fb 100%);
+            color: var(--text);
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Main container with sidebar layout */
+        .container {
+            display: flex;
+            height: 100vh;
+            flex-direction: row;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--card);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .sidebar-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sidebar-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px 8px;
+        }
+
+        .history-item {
+            padding: 10px 12px;
+            margin: 4px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--text);
+            background: #f8fafc;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.3;
+        }
+
+        .history-item:hover {
+            background: #e0eaff;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .history-item.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary-strong);
+        }
+
+        .sidebar-footer {
+            padding: 12px 8px;
+            border-top: 1px solid var(--border);
+        }
+
+        .clear-history-btn {
+            width: 100%;
+            padding: 10px 12px;
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.2s ease;
+        }
+
+        .clear-history-btn:hover {
+            background: #fecaca;
+            border-color: #f87171;
+        }
+
+        /* Main content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--card);
+            border-bottom: 3px solid var(--primary);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .nav {
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-btn {
+            padding: 8px 12px;
+            background: transparent;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .back-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .brand-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), #60a5fa);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 800;
+            font-size: 18px;
+        }
+
+        .page {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 0;
+            margin: 0;
+        }
+
+        .chat-card {
+            background: var(--card);
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .chat-body {
+            padding: 20px;
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 45%, #ffffff 100%);
+        }
+
+        /* Smooth scrolling */
+        .chat-body::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-body::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chat-body::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        .chat-body::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .bubble-row {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+            animation: slideIn 0.3s ease;
+        }
+
+        .bubble-row.user {
+            justify-content: flex-end;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+            font-size: 13px;
+        }
+
+        .avatar.ai {
+            background: linear-gradient(135deg, #60a5fa, var(--primary));
+        }
+
+        .avatar.user {
+            background: var(--accent);
+        }
+
+        .bubble {
+            max-width: 65%;
+            background: var(--ai-bubble);
+            border-radius: 18px;
+            padding: 14px 16px;
+            color: #0b172a;
+            line-height: 1.5;
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .bubble.user {
+            background: var(--user-bubble);
+            color: #fff;
+        }
+
+        .bubble p {
+            margin: 6px 0;
+        }
+
+        .bubble p:first-child {
+            margin-top: 0;
+        }
+
+        .bubble p:last-child {
+            margin-bottom: 0;
+        }
+
+        .suggestions {
+            padding: 14px 20px;
+            border-top: 1px solid var(--border);
+            background: #f8fafc;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .suggestions button {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #fff;
+            color: var(--text);
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-weight: 600;
+            font-size: 13px;
+            line-height: 1.3;
+        }
+
+        .suggestions button:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.15);
+            background: #f0f4ff;
+        }
+
+        .input-bar {
+            display: flex;
+            gap: 10px;
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+            background: #fff;
+        }
+
+        .input-bar input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.15s ease;
+        }
+
+        .input-bar input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .send-btn {
+            width: 46px;
+            height: 46px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+            color: #fff;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+            flex-shrink: 0;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .typing {
+            display: inline-block;
+            min-width: 60px;
+        }
+
+        .dots span {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            margin-right: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: blink 1.2s infinite;
+        }
+
+        .dots span:nth-child(2) { animation-delay: 0.2s; }
+        .dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes blink {
+            0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+            40% { opacity: 1; transform: translateY(-4px); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Modal for confirmation */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 24px;
+            max-width: 400px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 12px;
+            color: var(--text);
+        }
+
+        .modal-text {
+            font-size: 14px;
+            color: var(--muted);
+            margin: 0 0 20px;
+            line-height: 1.5;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .modal-btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .modal-btn.cancel {
+            background: #e2e8f0;
+            color: var(--text);
+        }
+
+        .modal-btn.cancel:hover {
+            background: #cbd5e1;
+        }
+
+        .modal-btn.confirm {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        .modal-btn.confirm:hover {
+            background: #dc2626;
+        }
+
+        @keyframes modalSlideIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+
+            .bubble {
+                max-width: 85%;
+            }
+
+            .suggestions {
+                grid-template-columns: 1fr;
+            }
+
+            .nav {
+                padding: 12px 16px;
+                gap: 10px;
+            }
+
+            .brand {
+                font-size: 16px;
+            }
+
+            .brand-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 16px;
+            }
+
+            .back-btn {
+                padding: 6px 10px;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .bubble {
+                max-width: 90%;
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+
+            .input-bar {
+                padding: 12px 14px;
+            }
+
+            .chat-body {
+                padding: 14px;
+                gap: 10px;
+            }
+
+            .suggestions button {
+                font-size: 12px;
+                padding: 8px 10px;
+            }
+
+            .send-btn {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Container with sidebar + main content -->
+    <div class="container">
+        <!-- Sidebar for chat history -->
+        <aside class="sidebar">
+            <div class="sidebar-header">💬 Chat History</div>
+            <div id="historyList" class="sidebar-content"></div>
+            <div class="sidebar-footer">
+                <button class="clear-history-btn" id="clearHistoryBtn">🗑 Clear History</button>
+            </div>
+        </aside>
+
+        <!-- Main content area -->
+        <div class="main-content">
+            <header>
+                <div class="nav">
+                    <div class="nav-left">
+                        <button class="back-btn" id="backBtn">← Back</button>
+                        <a class="brand" href="index.html">
+                            <span class="brand-icon">✈</span>
+                            <span>Sanjay Travel Hub</span>
+                        </a>
+                    </div>
+                    <span style="color: var(--muted); font-weight: 600; font-size: 14px;">AI Travel Assistant</span>
+                </div>
+            </header>
+
+            <main class="page">
+                <section class="chat-card" aria-live="polite">
+                    <div id="chatMessages" class="chat-body"></div>
+
+                    <div class="suggestions" aria-label="Quick suggestions">
+                        <button type="button" data-suggest="Best places to visit in Goa">🏖️ Best places in Goa</button>
+                        <button type="button" data-suggest="Famous food in Chennai">🍽️ Famous food in Chennai</button>
+                        <button type="button" data-suggest="Cheap hotels near Marina Beach">🏨 Cheap hotels near Marina Beach</button>
+                        <button type="button" data-suggest="Plan a 3-day trip to Kerala">📅 Plan 3-day Kerala trip</button>
+                        <button type="button" data-suggest="Best time to visit Manali">🌤️ Best time to visit Manali</button>
+                        <button type="button" data-suggest="Student travel tips for Rajasthan">🎒 Student tips for Rajasthan</button>
+                    </div>
+
+                    <div class="input-bar">
+                        <input id="aiInput" type="text" placeholder="Ask me anything about travel..." aria-label="Type your travel question" autocomplete="off">
+                        <button id="sendBtn" class="send-btn" aria-label="Send message">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12l7-7m-7 7l7 7" />
+                            </svg>
+                        </button>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal for delete confirmation -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal">
+            <h3 class="modal-title">Clear Chat History?</h3>
+            <p class="modal-text">This will permanently delete all saved chats. This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button class="modal-btn cancel" id="cancelBtn">Cancel</button>
+                <button class="modal-btn confirm" id="confirmBtn">Clear History</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // ========== CONFIGURATION ==========
+        const API_URL = '/api/chat';
+        const CHAT_STORAGE_KEY = 'sthub_ai_chat_history';
+        const HISTORY_STORAGE_KEY = 'sthub_ai_history_items';
+        const MAX_HISTORY = 50;
+        const MAX_HISTORY_ITEMS = 20;
+
+        // ========== STATE ==========
+        let chatHistory = [];
+        let historyItems = []; // Array of {id, question, timestamp}
+        let currentConversationId = null;
+
+        // ========== UTILITY FUNCTIONS ==========
+
+        /**
+         * Escape HTML to prevent injection
+         */
+        function escapeHtml(text) {
+            return text
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        /**
+         * Generate unique ID for conversations
+         */
+        function generateId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2);
+        }
+
+        /**
+         * Format AI response text into HTML
+         */
+        function formatAIText(text) {
+            return text
+                .split(/\n+/)
+                .map(part => `<p style="margin: 6px 0;">${escapeHtml(part)}</p>`)
+                .join('');
+        }
+
+        /**
+         * Truncate text for sidebar display
+         */
+        function truncateText(text, maxLength = 40) {
+            return text.length > maxLength ? text.substring(0, maxLength) + '...' : text;
+        }
+
+        // ========== HISTORY MANAGEMENT ==========
+
+        /**
+         * Save chat history to localStorage
+         */
+        function saveChat(convId, history) {
+            try {
+                const chats = JSON.parse(localStorage.getItem(CHAT_STORAGE_KEY) || '{}');
+                chats[convId] = history;
+                localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(chats));
+            } catch (e) {
+                console.error('Error saving chat:', e);
+            }
+        }
+
+        /**
+         * Load chat history from localStorage
+         */
+        function loadChat(convId) {
+            try {
+                const chats = JSON.parse(localStorage.getItem(CHAT_STORAGE_KEY) || '{}');
+                return chats[convId] || [];
+            } catch (e) {
+                console.error('Error loading chat:', e);
+                return [];
+            }
+        }
+
+        /**
+         * Save history item metadata to localStorage
+         */
+        function saveHistoryItems() {
+            try {
+                localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(historyItems));
+            } catch (e) {
+                console.error('Error saving history items:', e);
+            }
+        }
+
+        /**
+         * Load history item metadata from localStorage
+         */
+        function loadHistoryItems() {
+            try {
+                historyItems = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || '[]');
+                updateHistoryUI();
+            } catch (e) {
+                console.error('Error loading history items:', e);
+                historyItems = [];
+            }
+        }
+
+        /**
+         * Add new item to history
+         */
+        function addToHistory(question) {
+            const id = generateId();
+            historyItems.unshift({
+                id,
+                question: truncateText(question),
+                fullQuestion: question,
+                timestamp: new Date().toLocaleString()
+            });
+
+            // Keep only last MAX_HISTORY_ITEMS
+            if (historyItems.length > MAX_HISTORY_ITEMS) {
+                const removed = historyItems.splice(MAX_HISTORY_ITEMS);
+                // Delete corresponding chats from storage
+                try {
+                    const chats = JSON.parse(localStorage.getItem(CHAT_STORAGE_KEY) || '{}');
+                    removed.forEach(item => delete chats[item.id]);
+                    localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(chats));
+                } catch (e) {
+                    console.error('Error cleaning up old chats:', e);
+                }
+            }
+
+            saveHistoryItems();
+            updateHistoryUI();
+            return id;
+        }
+
+        /**
+         * Clear all history
+         */
+        function clearAllHistory() {
+            try {
+                localStorage.removeItem(CHAT_STORAGE_KEY);
+                localStorage.removeItem(HISTORY_STORAGE_KEY);
+                historyItems = [];
+                chatHistory = [];
+                currentConversationId = null;
+                clearChatDisplay();
+                updateHistoryUI();
+            } catch (e) {
+                console.error('Error clearing history:', e);
+            }
+        }
+
+        /**
+         * Update sidebar history UI
+         */
+        function updateHistoryUI() {
+            const list = document.getElementById('historyList');
+            list.innerHTML = '';
+
+            if (historyItems.length === 0) {
+                list.innerHTML = '<div style="padding: 12px; color: var(--muted); font-size: 13px; text-align: center;">No history yet</div>';
+                return;
+            }
+
+            historyItems.forEach(item => {
+                const div = document.createElement('div');
+                div.className = `history-item ${item.id === currentConversationId ? 'active' : ''}`;
+                div.textContent = item.question;
+                div.title = item.fullQuestion;
+                div.addEventListener('click', () => loadConversation(item.id, item.fullQuestion));
+                list.appendChild(div);
+            });
+        }
+
+        /**
+         * Load a previous conversation
+         */
+        function loadConversation(convId, fullQuestion) {
+            currentConversationId = convId;
+            chatHistory = loadChat(convId);
+            clearChatDisplay();
+
+            // Reload messages
+            chatHistory.forEach(msg => {
+                appendMessage({
+                    text: msg.text,
+                    sender: msg.sender,
+                    isHtml: msg.sender === 'bot'
+                });
+            });
+
+            updateHistoryUI();
+        }
+
+        /**
+         * Clear chat display
+         */
+        function clearChatDisplay() {
+            const chat = document.getElementById('chatMessages');
+            chat.innerHTML = '';
+        }
+
+        // ========== UI FUNCTIONS ==========
+
+        /**
+         * Append message to chat display
+         */
+        function appendMessage({ text, sender, isHtml = false, meta = '' }) {
+            const chat = document.getElementById('chatMessages');
+            const row = document.createElement('div');
+            row.className = `bubble-row ${sender === 'user' ? 'user' : ''}`;
+
+            const avatar = document.createElement('div');
+            avatar.className = `avatar ${sender === 'user' ? 'user' : 'ai'}`;
+            avatar.textContent = sender === 'user' ? 'U' : 'AI';
+
+            const bubble = document.createElement('div');
+            bubble.className = `bubble ${sender === 'user' ? 'user' : ''}`;
+            bubble.innerHTML = isHtml ? text : escapeHtml(text);
+
+            row.appendChild(avatar);
+            row.appendChild(bubble);
+
+            if (meta) {
+                const metaEl = document.createElement('div');
+                metaEl.className = 'meta';
+                metaEl.textContent = meta;
+                row.appendChild(metaEl);
+            }
+
+            chat.appendChild(row);
+            // Smooth scroll to latest message
+            setTimeout(() => {
+                chat.scrollTop = chat.scrollHeight;
+            }, 0);
+        }
+
+        /**
+         * Show typing indicator
+         */
+        function showTyping() {
+            const chat = document.getElementById('chatMessages');
+            if (document.getElementById('typing')) return;
+
+            const row = document.createElement('div');
+            row.className = 'bubble-row';
+            row.id = 'typing';
+
+            const avatar = document.createElement('div');
+            avatar.className = 'avatar ai';
+            avatar.textContent = 'AI';
+
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            bubble.innerHTML = '<span class="typing dots"><span></span><span></span><span></span></span>';
+
+            row.appendChild(avatar);
+            row.appendChild(bubble);
+            chat.appendChild(row);
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        /**
+         * Hide typing indicator
+         */
+        function hideTyping() {
+            const t = document.getElementById('typing');
+            if (t) t.remove();
+        }
+
+        // ========== SEND MESSAGE ==========
+
+        /**
+         * Send message to backend and get AI response
+         */
+        async function sendMessage() {
+            const input = document.getElementById('aiInput');
+            const btn = document.getElementById('sendBtn');
+            const text = input.value.trim();
+
+            if (!text) return;
+
+            // Create new conversation if none exists
+            if (!currentConversationId) {
+                currentConversationId = addToHistory(text);
+            }
+
+            // Display user message
+            appendMessage({ text, sender: 'user' });
+            chatHistory.push({ text, sender: 'user' });
+            saveChat(currentConversationId, chatHistory);
+
+            input.value = '';
+            btn.disabled = true;
+            showTyping();
+
+            // Send to backend
+            const body = {
+                message: text,
+                history: chatHistory
+            };
+
+            try {
+                const resp = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+
+                const data = await resp.json();
+                hideTyping();
+                btn.disabled = false;
+
+                if (!resp.ok || data.reply === undefined) {
+                    const fallbackMsg = '❌ AI service is temporarily unavailable. Please try again later.';
+                    appendMessage({ text: fallbackMsg, sender: 'bot', isHtml: false });
+                    chatHistory.push({ text: fallbackMsg, sender: 'bot' });
+                    saveChat(currentConversationId, chatHistory);
+                    return;
+                }
+
+                const replyText = data.reply || 'AI service is temporarily unavailable. Please try again later.';
+                const formatted = formatAIText(replyText);
+                appendMessage({ text: formatted, sender: 'bot', isHtml: true });
+                chatHistory.push({ text: replyText, sender: 'bot' });
+                saveChat(currentConversationId, chatHistory);
+
+            } catch (err) {
+                hideTyping();
+                btn.disabled = false;
+                const fallbackMsg = '❌ Connection error. Please try again later.';
+                appendMessage({ text: fallbackMsg, sender: 'bot', isHtml: false });
+                chatHistory.push({ text: fallbackMsg, sender: 'bot' });
+                saveChat(currentConversationId, chatHistory);
+            }
+        }
+
+        // ========== EVENT LISTENERS ==========
+
+        function initEventListeners() {
+            // Back button
+            document.getElementById('backBtn').addEventListener('click', () => {
+                window.history.back();
+            });
+
+            // Send button
+            document.getElementById('sendBtn').addEventListener('click', sendMessage);
+
+            // Enter key
+            document.getElementById('aiInput').addEventListener('keydown', e => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+
+            // Quick suggestions
+            document.querySelectorAll('[data-suggest]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.getElementById('aiInput').value = btn.dataset.suggest;
+                    sendMessage();
+                });
+            });
+
+            // Clear history button
+            document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+                document.getElementById('confirmModal').classList.add('active');
+            });
+
+            // Modal buttons
+            document.getElementById('cancelBtn').addEventListener('click', () => {
+                document.getElementById('confirmModal').classList.remove('active');
+            });
+
+            document.getElementById('confirmBtn').addEventListener('click', () => {
+                document.getElementById('confirmModal').classList.remove('active');
+                clearAllHistory();
+            });
+
+            // Close modal on overlay click
+            document.getElementById('confirmModal').addEventListener('click', (e) => {
+                if (e.target.id === 'confirmModal') {
+                    document.getElementById('confirmModal').classList.remove('active');
+                }
+            });
+        }
+
+        // ========== INITIALIZATION ==========
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load history from localStorage
+            loadHistoryItems();
+
+            // Initialize event listeners
+            initEventListeners();
+
+            // Check if there's an initial prompt from search bar
+            const initialPrompt = sessionStorage.getItem('ai_initial_prompt');
+            
+            if (initialPrompt) {
+                // Clear the initial prompt from session storage
+                sessionStorage.removeItem('ai_initial_prompt');
+                
+                // Auto-fill and send the initial prompt
+                const input = document.getElementById('aiInput');
+                input.value = initialPrompt;
+                
+                // Add slight delay to ensure UI is ready
+                setTimeout(() => {
+                    sendMessage();
+                }, 300);
+            } else if (historyItems.length === 0) {
+                // Show greeting if no history and no initial prompt
+                const greeting = `👋 Welcome to your AI Travel Assistant!
+
+I'm here to help with:
+• 🏖️ Tourist places & attractions
+• 🍽️ Local food recommendations
+• 🏨 Budget-friendly hotels
+• 📅 Trip planning (1-7 days)
+• 🎒 Student travel tips
+• 🌤️ Best time to visit places
+• 🚂 Transport options
+
+Just ask me anything! Your questions will be saved in the sidebar.`;
+                appendMessage({ text: greeting, sender: 'bot' });
+            }
+        });
+    </script>
+</body>
+</html>
+</body>
+</html>

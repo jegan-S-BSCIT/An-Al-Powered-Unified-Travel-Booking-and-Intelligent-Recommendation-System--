@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Assistant | Sanjay Travel Hub</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13b6ec",
+                        "primary-hover": "#0ea5d7",
+                        "background-light": "#f8fbfc",
+                        "background-dark": "#101d22",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a2c32",
+                        "text-main": "#0d181b",
+                        "text-sub": "#4c869a",
+                        "border-light": "#e7f0f3",
+                        "border-dark": "#2a3e45",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+        .typing-dot {
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-white font-display overflow-hidden h-screen flex w-full">
+<!-- Side Navigation -->
+<aside class="w-80 h-full flex flex-col border-r border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark hidden md:flex shrink-0 z-20 transition-colors duration-200">
+<div class="p-5 flex flex-col h-full">
+<!-- Header User Profile -->
+<div class="flex items-center gap-3 mb-8">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-12 shadow-sm" data-alt="User profile picture showing a smiling person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCb5xpDdxy5MJBPeGEkG5zXLXuirTOJTVcXqnQIjUjlDH90DQiOxzE7o_7I0-rMpE8JunKyYdjEJyjCw4NuvVA3DRQOF0RNWJF4SPymniEnMdXoLWwVRrG-Cvp36K94cgfl5bOmoV-zBAdJAAHVAsLRgNhK-FtloCGA6-I6l5PuxXOIHoY2pLjhXHaYAiU-f4hwK3eiHqZKFmAaC66sGmdOVu8gfayBVmqvJnGFWYq141ciDnH73WpINn1T28AqgvYviWycbIYSE3g");'></div>
+<div class="flex flex-col">
+<h1 class="text-text-main dark:text-white text-base font-bold leading-tight" id="aiUserName">Traveler</h1>
+<p class="text-text-sub dark:text-gray-400 text-xs font-medium">Member</p>
+</div>
+</div>
+<!-- New Chat Button -->
+<button class="flex items-center justify-center gap-2 w-full py-3 px-4 bg-primary hover:bg-primary-hover text-white rounded-xl transition-all shadow-md shadow-primary/20 mb-6 group">
+<span class="material-symbols-outlined text-[20px] font-bold">add</span>
+<span class="text-sm font-bold">New Chat</span>
+</button>
+<!-- History Section -->
+<div class="flex flex-col flex-1 overflow-y-auto min-h-0">
+<h3 class="text-text-sub dark:text-gray-500 text-xs font-bold uppercase tracking-wider mb-3 px-2">Recent Trips</h3>
+<div class="flex flex-col gap-1">
+<!-- Active Item -->
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-border-light dark:bg-gray-800/50 border border-transparent dark:border-gray-700 cursor-pointer">
+<span class="material-symbols-outlined text-primary text-[20px]">chat_bubble</span>
+<div class="flex flex-col overflow-hidden">
+<p class="text-text-main dark:text-white text-sm font-semibold truncate">Kerala Budget Trip</p>
+<p class="text-text-sub dark:text-gray-400 text-xs truncate">Just now</p>
+</div>
+</div>
+<!-- History Items -->
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-background-light dark:hover:bg-gray-800 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-text-sub group-hover:text-text-main dark:text-gray-500 dark:group-hover:text-gray-300 text-[20px]">history</span>
+<div class="flex flex-col overflow-hidden">
+<p class="text-text-main dark:text-gray-300 text-sm font-medium truncate">Paris Itinerary Draft</p>
+<p class="text-text-sub dark:text-gray-500 text-xs truncate">Yesterday</p>
+</div>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-background-light dark:hover:bg-gray-800 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-text-sub group-hover:text-text-main dark:text-gray-500 dark:group-hover:text-gray-300 text-[20px]">history</span>
+<div class="flex flex-col overflow-hidden">
+<p class="text-text-main dark:text-gray-300 text-sm font-medium truncate">Weekend Getaway Goa</p>
+<p class="text-text-sub dark:text-gray-500 text-xs truncate">Last week</p>
+</div>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-background-light dark:hover:bg-gray-800 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-text-sub group-hover:text-text-main dark:text-gray-500 dark:group-hover:text-gray-300 text-[20px]">history</span>
+<div class="flex flex-col overflow-hidden">
+<p class="text-text-main dark:text-gray-300 text-sm font-medium truncate">Flight Refund Query</p>
+<p class="text-text-sub dark:text-gray-500 text-xs truncate">2 weeks ago</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Menu -->
+<div class="pt-4 mt-2 border-t border-border-light dark:border-border-dark flex items-center justify-between">
+<a href="user_central_dashboard.html" class="p-2 text-text-sub hover:text-text-main dark:text-gray-500 dark:hover:text-white transition-colors rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" title="Dashboard">
+<span class="material-symbols-outlined">settings</span>
+</a>
+<a href="aitravel.html" class="p-2 text-text-sub hover:text-text-main dark:text-gray-500 dark:hover:text-white transition-colors rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" title="Help">
+<span class="material-symbols-outlined">help</span>
+</a>
+<a href="index.html" class="p-2 text-text-sub hover:text-text-main dark:text-gray-500 dark:hover:text-white transition-colors rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" title="Logout">
+<span class="material-symbols-outlined">logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-full relative bg-background-light dark:bg-background-dark">
+<!-- Top Navigation Bar -->
+<header class="h-16 shrink-0 flex items-center justify-between px-6 bg-surface-light/80 dark:bg-surface-dark/90 backdrop-blur-md border-b border-border-light dark:border-border-dark z-10">
+<div class="flex items-center gap-3">
+<button class="md:hidden p-2 -ml-2 text-text-main dark:text-white rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex items-center gap-2">
+<div class="size-8 rounded-full bg-gradient-to-br from-primary to-blue-600 flex items-center justify-center text-white shadow-sm">
+<span class="material-symbols-outlined text-[18px]">smart_toy</span>
+</div>
+<div>
+<h2 class="text-text-main dark:text-white text-base font-bold leading-none">Sanjay Travel Hub</h2>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="block size-2 rounded-full bg-green-500 animate-pulse"></span>
+<span class="text-[11px] font-medium text-text-sub dark:text-gray-400">Online</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="hidden sm:flex items-center justify-center h-9 px-3 text-xs font-bold text-text-main dark:text-gray-200 bg-border-light dark:bg-gray-800 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors gap-2">
+<span class="material-symbols-outlined text-[18px]">ios_share</span>
+                    Export
+                </button>
+<button class="flex items-center justify-center size-9 text-text-main dark:text-gray-200 bg-border-light dark:bg-gray-800 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Chat History / Stream -->
+<div class="flex-1 overflow-y-auto p-4 sm:p-6 scroll-smooth" id="chat-container">
+<div class="max-w-3xl mx-auto flex flex-col gap-6 pb-4">
+<!-- Date Separator -->
+<div class="flex justify-center">
+<span class="px-3 py-1 bg-gray-200 dark:bg-gray-800 rounded-full text-[10px] font-bold text-text-sub dark:text-gray-400 uppercase tracking-wide">Today</span>
+</div>
+
+<!-- ========== ADDED: Welcome Message ========== -->
+<!-- AI Welcome Message -->
+<div class="flex items-end gap-3 self-start max-w-[90%] sm:max-w-[80%]">
+<div class="bg-gradient-to-br from-primary to-blue-600 size-9 rounded-full shrink-0 flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-white text-[18px]">smart_toy</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-xs text-text-sub dark:text-gray-400 font-medium ml-1">Sanjay Travel Hub</span>
+<div class="bg-white dark:bg-surface-dark p-4 rounded-2xl rounded-bl-none shadow-sm border border-border-light dark:border-border-dark text-text-main dark:text-gray-100 text-[15px] leading-relaxed">
+                            <p>Hello! I am your Sanjay Travel Hub AI Assistant.</p>
+                            <p class="mt-2">I can help you plan trips, suggest tourist places, local food, hotels, and guide you to book tickets.</p>
+                            <p class="mt-2 font-semibold">What would you like to do today?</p>
+                        </div>
+</div>
+</div>
+
+<!-- ========== ADDED: Quick Action Buttons ========== -->
+<!-- Quick Action Buttons Section -->
+<div class="flex flex-col gap-3 self-start">
+<p class="text-xs text-text-sub dark:text-gray-400 font-medium ml-1">Quick Actions:</p>
+<div class="flex flex-wrap gap-2">
+<!-- Tourist Places Button -->
+<button onclick="handleQuickAction('places')" class="px-3 py-2 rounded-lg bg-gradient-to-r from-blue-100 to-blue-50 dark:from-blue-900/30 dark:to-blue-800/20 border border-blue-300 dark:border-blue-700 text-text-main dark:text-gray-200 text-xs font-semibold hover:border-primary hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-all cursor-pointer">
+🌍 Tourist Places
+</button>
+<!-- Local Food Button -->
+<button onclick="handleQuickAction('food')" class="px-3 py-2 rounded-lg bg-gradient-to-r from-green-100 to-green-50 dark:from-green-900/30 dark:to-green-800/20 border border-green-300 dark:border-green-700 text-text-main dark:text-gray-200 text-xs font-semibold hover:border-primary hover:bg-green-100 dark:hover:bg-green-900/50 transition-all cursor-pointer">
+🍴 Local Food
+</button>
+<!-- Hotels Button -->
+<button onclick="handleQuickAction('hotels')" class="px-3 py-2 rounded-lg bg-gradient-to-r from-purple-100 to-purple-50 dark:from-purple-900/30 dark:to-purple-800/20 border border-purple-300 dark:border-purple-700 text-text-main dark:text-gray-200 text-xs font-semibold hover:border-primary hover:bg-purple-100 dark:hover:bg-purple-900/50 transition-all cursor-pointer">
+🏨 Hotels
+</button>
+<!-- Plan Trip Button -->
+<button onclick="handleQuickAction('plan')" class="px-3 py-2 rounded-lg bg-gradient-to-r from-orange-100 to-orange-50 dark:from-orange-900/30 dark:to-orange-800/20 border border-orange-300 dark:border-orange-700 text-text-main dark:text-gray-200 text-xs font-semibold hover:border-primary hover:bg-orange-100 dark:hover:bg-orange-900/50 transition-all cursor-pointer">
+🧳 Plan My Trip
+</button>
+<!-- Book Tickets Button -->
+<button onclick="handleQuickAction('book')" class="px-3 py-2 rounded-lg bg-gradient-to-r from-red-100 to-red-50 dark:from-red-900/30 dark:to-red-800/20 border border-red-300 dark:border-red-700 text-text-main dark:text-gray-200 text-xs font-semibold hover:border-primary hover:bg-red-100 dark:hover:bg-red-900/50 transition-all cursor-pointer">
+🎫 Book Tickets
+</button>
+</div>
+</div>
+
+<!-- AI Message 1 -->
+<div class="flex items-end gap-3 self-start max-w-[90%] sm:max-w-[80%]">
+<div class="bg-gradient-to-br from-primary to-blue-600 size-9 rounded-full shrink-0 flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-white text-[18px]">smart_toy</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-xs text-text-sub dark:text-gray-400 font-medium ml-1">Sanjay Travel Hub</span>
+<div class="bg-white dark:bg-surface-dark p-4 rounded-2xl rounded-bl-none shadow-sm border border-border-light dark:border-border-dark text-text-main dark:text-gray-100 text-[15px] leading-relaxed">
+                            <span id="aiGreetingMessage">Hello! I'm ready to help you plan your next adventure. Where are we heading today?</span>
+                        </div>
+</div>
+</div>
+<!-- User Message 1 -->
+<div class="flex items-end gap-3 self-end max-w-[90%] sm:max-w-[80%] flex-row-reverse">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-9 shrink-0 shadow-sm" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDxegZgER18KaqX-A_ApoL8hnZx2OX3yC5ys6kKFbNmUV9v46kYjCkYO-OJoahQoBJfDmAdXoyUz264nB7B-4Lm9zUhhJyag6dVZWn1_aOZiioHqzzivRkafZr4bayEar2pfZsh2KwFkwQhe9aBmYwCTbY34vV38mL7cd5stWuFesP3cMTcuLponifW9nFiEphIWCp3djsG5qnzC4dk4BGKr1IWbnWq96gNwA4-wM78JAjT2rXQ_MR31Cqn--CHrtIE-totoZ6KBLI");'></div>
+<div class="flex flex-col gap-1 items-end">
+<span class="text-xs text-text-sub dark:text-gray-400 font-medium mr-1">You</span>
+<div class="bg-primary p-4 rounded-2xl rounded-br-none shadow-md text-white text-[15px] leading-relaxed">
+                            Plan a 3-day trip to Kerala for a student budget. I'm interested in nature and backwaters.
+                        </div>
+</div>
+</div>
+<!-- AI Message 2 (Rich Content) -->
+<div class="flex items-end gap-3 self-start w-full max-w-[90%] sm:max-w-[85%] lg:max-w-[75%]">
+<div class="bg-gradient-to-br from-primary to-blue-600 size-9 rounded-full shrink-0 flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-white text-[18px]">smart_toy</span>
+</div>
+<div class="flex flex-col gap-1 w-full">
+<span class="text-xs text-text-sub dark:text-gray-400 font-medium ml-1">Sanjay Travel Hub</span>
+<div class="bg-white dark:bg-surface-dark p-4 rounded-2xl rounded-bl-none shadow-sm border border-border-light dark:border-border-dark text-text-main dark:text-gray-100 text-[15px] leading-relaxed flex flex-col gap-4">
+<p>Kerala is a fantastic choice! For a student budget, I recommend focusing on Alleppey and Munnar. Here is a curated itinerary that fits your budget:</p>
+<!-- Card Component Inside Chat -->
+<div class="flex flex-col sm:flex-row gap-4 bg-background-light dark:bg-black/20 rounded-xl p-3 sm:p-4 border border-border-light dark:border-border-dark hover:border-primary/30 transition-colors cursor-pointer group">
+<div class="w-full sm:w-32 h-32 sm:h-auto shrink-0 bg-center bg-cover rounded-lg" data-alt="Serene backwaters of Kerala with houseboats" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAIRESB7WSQbnLXqKdelwiLkvlwSPmxY4MQof8UI8Jm9Obv3wyLu0cZx0IbCW-4u8pHlHUcZqsTlda3ficioGSsdGHu3AjUzSuwzLjeWkt6U8svu9_Tac-iO4wVPrxiku4SnZ_Pg-HQPM91ri_wmZoYXlOwcYqJci-dGJN85PW7AGew3ptvhlZeQmtykqwjS9--aFXDqMuKrIm2SpPhCOoYM7KmqG4fgxjBQ2iajL0yQBsF9tbJ7xYd_Eu6SUGoz9fi0XLorSaoN5A");'></div>
+<div class="flex flex-col flex-1 gap-2 justify-between py-1">
+<div>
+<div class="flex justify-between items-start gap-2">
+<h4 class="text-text-main dark:text-white font-bold text-base leading-tight group-hover:text-primary transition-colors">Kerala Backwaters &amp; Hills</h4>
+<span class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide whitespace-nowrap">Best Value</span>
+</div>
+<p class="text-text-sub dark:text-gray-400 text-xs mt-1">Alleppey • Munnar • Kochi</p>
+<div class="flex flex-wrap gap-2 mt-2">
+<span class="text-xs bg-white dark:bg-gray-800 border border-border-light dark:border-gray-700 px-2 py-1 rounded text-text-main dark:text-gray-300">3 Days / 2 Nights</span>
+<span class="text-xs bg-white dark:bg-gray-800 border border-border-light dark:border-gray-700 px-2 py-1 rounded text-text-main dark:text-gray-300">Shared Transport</span>
+</div>
+</div>
+<div class="flex items-center justify-between mt-2 pt-2 border-t border-border-light dark:border-gray-700/50">
+<p class="text-text-main dark:text-white font-bold">₹5,999 <span class="text-[10px] font-normal text-text-sub dark:text-gray-400">/ person</span></p>
+<button class="text-primary hover:text-primary-hover text-xs font-bold flex items-center gap-1">
+                                            View Details <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<p>Would you like me to find cheap hostels in Alleppey or check train tickets from your location?</p>
+</div>
+</div>
+</div>
+<!-- AI Typing Indicator (Visual flair) -->
+<div class="flex items-end gap-3 self-start">
+<div class="bg-gradient-to-br from-primary to-blue-600 size-9 rounded-full shrink-0 flex items-center justify-center shadow-sm opacity-50">
+<span class="material-symbols-outlined text-white text-[18px]">smart_toy</span>
+</div>
+<div class="bg-white dark:bg-surface-dark px-4 py-3 rounded-2xl rounded-bl-none shadow-sm border border-border-light dark:border-border-dark flex gap-1">
+<div class="size-2 bg-gray-400 rounded-full typing-dot"></div>
+<div class="size-2 bg-gray-400 rounded-full typing-dot"></div>
+<div class="size-2 bg-gray-400 rounded-full typing-dot"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="shrink-0 p-4 sm:p-6 bg-surface-light dark:bg-surface-dark border-t border-border-light dark:border-border-dark z-20">
+<div class="max-w-3xl mx-auto flex flex-col gap-3">
+<!-- Quick Reply Chips -->
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide mask-fade">
+<button class="shrink-0 px-3 py-1.5 rounded-lg bg-background-light dark:bg-gray-800 border border-border-light dark:border-gray-700 text-text-main dark:text-gray-300 text-xs font-semibold hover:border-primary hover:text-primary transition-colors whitespace-nowrap">
+                        Cheap hostels in Alleppey
+                    </button>
+<button class="shrink-0 px-3 py-1.5 rounded-lg bg-background-light dark:bg-gray-800 border border-border-light dark:border-gray-700 text-text-main dark:text-gray-300 text-xs font-semibold hover:border-primary hover:text-primary transition-colors whitespace-nowrap">
+                        Train availability
+                    </button>
+<button class="shrink-0 px-3 py-1.5 rounded-lg bg-background-light dark:bg-gray-800 border border-border-light dark:border-gray-700 text-text-main dark:text-gray-300 text-xs font-semibold hover:border-primary hover:text-primary transition-colors whitespace-nowrap">
+                        Modify budget
+                    </button>
+<button class="shrink-0 px-3 py-1.5 rounded-lg bg-background-light dark:bg-gray-800 border border-border-light dark:border-gray-700 text-text-main dark:text-gray-300 text-xs font-semibold hover:border-primary hover:text-primary transition-colors whitespace-nowrap">
+                        Show packing list
+                    </button>
+</div>
+<!-- Input Box -->
+<div class="relative flex items-end gap-2 bg-background-light dark:bg-gray-800/50 border border-border-light dark:border-gray-700 rounded-2xl p-2 focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all shadow-sm">
+<button class="p-2 text-text-sub dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors rounded-xl hover:bg-white dark:hover:bg-gray-700 shrink-0 self-end mb-0.5">
+<span class="material-symbols-outlined text-[22px]">add_circle</span>
+</button>
+<textarea id="chat-input" class="w-full bg-transparent border-0 text-text-main dark:text-white placeholder:text-text-sub/70 dark:placeholder:text-gray-500 focus:ring-0 resize-none py-3 max-h-32 text-sm leading-relaxed" placeholder="Message Sanjay Travel Hub..." rows="1" style="min-height: 44px;"></textarea>
+<div class="flex items-center gap-1 shrink-0 self-end mb-0.5">
+<button class="p-2 text-text-sub dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors rounded-xl hover:bg-white dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+<!-- ========== ADDED: Send Button Handler ========== -->
+<button onclick="sendMessage()" class="p-2 bg-primary hover:bg-primary-hover text-white rounded-xl transition-colors shadow-md shadow-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+</div>
+</div>
+<p class="text-center text-[10px] text-text-sub dark:text-gray-500">
+                    Sanjay Travel Hub can make mistakes. Consider checking important travel information.
+                </p>
+</div>
+</div>
+</main>
+<!-- Overlay for mobile menu (hidden by default) -->
+<div class="fixed inset-0 bg-black/50 z-10 hidden md:hidden"></div>
+
+<!-- ========== ADDED: JavaScript Chatbot Logic ========== -->
+<script>
+// ===== CHATBOT LOGIC =====
+const API_URL = window.location.origin.startsWith('http') ? window.location.origin : 'http://localhost:5000';
+const CHAT_STORAGE_KEY = 'ai_travel_chat_history';
+const MAX_HISTORY = 50;
+
+function escapeHtml(text) {
+    return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
+function formatAIResponse(text) {
+    const escaped = escapeHtml(text || '');
+    const withLinks = escaped.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" class="text-primary underline" target="_blank" rel="noopener">$1</a>');
+    const lines = withLinks.split(/\r?\n/);
+    let html = '';
+    let inList = false;
+
+    lines.forEach((line) => {
+        const trimmed = line.trim();
+
+        if (!trimmed) {
+            if (inList) {
+                html += '</ul>';
+                inList = false;
+            }
+            html += '<br />';
+            return;
+        }
+
+        if (/^#{1,3}\s+/.test(trimmed)) {
+            if (inList) {
+                html += '</ul>';
+                inList = false;
+            }
+            const title = trimmed.replace(/^#{1,3}\s+/, '');
+            html += `<h4 class="font-semibold text-base mt-2 mb-1">${title}</h4>`;
+            return;
+        }
+
+        if (/^[-*•]\s+/.test(trimmed)) {
+            if (!inList) {
+                html += '<ul class="list-disc pl-5 space-y-1">';
+                inList = true;
+            }
+            html += `<li>${trimmed.replace(/^[-*•]\s+/, '')}</li>`;
+            return;
+        }
+
+        if (/:$/.test(trimmed)) {
+            if (inList) {
+                html += '</ul>';
+                inList = false;
+            }
+            html += `<h5 class="font-semibold mt-2">${trimmed}</h5>`;
+            return;
+        }
+
+        if (inList) {
+            html += '</ul>';
+            inList = false;
+        }
+
+        html += `<p class="mb-2">${trimmed}</p>`;
+    });
+
+    if (inList) {
+        html += '</ul>';
+    }
+
+    html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    return html;
+}
+
+function saveMessageToHistory(text, sender) {
+    const history = JSON.parse(localStorage.getItem(CHAT_STORAGE_KEY) || '[]');
+    history.push({ text, sender, timestamp: Date.now() });
+    const trimmed = history.slice(-MAX_HISTORY);
+    localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(trimmed));
+}
+
+function loadChatHistory() {
+    const history = JSON.parse(localStorage.getItem(CHAT_STORAGE_KEY) || '[]');
+    history.forEach((item) => {
+        if (item.sender === 'bot') {
+            appendMessage(formatAIResponse(item.text), 'bot', { save: false, isHtml: true });
+        } else {
+            appendMessage(item.text, 'user', { save: false });
+        }
+    });
+}
+
+// Function to append message to chat
+function appendMessage(text, sender = 'user', options = {}) {
+    const { save = true, isHtml = false } = options;
+    const chatContainer = document.getElementById('chat-container');
+    const messagesDiv = chatContainer.querySelector('div:last-child');
+
+    const messageDiv = document.createElement('div');
+
+    if (sender === 'user') {
+        const safeText = escapeHtml(text);
+        messageDiv.className = 'flex items-end gap-3 self-end max-w-[90%] sm:max-w-[80%] flex-row-reverse';
+        messageDiv.innerHTML = `
+            <div class="bg-center bg-no-repeat bg-cover rounded-full size-9 shrink-0 shadow-sm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDxegZgER18KaqX-A_ApoL8hnZx2OX3yC5ys6kKFbNmUV9v46kYjCkYO-OJoahQoBJfDmAdXoyUz264nB7B-4Lm9zUhhJyag6dVZWn1_aOZiioHqzzivRkafZr4bayEar2pfZsh2KwFkwQhe9aBmYwCTbY34vV38mL7cd5stWuFesP3cMTcuLponifW9nFiEphIWCp3djsG5qnzC4dk4BGKr1IWbnWq96gNwA4-wM78JAjT2rXQ_MR31Cqn--CHrtIE-totoZ6KBLI");'></div>
+            <div class="flex flex-col gap-1 items-end">
+                <span class="text-xs text-text-sub dark:text-gray-400 font-medium mr-1">You</span>
+                <div class="bg-primary p-4 rounded-2xl rounded-br-none shadow-md text-white text-[15px] leading-relaxed">${safeText}</div>
+            </div>
+        `;
+    } else {
+        const content = isHtml ? text : formatAIResponse(text);
+        messageDiv.className = 'flex items-end gap-3 self-start max-w-[90%] sm:max-w-[80%]';
+        messageDiv.innerHTML = `
+            <div class="bg-gradient-to-br from-primary to-blue-600 size-9 rounded-full shrink-0 flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-white text-[18px]">smart_toy</span>
+            </div>
+            <div class="flex flex-col gap-1">
+                <span class="text-xs text-text-sub dark:text-gray-400 font-medium ml-1">Sanjay Travel Hub</span>
+                <div class="bg-white dark:bg-surface-dark p-4 rounded-2xl rounded-bl-none shadow-sm border border-border-light dark:border-border-dark text-text-main dark:text-gray-100 text-[15px] leading-relaxed">
+                    ${content}
+                </div>
+            </div>
+        `;
+    }
+
+    messagesDiv.appendChild(messageDiv);
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+
+    if (save) {
+        saveMessageToHistory(text, sender);
+    }
+}
+
+// ===== QUICK ACTION BUTTON HANDLER =====
+function handleQuickAction(action) {
+    const input = document.getElementById('chat-input');
+    
+    // Set input text based on action
+    switch(action) {
+        case 'places':
+            input.value = 'Show me tourist places';
+            break;
+        case 'food':
+            input.value = 'What is the local food here';
+            break;
+        case 'hotels':
+            input.value = 'Suggest hotels for my budget';
+            break;
+        case 'plan':
+            input.value = 'Plan a trip for me';
+            break;
+        case 'book':
+            input.value = 'I want to book tickets';
+            break;
+    }
+    
+    // Trigger send
+    sendMessage();
+}
+
+// ===== MAIN CHAT SEND FUNCTION =====
+async function sendMessage() {
+    const input = document.getElementById('chat-input');
+    const userMessage = input.value.trim();
+    
+    if (!userMessage) return;
+    
+    // Add user message to chat
+    appendMessage(userMessage, 'user');
+    
+    // Clear input
+    input.value = '';
+    
+    // Show typing indicator
+    showTypingIndicator();
+
+    try {
+        const response = await fetch(`${API_URL}/api/chat`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: userMessage })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || 'AI service error');
+        }
+
+        removeTypingIndicator();
+        const formatted = formatAIResponse(data.reply || '');
+        appendMessage(formatted, 'bot', { isHtml: true });
+    } catch (error) {
+        removeTypingIndicator();
+        appendMessage('⚠️ Sorry, I could not reach the AI service. Please try again in a moment.', 'bot');
+        console.error('Chat Error:', error);
+    }
+}
+
+// ===== TYPING INDICATOR =====
+function showTypingIndicator() {
+    const chatContainer = document.getElementById('chat-container');
+    const messagesDiv = chatContainer.querySelector('div:last-child');
+    
+    const typingDiv = document.createElement('div');
+    typingDiv.id = 'typing-indicator';
+    typingDiv.className = 'flex items-end gap-3 self-start';
+    typingDiv.innerHTML = `
+        <div class="bg-gradient-to-br from-primary to-blue-600 size-9 rounded-full shrink-0 flex items-center justify-center shadow-sm opacity-50">
+            <span class="material-symbols-outlined text-white text-[18px]">smart_toy</span>
+        </div>
+        <div class="bg-white dark:bg-surface-dark px-4 py-3 rounded-2xl rounded-bl-none shadow-sm border border-border-light dark:border-border-dark flex gap-1">
+            <div class="size-2 bg-gray-400 rounded-full typing-dot"></div>
+            <div class="size-2 bg-gray-400 rounded-full typing-dot"></div>
+            <div class="size-2 bg-gray-400 rounded-full typing-dot"></div>
+        </div>
+    `;
+    
+    messagesDiv.appendChild(typingDiv);
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+}
+
+function removeTypingIndicator() {
+    const indicator = document.getElementById('typing-indicator');
+    if (indicator) indicator.remove();
+}
+
+// ===== INTELLIGENT BOT RESPONSE GENERATOR =====
+// Removed local mock response generator (Gemini handles responses now)
+
+// ===== ALLOW ENTER KEY TO SEND =====
+document.getElementById('chat-input').addEventListener('keypress', function(event) {
+    if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage();
+    }
+});
+
+/**
+ * Load user data on AI Travel page
+ */
+document.addEventListener('DOMContentLoaded', function() {
+    loadChatHistory();
+    const userDataString = localStorage.getItem('user');
+    
+    if (!userDataString) {
+        console.warn('User not logged in. Redirecting...');
+        window.location.href = 'user_authentication_screen.html';
+        return;
+    }
+    
+    try {
+        const userData = JSON.parse(userDataString);
+        
+        // Update user name in sidebar from database
+        const userNameEl = document.getElementById('aiUserName');
+        if (userNameEl) {
+            userNameEl.textContent = userData.fullName;
+        }
+        
+        // Update AI greeting message with first name
+        const greetingEl = document.getElementById('aiGreetingMessage');
+        if (greetingEl) {
+            const firstName = userData.fullName.split(' ')[0];
+            greetingEl.textContent = `Hello ${firstName}! I'm ready to help you plan your next adventure. Where are we heading today?`;
+        }
+        
+        console.log('✅ AI Travel page loaded for:', userData.fullName);
+    } catch (error) {
+        console.error('Error loading user data:', error);
+        localStorage.removeItem('user');
+        window.location.href = 'user_authentication_screen.html';
+    }
+});
+
+</script>
+</body></html>

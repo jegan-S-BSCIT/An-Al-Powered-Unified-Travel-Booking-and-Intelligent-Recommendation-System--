@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Trip Planning | Sanjay Travel Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; }
+        .glass-effect { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 min-h-screen">
+
+    <!-- Navigation Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50 border-b-4 border-blue-600">
+        <nav class="container mx-auto px-4 sm:px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html#home" class="flex items-center space-x-3 hover:opacity-80 transition">
+                    <i class="fas fa-plane-departure text-3xl text-blue-600"></i>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">Sanjay Travel Hub</h1>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html#home" class="text-gray-700 hover:text-blue-600 transition font-medium">Home</a>
+                    <a href="index.html#services" class="text-gray-700 hover:text-blue-600 transition font-medium">Services</a>
+                    <a href="index.html#about" class="text-gray-700 hover:text-blue-600 transition font-medium">About</a>
+                    <a href="index.html#contact" class="text-gray-700 hover:text-blue-600 transition font-medium">Contact</a>
+                </div>
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <a href="assi.html" class="hidden sm:flex items-center space-x-1 text-blue-600 font-medium">
+                        <i class="fas fa-robot"></i>
+                        <span>AI</span>
+                    </a>
+                    <a href="user_authentication_screen.html" class="bg-blue-600 text-white px-4 sm:px-6 py-2.5 rounded-lg hover:bg-blue-700 transition font-semibold text-sm shadow-md">
+                        Login
+                    </a>
+                    <a href="user_authentication_screen.html" class="hidden sm:block bg-gray-200 text-gray-900 px-4 sm:px-6 py-2.5 rounded-lg hover:bg-gray-300 transition font-semibold text-sm shadow-md">
+                        Sign Up
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-800 text-white py-16 sm:py-24">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="max-w-4xl mx-auto text-center space-y-6">
+                <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
+                    <i class="fas fa-sparkles text-blue-200 mr-3"></i>Plan Your Perfect Trip
+                </h2>
+                <p class="text-lg sm:text-xl md:text-2xl opacity-95 leading-relaxed max-w-2xl mx-auto">
+                    Let our AI help you plan the ultimate travel experience with personalized recommendations
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trip Planning Form Section -->
+    <section class="container mx-auto px-4 sm:px-6 -mt-12 relative z-10 mb-20">
+        <div class="glass-effect rounded-2xl shadow-2xl p-8 sm:p-10 border border-blue-100 max-w-4xl mx-auto">
+            <h3 class="text-2xl font-bold text-gray-900 mb-8">
+                <i class="fas fa-map-marked-alt text-blue-600 mr-2"></i>Tell Us About Your Dream Trip
+            </h3>
+            
+            <form class="space-y-6">
+                <!-- Row 1: Destination and Duration -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-3">
+                            <i class="fas fa-location-dot text-blue-600 mr-2"></i>Destination
+                        </label>
+                        <input type="text" placeholder="e.g., Kerala, Goa, Jaipur" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition font-medium">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-3">
+                            <i class="fas fa-calendar-days text-blue-600 mr-2"></i>Duration (Days)
+                        </label>
+                        <select class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition font-medium">
+                            <option>Select duration</option>
+                            <option>1-2 Days (Weekend)</option>
+                            <option>3-4 Days</option>
+                            <option>5-7 Days</option>
+                            <option>8-10 Days</option>
+                            <option>10+ Days</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 2: Budget and Travel Type -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-3">
+                            <i class="fas fa-wallet text-green-600 mr-2"></i>Budget (per person)
+                        </label>
+                        <select class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition font-medium">
+                            <option>Select budget range</option>
+                            <option>Budget (&lt;₹5,000)</option>
+                            <option>Economy (₹5,000-15,000)</option>
+                            <option>Mid-range (₹15,000-40,000)</option>
+                            <option>Luxury (&gt;₹40,000)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-3">
+                            <i class="fas fa-users text-purple-600 mr-2"></i>Travel Type
+                        </label>
+                        <select class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition font-medium">
+                            <option>Select travel type</option>
+                            <option>Solo Adventure</option>
+                            <option>Couple's Getaway</option>
+                            <option>Family Trip</option>
+                            <option>Group Travel</option>
+                            <option>Student Trip</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 3: Interests -->
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-3">
+                        <i class="fas fa-heart text-red-600 mr-2"></i>What Are You Interested In? (Select multiple)
+                    </label>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 text-blue-600 rounded">
+                            <span class="text-gray-700">🏖️ Beaches</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 text-blue-600 rounded">
+                            <span class="text-gray-700">🏔️ Mountains</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 text-blue-600 rounded">
+                            <span class="text-gray-700">🏛️ History</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 text-blue-600 rounded">
+                            <span class="text-gray-700">🍽️ Food</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 text-blue-600 rounded">
+                            <span class="text-gray-700">🎭 Culture</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 text-blue-600 rounded">
+                            <span class="text-gray-700">🎢 Adventure</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 text-blue-600 rounded">
+                            <span class="text-gray-700">🛍️ Shopping</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 text-blue-600 rounded">
+                            <span class="text-gray-700">📸 Photography</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 text-blue-600 rounded">
+                            <span class="text-gray-700">🧘 Wellness</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 text-blue-600 rounded">
+                            <span class="text-gray-700">🎓 Learning</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="flex gap-4 pt-4">
+                    <button type="submit" onclick="handlePlanTrip(event)" class="flex-1 bg-blue-600 text-white px-8 py-4 rounded-lg font-bold hover:bg-blue-700 transition shadow-lg text-base sm:text-lg">
+                        <i class="fas fa-wand-magic-sparkles mr-2"></i>Generate AI Itinerary
+                    </button>
+                    <a href="assi.html" class="flex-1 bg-indigo-600 text-white px-8 py-4 rounded-lg font-bold hover:bg-indigo-700 transition shadow-lg text-base sm:text-lg text-center">
+                        <i class="fas fa-robot mr-2"></i>Chat with AI
+                    </a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Sample Itineraries -->
+    <section class="container mx-auto px-4 sm:px-6 py-16">
+        <h3 class="text-3xl font-bold text-gray-900 mb-12 text-center">
+            <i class="fas fa-compass text-blue-600 mr-2"></i>Pre-Built Trip Ideas
+        </h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Itinerary Card 1 -->
+            <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition border-l-4 border-blue-500">
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="text-2xl font-bold text-gray-900">3-Day Beach Escape</h4>
+                    <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-lg text-sm font-bold">Goa</span>
+                </div>
+                <p class="text-gray-600 mb-6">Perfect weekend getaway with beaches, water sports, and nightlife.</p>
+                
+                <div class="space-y-3 mb-6">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-tag text-green-600 text-lg"></i>
+                        <span class="text-gray-700"><strong>Budget:</strong> ₹6,000-10,000</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-star text-yellow-400 text-lg"></i>
+                        <span class="text-gray-700"><strong>Rating:</strong> 4.8/5 (2.3k reviews)</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-users text-purple-600 text-lg"></i>
+                        <span class="text-gray-700"><strong>Best For:</strong> Couples, Students</span>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 p-4 rounded-lg mb-6">
+                    <h5 class="font-bold text-gray-900 mb-3">Quick Overview:</h5>
+                    <ul class="text-sm text-gray-700 space-y-2">
+                        <li>• Day 1: Arrive & Beach Relax</li>
+                        <li>• Day 2: Water Sports & Nightlife</li>
+                        <li>• Day 3: Local Markets & Depart</li>
+                    </ul>
+                </div>
+
+                <a href="assi.html" class="w-full bg-blue-600 text-white px-4 py-2.5 rounded-lg font-bold hover:bg-blue-700 transition block text-center">
+                    <i class="fas fa-robot mr-2"></i>Customize with AI
+                </a>
+            </div>
+
+            <!-- Itinerary Card 2 -->
+            <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition border-l-4 border-green-500">
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="text-2xl font-bold text-gray-900">5-Day Hill Station</h4>
+                    <span class="bg-green-100 text-green-600 px-3 py-1 rounded-lg text-sm font-bold">Kerala</span>
+                </div>
+                <p class="text-gray-600 mb-6">Tea plantations, misty mountains, and backwater houseboat stays.</p>
+                
+                <div class="space-y-3 mb-6">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-tag text-green-600 text-lg"></i>
+                        <span class="text-gray-700"><strong>Budget:</strong> ₹12,000-18,000</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-star text-yellow-400 text-lg"></i>
+                        <span class="text-gray-700"><strong>Rating:</strong> 4.9/5 (3.1k reviews)</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-users text-purple-600 text-lg"></i>
+                        <span class="text-gray-700"><strong>Best For:</strong> Families, Nature Lovers</span>
+                    </div>
+                </div>
+
+                <div class="bg-green-50 p-4 rounded-lg mb-6">
+                    <h5 class="font-bold text-gray-900 mb-3">Quick Overview:</h5>
+                    <ul class="text-sm text-gray-700 space-y-2">
+                        <li>• Day 1-2: Kochi Heritage</li>
+                        <li>• Day 3-4: Munnar Tea Tours</li>
+                        <li>• Day 5: Return Journey</li>
+                    </ul>
+                </div>
+
+                <a href="assi.html" class="w-full bg-blue-600 text-white px-4 py-2.5 rounded-lg font-bold hover:bg-blue-700 transition block text-center">
+                    <i class="fas fa-robot mr-2"></i>Customize with AI
+                </a>
+            </div>
+
+            <!-- Itinerary Card 3 -->
+            <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition border-l-4 border-purple-500">
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="text-2xl font-bold text-gray-900">4-Day City Culture</h4>
+                    <span class="bg-purple-100 text-purple-600 px-3 py-1 rounded-lg text-sm font-bold">Jaipur</span>
+                </div>
+                <p class="text-gray-600 mb-6">Pink City palaces, markets, and authentic Rajasthani cuisine.</p>
+                
+                <div class="space-y-3 mb-6">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-tag text-green-600 text-lg"></i>
+                        <span class="text-gray-700"><strong>Budget:</strong> ₹8,000-13,000</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-star text-yellow-400 text-lg"></i>
+                        <span class="text-gray-700"><strong>Rating:</strong> 4.7/5 (2.8k reviews)</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-users text-purple-600 text-lg"></i>
+                        <span class="text-gray-700"><strong>Best For:</strong> History Buffs, Students</span>
+                    </div>
+                </div>
+
+                <div class="bg-purple-50 p-4 rounded-lg mb-6">
+                    <h5 class="font-bold text-gray-900 mb-3">Quick Overview:</h5>
+                    <ul class="text-sm text-gray-700 space-y-2">
+                        <li>• Day 1: City Palace & Hawa Mahal</li>
+                        <li>• Day 2: Local Bazaars & Markets</li>
+                        <li>• Day 3-4: Nearby Forts & Culture</li>
+                    </ul>
+                </div>
+
+                <a href="assi.html" class="w-full bg-blue-600 text-white px-4 py-2.5 rounded-lg font-bold hover:bg-blue-700 transition block text-center">
+                    <i class="fas fa-robot mr-2"></i>Customize with AI
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Benefits Section -->
+    <section class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white py-16">
+        <div class="container mx-auto px-4 sm:px-6">
+            <h3 class="text-3xl font-bold mb-12 text-center">
+                <i class="fas fa-brain text-blue-200 mr-2"></i>Why Use Sanjay Travel Hub AI Planning?
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-lg border border-white/20">
+                    <i class="fas fa-zap text-3xl text-blue-200 mb-4"></i>
+                    <h4 class="text-lg font-bold mb-2">Fast Planning</h4>
+                    <p class="text-sm opacity-90">Get a complete itinerary in seconds, not hours of research</p>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-lg border border-white/20">
+                    <i class="fas fa-tags text-3xl text-green-200 mb-4"></i>
+                    <h4 class="text-lg font-bold mb-2">Best Deals</h4>
+                    <p class="text-sm opacity-90">Find the cheapest flights, hotels & activities automatically</p>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-lg border border-white/20">
+                    <i class="fas fa-compass text-3xl text-yellow-200 mb-4"></i>
+                    <h4 class="text-lg font-bold mb-2">Smart Routes</h4>
+                    <p class="text-sm opacity-90">Optimized routes that save time and minimize backtracking</p>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-lg border border-white/20">
+                    <i class="fas fa-graduation-cap text-3xl text-purple-200 mb-4"></i>
+                    <h4 class="text-lg font-bold mb-2">Student Perks</h4>
+                    <p class="text-sm opacity-90">Automatic student discount application on all bookings</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="container mx-auto px-4 sm:px-6 py-16">
+        <div class="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-2xl p-10 sm:p-16 text-center border-2 border-blue-200">
+            <h3 class="text-3xl font-bold text-gray-900 mb-4">
+                Ready to Start Planning?
+            </h3>
+            <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+                Let Sanjay Travel Hub's AI guide you to your next amazing adventure with personalized recommendations
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="assi.html" class="bg-blue-600 text-white px-8 py-4 rounded-lg font-bold hover:bg-blue-700 transition shadow-lg text-base">
+                    <i class="fas fa-robot mr-2"></i>Chat with AI Assistant
+                </a>
+                <a href="search_results_&_filters.html" class="bg-white text-blue-600 border-2 border-blue-600 px-8 py-4 rounded-lg font-bold hover:bg-blue-50 transition shadow-lg text-base">
+                    <i class="fas fa-search mr-2"></i>Browse Destinations
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-16 border-t-4 border-blue-600">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <div>
+                    <a href="index.html" class="flex items-center space-x-2 mb-5">
+                        <i class="fas fa-plane-departure text-2xl text-blue-400"></i>
+                        <h4 class="text-lg font-bold text-white">Sanjay Travel Hub</h4>
+                    </a>
+                    <p class="text-sm">AI-powered trip planning and booking platform for smarter travel.</p>
+                </div>
+                <div>
+                    <h5 class="text-lg font-bold text-white mb-6">Quick Links</h5>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="search_results_&_filters.html" class="text-gray-400 hover:text-white transition">Search</a></li>
+                        <li><a href="assi.html" class="text-gray-400 hover:text-white transition">AI Assistant</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-lg font-bold text-white mb-6">Services</h5>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="search_results_&_filters.html" class="text-gray-400 hover:text-white transition">All Services</a></li>
+                        <li><a href="smart_trip_planning_hub.html" class="text-gray-400 hover:text-white transition">Trip Planning</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-lg font-bold text-white mb-6">Contact</h5>
+                    <ul class="space-y-3 text-sm">
+                        <li><i class="fas fa-envelope mr-2 text-blue-400"></i>support@sanjaytravelhub.com</li>
+                        <li><i class="fas fa-phone mr-2 text-blue-400"></i>+91 98765 43210</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-400">
+                <p>&copy; 2024 Sanjay Travel Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating AI Button -->
+    <a href="assi.html" class="fixed bottom-8 right-8 bg-blue-600 text-white w-14 h-14 rounded-full shadow-2xl hover:bg-blue-700 transition flex items-center justify-center text-2xl z-40 border-4 border-white hover:scale-110 transform duration-200">
+        <i class="fas fa-robot"></i>
+    </a>
+
+    <script>
+        function handlePlanTrip(e) {
+            e.preventDefault();
+            alert('Trip planning initiated! Redirecting to AI Assistant to customize your itinerary...');
+            window.location.href = 'assi.html';
+        }
+    </script>
+
+</body>
+</html>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Trip Planning Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13b6ec",
+                        "primary-dark": "#0e8db9",
+                        "background-light": "#f8fbfc",
+                        "background-dark": "#101d22",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a2c32",
+                        "text-main": "#0d181b",
+                        "text-sub": "#4c869a",
+                        "border-color": "#e7f0f3",
+                        "border-dark": "#2a3e45",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .dark .glass-panel {
+            background: rgba(26, 44, 50, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-gray-100 min-h-screen flex flex-col overflow-x-hidden">
+<!-- Navigation -->
+<header class="sticky top-0 z-50 w-full border-b border-border-color dark:border-border-dark bg-surface-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="layout-container max-w-[1280px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-8 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined">flight_takeoff</span>
+</div>
+<h1 class="font-bold text-xl tracking-tight text-text-main dark:text-white">Sanjay Travel Hub</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="index.html">Home</a>
+<a class="text-sm font-medium text-text-sub dark:text-gray-400 hover:text-primary transition-colors" href="services.html">Services</a>
+<a class="text-sm font-medium text-text-sub dark:text-gray-400 hover:text-primary transition-colors flex items-center gap-1" href="about.html">
+<span class="material-symbols-outlined text-[18px]">info</span> About
+                </a>
+<a class="text-sm font-medium text-text-sub dark:text-gray-400 hover:text-primary transition-colors" href="contact.html">Contact</a>
+<a class="text-sm font-bold text-primary hover:text-primary-dark transition-colors flex items-center gap-1" href="assi.html">
+<span class="material-symbols-outlined text-[18px]">smart_toy</span> AI Assistant
+                </a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="hidden sm:flex items-center justify-center size-9 rounded-full bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-text-main dark:text-white">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="hidden sm:flex items-center justify-center size-9 rounded-full bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-text-main dark:text-white relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border border-white dark:border-background-dark"></span>
+</button>
+<div class="h-8 w-[1px] bg-border-color dark:bg-border-dark hidden sm:block"></div>
+<a href="user_authentication_screen.html" class="flex h-9 items-center px-4 bg-primary hover:bg-primary-dark text-white rounded-lg font-bold text-sm transition-all shadow-md shadow-primary/20">
+                    Login
+                </a>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow flex flex-col">
+<!-- Hero Section with Background -->
+<div class="relative w-full min-h-[600px] flex flex-col items-center justify-center py-20 px-4 sm:px-8">
+<!-- Background Image with Overlay -->
+<div class="absolute inset-0 w-full h-full z-0 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-b from-background-light/90 via-background-light/80 to-background-light dark:from-background-dark/90 dark:via-background-dark/80 dark:to-background-dark z-10"></div>
+<div class="w-full h-full bg-cover bg-center opacity-40 dark:opacity-20 transform scale-105" data-alt="Scenic mountain landscape with a traveler overlooking a valley" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCqKUoE1ZFNs5ihrFeyAJiTtevIVNc4sAswYcU5BhAjg3I-mnIfb1JdGD9cN2Ti3Y_knNMe9aZdTDnQdQIRrUKipCc_t7Y4RMz618mboE0H7633BQT2FHDrHRbbJ_HJzzvW-rXEILnqsnJwvJH9eQvyoHDN4LX1BFEzoJrr3RkJ5jEWGIgrcI3h1KfpupAf8Ng3S1JtEOEROWx0CjToKyQO6y1dkaiSg6dVqLZWwk0GUGaFNBnKrfef4wq-DUmuZ72phSUTSysnHbk');"></div>
+</div>
+<!-- Content Container -->
+<div class="relative z-20 w-full max-w-5xl flex flex-col items-center gap-10">
+<!-- Hero Text -->
+<div class="text-center max-w-3xl space-y-4 animate-fade-in-up">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/60 dark:bg-surface-dark/60 border border-white/20 dark:border-white/10 backdrop-blur-sm shadow-sm mb-2">
+<span class="material-symbols-outlined text-primary text-sm">auto_awesome</span>
+<span class="text-xs font-semibold uppercase tracking-wider text-text-sub dark:text-gray-300">AI-Powered Travel Copilot</span>
+</div>
+<h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-text-main dark:text-white leading-[1.1]">
+                        Plan Smarter, <br class="hidden sm:block"/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-teal-400">Travel Further.</span>
+</h1>
+<p class="text-lg sm:text-xl text-text-sub dark:text-gray-300 max-w-2xl mx-auto font-medium leading-relaxed">
+                        Your AI copilot for budget-friendly adventures. Unlock exclusive student discounts and smart insights in seconds.
+                    </p>
+</div>
+<!-- Unified Search Bar -->
+<div class="w-full max-w-2xl glass-panel p-2 rounded-xl shadow-xl shadow-gray-200/50 dark:shadow-black/20 transform transition-all hover:scale-[1.01]">
+<div class="flex flex-col sm:flex-row w-full items-center gap-2">
+<div class="flex-1 flex items-center w-full bg-white dark:bg-surface-dark rounded-lg border border-transparent focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/20 transition-all h-14 pl-4 pr-2">
+<span class="material-symbols-outlined text-text-sub dark:text-gray-400 mr-3">search_spark</span>
+<input class="w-full bg-transparent border-none p-0 text-text-main dark:text-white placeholder:text-gray-400 focus:ring-0 text-base font-medium" placeholder="Where to? Try 'Spring break in Tokyo under $1500'" type="text"/>
+</div>
+<button class="w-full sm:w-auto h-14 sm:h-auto px-8 bg-primary hover:bg-primary-dark text-white rounded-lg font-bold text-base transition-all shadow-lg shadow-primary/30 flex items-center justify-center gap-2 min-w-[140px]">
+<span>Ask AI Plan</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Stats & Charts Grid (Floating Widgets) -->
+<div class="w-full grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+<!-- Weather & Crowd Widget -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl p-6 border border-border-color dark:border-border-dark shadow-lg shadow-gray-100/50 dark:shadow-none relative group overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-8xl text-primary">wb_sunny</span>
+</div>
+<div class="flex items-center justify-between mb-6 relative z-10">
+<div>
+<h3 class="text-lg font-bold text-text-main dark:text-white">Best Time to Travel</h3>
+<p class="text-sm text-text-sub dark:text-gray-400">Recommendation based on your query</p>
+</div>
+<div class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold px-2 py-1 rounded uppercase tracking-wide">
+                                Excellent
+                            </div>
+</div>
+<div class="flex gap-4 relative z-10">
+<div class="flex-1 bg-background-light dark:bg-background-dark rounded-xl p-4 border border-border-color dark:border-border-dark flex flex-col items-center justify-center text-center gap-1">
+<span class="material-symbols-outlined text-orange-400 text-3xl mb-1">sunny</span>
+<span class="text-2xl font-bold text-text-main dark:text-white">28°C</span>
+<span class="text-xs text-text-sub dark:text-gray-400 font-medium">Sunny Forecast</span>
+</div>
+<div class="flex-1 bg-background-light dark:bg-background-dark rounded-xl p-4 border border-border-color dark:border-border-dark flex flex-col items-center justify-center text-center gap-1">
+<span class="material-symbols-outlined text-primary text-3xl mb-1">groups</span>
+<span class="text-2xl font-bold text-text-main dark:text-white">Low</span>
+<span class="text-xs text-text-sub dark:text-gray-400 font-medium">Crowd Density</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2 text-sm text-text-sub dark:text-gray-400 relative z-10">
+<span class="material-symbols-outlined text-primary text-base">calendar_month</span>
+<span>Optimal window: <strong>Sep 15 - Oct 5</strong></span>
+</div>
+</div>
+<!-- Cost Estimator Widget -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl p-6 border border-border-color dark:border-border-dark shadow-lg shadow-gray-100/50 dark:shadow-none">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h3 class="text-lg font-bold text-text-main dark:text-white">Estimated Trip Cost</h3>
+<p class="text-sm text-text-sub dark:text-gray-400">Total for 1 person, 7 days</p>
+</div>
+<div class="text-right">
+<span class="block text-2xl font-extrabold text-text-main dark:text-white">$850</span>
+<span class="text-xs font-bold text-red-500 bg-red-50 dark:bg-red-900/20 px-1.5 py-0.5 rounded">-10% w/ Student ID</span>
+</div>
+</div>
+<div class="space-y-4">
+<!-- Travel Bar -->
+<div class="relative group/bar">
+<div class="flex justify-between text-xs font-bold mb-1">
+<span class="text-text-sub dark:text-gray-400 flex items-center gap-1"><span class="material-symbols-outlined text-sm">flight</span> Travel</span>
+<span class="text-text-main dark:text-white">$400</span>
+</div>
+<div class="w-full bg-gray-100 dark:bg-gray-700 rounded-full h-2.5 overflow-hidden">
+<div class="bg-primary h-2.5 rounded-full" style="width: 47%"></div>
+</div>
+</div>
+<!-- Stay Bar -->
+<div class="relative group/bar">
+<div class="flex justify-between text-xs font-bold mb-1">
+<span class="text-text-sub dark:text-gray-400 flex items-center gap-1"><span class="material-symbols-outlined text-sm">hotel</span> Stay</span>
+<span class="text-text-main dark:text-white">$300</span>
+</div>
+<div class="w-full bg-gray-100 dark:bg-gray-700 rounded-full h-2.5 overflow-hidden">
+<div class="bg-teal-400 h-2.5 rounded-full" style="width: 35%"></div>
+</div>
+</div>
+<!-- Food Bar -->
+<div class="relative group/bar">
+<div class="flex justify-between text-xs font-bold mb-1">
+<span class="text-text-sub dark:text-gray-400 flex items-center gap-1"><span class="material-symbols-outlined text-sm">restaurant</span> Food</span>
+<span class="text-text-main dark:text-white">$150</span>
+</div>
+<div class="w-full bg-gray-100 dark:bg-gray-700 rounded-full h-2.5 overflow-hidden">
+<div class="bg-yellow-400 h-2.5 rounded-full" style="width: 18%"></div>
+</div>
+</div>
+</div>
+<div class="mt-5 pt-4 border-t border-border-color dark:border-border-dark flex justify-between items-center">
+<button class="text-xs font-bold text-primary hover:underline">View Breakdown Details</button>
+<span class="text-[10px] text-gray-400 uppercase tracking-widest">AI Generated Estimate</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Features Grid / Value Props -->
+<section class="py-16 px-4 sm:px-8 bg-white dark:bg-surface-dark border-t border-border-color dark:border-border-dark">
+<div class="max-w-5xl mx-auto">
+<div class="flex flex-col md:flex-row gap-10 md:items-center mb-12">
+<div class="flex-1">
+<h2 class="text-3xl font-bold text-text-main dark:text-white mb-4">Why use AI Planner?</h2>
+<p class="text-text-sub dark:text-gray-400 leading-relaxed">
+                            We combine real-time flight data, verified accommodation listings, and local insights with your personal budget constraints to find the perfect trip—all in one place.
+                        </p>
+</div>
+<div class="flex gap-4">
+<button class="px-5 py-2.5 rounded-lg border border-border-color dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-800 text-text-main dark:text-white font-semibold text-sm transition-colors">
+                            Learn More
+                        </button>
+<button class="px-5 py-2.5 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 font-semibold text-sm transition-colors">
+                            See Demo
+                        </button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Feature 1 -->
+<div class="p-6 rounded-xl bg-background-light dark:bg-background-dark border border-border-color dark:border-border-dark hover:border-primary/50 transition-colors group">
+<div class="size-12 rounded-lg bg-white dark:bg-surface-dark border border-border-color dark:border-border-dark flex items-center justify-center mb-4 text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<h3 class="font-bold text-text-main dark:text-white mb-2">Smart Budgeting</h3>
+<p class="text-sm text-text-sub dark:text-gray-400 leading-relaxed">
+                            Real-time cost estimation including hidden fees and taxes so you stay on budget.
+                        </p>
+</div>
+<!-- Feature 2 -->
+<div class="p-6 rounded-xl bg-background-light dark:bg-background-dark border border-border-color dark:border-border-dark hover:border-primary/50 transition-colors group">
+<div class="size-12 rounded-lg bg-white dark:bg-surface-dark border border-border-color dark:border-border-dark flex items-center justify-center mb-4 text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">stacked_line_chart</span>
+</div>
+<h3 class="font-bold text-text-main dark:text-white mb-2">Crowd Prediction</h3>
+<p class="text-sm text-text-sub dark:text-gray-400 leading-relaxed">
+                            Avoid the rush. Our AI forecasts crowd density to suggest the most peaceful times.
+                        </p>
+</div>
+<!-- Feature 3 -->
+<div class="p-6 rounded-xl bg-background-light dark:bg-background-dark border border-border-color dark:border-border-dark hover:border-primary/50 transition-colors group">
+<div class="size-12 rounded-lg bg-white dark:bg-surface-dark border border-border-color dark:border-border-dark flex items-center justify-center mb-4 text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">school</span>
+</div>
+<h3 class="font-bold text-text-main dark:text-white mb-2">Student Deals</h3>
+<p class="text-sm text-text-sub dark:text-gray-400 leading-relaxed">
+                            Automatically verifies your student status to apply exclusive discounts on travel.
+                        </p>
+</div>
+<!-- Feature 4 -->
+<div class="p-6 rounded-xl bg-background-light dark:bg-background-dark border border-border-color dark:border-border-dark hover:border-primary/50 transition-colors group">
+<div class="size-12 rounded-lg bg-white dark:bg-surface-dark border border-border-color dark:border-border-dark flex items-center justify-center mb-4 text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">map</span>
+</div>
+<h3 class="font-bold text-text-main dark:text-white mb-2">Multi-City Trips</h3>
+<p class="text-sm text-text-sub dark:text-gray-400 leading-relaxed">
+                            Plan complex itineraries across multiple cities with optimized routes.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Simple Footer -->
+<footer class="bg-background-light dark:bg-background-dark border-t border-border-color dark:border-border-dark py-12 px-4 sm:px-8">
+<div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="flex items-center justify-center size-6 rounded bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-sm">flight_takeoff</span>
+</div>
+<span class="font-bold text-lg text-text-main dark:text-white">Sanjay Travel Hub</span>
+</div>
+<div class="flex gap-6 text-sm font-medium text-text-sub dark:text-gray-400">
+<a class="hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms</a>
+<a class="hover:text-primary transition-colors" href="#">Support</a>
+</div>
+<p class="text-xs text-gray-400">© 2024 Sanjay Travel Hub Inc. All rights reserved.</p>
+</div>
+</footer>
+</body></html>

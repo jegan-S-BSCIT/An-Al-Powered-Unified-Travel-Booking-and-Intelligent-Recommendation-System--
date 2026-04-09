@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Train Booking | Sanjay Travel Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; }
+        .train-berth { width: 50px; height: 50px; margin: 4px; border: 2px solid #ddd; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; transition: all 0.3s; background-color: #f3f4f6; }
+        .train-berth.available { background-color: #dcfce7; border-color: #22c55e; }
+        .train-berth.available:hover { background-color: #22c55e; color: white; }
+        .train-berth.selected { background-color: #22c55e; color: white; border-color: #16a34a; }
+        .train-berth.occupied { background-color: #fecaca; border-color: #ef4444; cursor: not-allowed; }
+        .coach-selector { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .coach-btn { padding: 10px 16px; border: 2px solid #ddd; border-radius: 8px; background-color: white; cursor: pointer; font-weight: bold; transition: all 0.3s; }
+        .coach-btn.active { background-color: #22c55e; color: white; border-color: #22c55e; }
+        .coach-layout { background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%); padding: 20px; border-radius: 12px; border: 2px solid #e5e7eb; }
+        .berth-row { display: flex; justify-content: center; gap: 15px; margin-bottom: 15px; }
+        .berth-group { display: flex; gap: 8px; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50 border-b-4 border-green-600">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center space-x-3 hover:opacity-80 transition">
+                    <i class="fas fa-plane-departure text-3xl text-blue-600"></i>
+                    <h1 class="text-2xl font-bold text-gray-900">Sanjay Travel Hub</h1>
+                </a>
+                <a href="search_results_&_filters.html" class="text-gray-700 hover:text-blue-600 transition font-medium">
+                    <i class="fas fa-arrow-left mr-2"></i>Back to Search
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container mx-auto px-4 py-12">
+        <!-- Train Summary -->
+        <div class="max-w-6xl mx-auto mb-8">
+            <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-green-500">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-4xl text-green-500"><i class="fas fa-train"></i></div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-900" id="trainName">Train</h2>
+                            <p class="text-sm text-gray-600" id="trainClass">Class</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center">
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-gray-900"><span id="departure">--:--</span> → <span id="arrival">--:--</span></p>
+                            <p class="text-sm text-gray-600 mt-2" id="duration">Duration</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end justify-between">
+                        <div>
+                            <p class="text-3xl font-bold text-green-600">₹<span id="basePrice">0</span></p>
+                            <p class="text-xs text-gray-600 text-right">per berth</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-yellow-400"><i class="fas fa-star"></i></span>
+                            <span class="font-bold text-gray-900" id="rating">0</span>
+                            <span class="text-gray-600" id="reviews">(0)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Coach & Berth Selection Section -->
+            <div class="lg:col-span-2">
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Select Your Coach & Berth</h2>
+
+                    <!-- Coach Selection -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-4">Choose Coach</label>
+                        <div class="coach-selector" id="coachSelector"></div>
+                    </div>
+
+                    <!-- Coach Information -->
+                    <div class="mb-6 p-4 bg-green-50 rounded-lg border-2 border-green-200">
+                        <p class="text-sm text-gray-700">
+                            <strong id="coachInfo">Select a coach to see berth availability</strong>
+                        </p>
+                    </div>
+
+                    <!-- Coach Layout -->
+                    <div class="coach-layout" id="coachLayout"></div>
+
+                    <!-- Berth Legend -->
+                    <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="flex items-center gap-2">
+                            <div class="train-berth available" style="margin: 0;"></div>
+                            <span class="text-sm text-gray-600">Available</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="train-berth selected" style="margin: 0;"></div>
+                            <span class="text-sm text-gray-600">Selected</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="train-berth occupied" style="margin: 0;"></div>
+                            <span class="text-sm text-gray-600">Booked</span>
+                        </div>
+                    </div>
+
+                    <!-- Berth Types Info -->
+                    <div class="mt-8 border-t-2 border-gray-200 pt-6">
+                        <h3 class="font-bold text-gray-900 mb-4">Berth Types</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-3 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+                                <p class="font-bold text-gray-900">Lower Berth</p>
+                                <p class="text-xs text-gray-600">More spacious, at ground level</p>
+                            </div>
+                            <div class="p-3 bg-purple-50 rounded-lg border-l-4 border-purple-500">
+                                <p class="font-bold text-gray-900">Upper Berth</p>
+                                <p class="text-xs text-gray-600">Compact, above lower berth</p>
+                            </div>
+                            <div class="p-3 bg-yellow-50 rounded-lg border-l-4 border-yellow-500">
+                                <p class="font-bold text-gray-900">Side Berth</p>
+                                <p class="text-xs text-gray-600">On the side, near window</p>
+                            </div>
+                            <div class="p-3 bg-red-50 rounded-lg border-l-4 border-red-500">
+                                <p class="font-bold text-gray-900">Middle Berth</p>
+                                <p class="text-xs text-gray-600">Between lower and upper</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Summary Section -->
+            <div class="lg:col-span-1">
+                <div class="bg-white p-6 rounded-xl shadow-lg sticky top-24">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Booking Summary</h3>
+
+                    <!-- Selected Berths Display -->
+                    <div class="mb-6 pb-4 border-b-2 border-gray-200">
+                        <p class="text-sm text-gray-600 mb-2">Selected Berths</p>
+                        <div id="selectedBerthsDisplay" class="flex flex-wrap gap-2">
+                            <p class="text-gray-400">No berths selected</p>
+                        </div>
+                    </div>
+
+                    <!-- Pricing Breakdown -->
+                    <div class="mb-6 pb-4 border-b-2 border-gray-200 space-y-2">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Base Fare</span>
+                            <span class="font-semibold text-gray-900">₹<span id="baseFareTotal">0</span></span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Reservation Charges</span>
+                            <span class="font-semibold text-gray-900">₹<span id="reservationCharge">0</span></span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">GST (5%)</span>
+                            <span class="font-semibold text-gray-900">₹<span id="gstAmount">0</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Total Price -->
+                    <div class="mb-6 p-4 bg-green-50 rounded-lg border-2 border-green-200">
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-gray-900">Total</span>
+                            <span class="text-2xl font-bold text-green-600">₹<span id="totalPrice">0</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Passenger Details -->
+                    <div class="mb-6 pb-4 border-b-2 border-gray-200">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Passenger Name</label>
+                        <input type="text" id="passengerName" placeholder="Enter your full name" class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg focus:border-green-500 focus:outline-none text-sm">
+                    </div>
+
+                    <!-- Boarding Options -->
+                    <div class="mb-6 pb-4 border-b-2 border-gray-200">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="mobileTicket" class="w-4 h-4 accent-green-600">
+                            <span class="text-sm text-gray-600">Get Mobile Ticket (e-Ticket)</span>
+                        </label>
+                    </div>
+
+                    <!-- Booking Button -->
+                    <button onclick="proceedToPayment()" class="w-full bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-700 transition shadow-lg disabled:opacity-50 disabled:cursor-not-allowed" id="bookBtn" disabled>
+                        <i class="fas fa-lock mr-2"></i>Proceed to Payment
+                    </button>
+
+                    <p class="text-xs text-gray-500 text-center mt-3">Confirmed booking • e-Ticket by email</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="booking-train.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sanjay Travel Hub – Smart Travel Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13b6ec",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#101d22",
+                        "text-main": "#0d181b",
+                        "text-muted": "#4c869a",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main antialiased overflow-x-hidden">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root">
+<!-- Navigation -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e7f0f3] bg-background-light/95 backdrop-blur-sm px-6 py-3 dark:bg-background-dark/95 dark:border-b-white/10 lg:px-20">
+<div class="flex items-center gap-3 text-text-main dark:text-white">
+<div class="flex items-center justify-center size-8 rounded bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-2xl">travel_explore</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Sanjay Travel Hub</h2>
+</div>
+<nav class="hidden md:flex flex-1 justify-center gap-8">
+<a class="text-sm font-medium leading-normal text-text-main hover:text-primary transition-colors dark:text-gray-200" href="index.html">Home</a>
+<a class="text-sm font-medium leading-normal text-muted hover:text-primary transition-colors dark:text-gray-400" href="services.html">Services</a>
+<a class="text-sm font-medium leading-normal text-muted hover:text-primary transition-colors dark:text-gray-400" href="about.html">About</a>
+<a class="text-sm font-medium leading-normal text-muted hover:text-primary transition-colors dark:text-gray-400" href="contact.html">Contact</a>
+<a class="text-sm font-medium leading-normal text-muted hover:text-primary transition-colors dark:text-gray-400" href="assi.html">AI</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="hidden sm:flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-[#e7f0f3] hover:bg-[#dbe7eb] text-text-main gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-3 transition-colors dark:bg-white/10 dark:text-white dark:hover:bg-white/20">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-white dark:ring-white/10" data-alt="User profile avatar showing a smiling person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBT4P3Ff-KicpeqZeLi7mSzL0WBzJhswweSWWX_XmNQXgegvejvsawpDmwrU_uLPxs9JLJBwuju0fdf_-uWVpnGBg6WoaJArflZFtJgGkrO27ruRedIRyvHwfU6WZwmPlfrUNkedvajVdLhe0xGJS4x2zxLN6SyWoVwpw6XWqIpmI-thcuf9FBtLms_r3VJDTDM41xnUEKJHug09nfGTQzDaXcpalHyGB7FrN24akvgDCuYwKTva7f1OlHBPpFywrJ8DCzjBToZNHM");'>
+</div>
+</div>
+</header>
+<main class="flex-1">
+<!-- Hero Section with Search Widget -->
+<section class="relative min-h-[600px] w-full bg-cover bg-center bg-no-repeat flex items-center justify-center py-16 px-4" data-alt="Scenic mountain landscape with a lake at sunset, representing travel adventures" style='background-image: linear-gradient(rgba(16, 29, 34, 0.4) 0%, rgba(16, 29, 34, 0.6) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDJHnUGO26c19c_8jlwwIKkvQre2PH-rU7dS-Vaz5AdE41NLkCLWjAXvR_BrzHYl8JsZnHm4dt4RfNlkbgPjbcsOP3i0h0PKZwdKiJo9c5pjuwOk_3UVAtohgYFKhQ3nLcfi4lvfrQnU57VNJBY_KPjuon_Up1pCcwvFkPu5Fg3L2qk3HGyRZUcKIZfcJtcI5kNA_OZ5PokoICqnhFdZ3CLFAxk5CLxsNSKofZS1DxBVhWMsApj7ZtMcU4oy9dACui7cVkWq2aDBlg");'>
+<div class="absolute inset-0 bg-primary/10 mix-blend-overlay"></div>
+<div class="container mx-auto max-w-5xl relative z-10 flex flex-col items-center gap-10">
+<!-- Hero Text -->
+<div class="text-center max-w-3xl space-y-4 animate-fade-in-up">
+<h1 class="text-white text-4xl font-extrabold leading-tight tracking-tight md:text-6xl drop-shadow-sm">
+                            Travel Smarter, Not Harder.
+                        </h1>
+<p class="text-white/90 text-lg md:text-xl font-medium max-w-2xl mx-auto drop-shadow-sm">
+                            Book flights, trains, buses, and ferries in one place. Enhanced by AI for the perfect itinerary.
+                        </p>
+</div>
+<!-- Search Widget -->
+<div class="w-full bg-white dark:bg-[#1a2c32] rounded-xl shadow-2xl p-6 backdrop-blur-xl bg-opacity-95 dark:bg-opacity-95 border border-white/20">
+<!-- Transport Type Tabs -->
+<div class="flex gap-2 mb-6 overflow-x-auto pb-2 scrollbar-hide">
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-white text-sm font-bold shadow-md hover:bg-primary/90 transition-colors whitespace-nowrap">
+<span class="material-symbols-outlined text-[20px]">flight</span>
+                                Flight
+                            </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-background-light text-text-muted hover:bg-gray-200 dark:bg-white/5 dark:text-gray-400 dark:hover:bg-white/10 transition-colors text-sm font-medium whitespace-nowrap">
+<span class="material-symbols-outlined text-[20px]">train</span>
+                                Train
+                            </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-background-light text-text-muted hover:bg-gray-200 dark:bg-white/5 dark:text-gray-400 dark:hover:bg-white/10 transition-colors text-sm font-medium whitespace-nowrap">
+<span class="material-symbols-outlined text-[20px]">directions_bus</span>
+                                Bus
+                            </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-background-light text-text-muted hover:bg-gray-200 dark:bg-white/5 dark:text-gray-400 dark:hover:bg-white/10 transition-colors text-sm font-medium whitespace-nowrap">
+<span class="material-symbols-outlined text-[20px]">directions_boat</span>
+                                Ship
+                            </button>
+</div>
+<!-- Search Inputs Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+<!-- Source & Destination -->
+<div class="md:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4 relative">
+<div class="group">
+<label class="block text-xs font-bold text-text-muted uppercase tracking-wider mb-1 ml-1">Source</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-text-muted">location_on</span>
+<input class="w-full bg-background-light dark:bg-background-dark border-transparent focus:border-primary focus:ring-0 rounded-lg pl-12 pr-4 py-3.5 text-text-main font-medium dark:text-white transition-all hover:bg-gray-100 dark:hover:bg-black/20" placeholder="From where?" type="text" value="New York, USA"/>
+</div>
+</div>
+<div class="absolute left-1/2 top-1/2 -translate-x-1/2 translate-y-1 z-10 hidden sm:flex justify-center items-center w-8 h-8 bg-white dark:bg-[#2a3c42] rounded-full border border-gray-200 dark:border-gray-700 shadow-sm text-primary cursor-pointer hover:rotate-180 transition-transform duration-300">
+<span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+</div>
+<div class="group">
+<label class="block text-xs font-bold text-text-muted uppercase tracking-wider mb-1 ml-1">Destination</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-text-muted">flight_land</span>
+<input class="w-full bg-background-light dark:bg-background-dark border-transparent focus:border-primary focus:ring-0 rounded-lg pl-12 pr-4 py-3.5 text-text-main font-medium dark:text-white transition-all hover:bg-gray-100 dark:hover:bg-black/20" placeholder="To where?" type="text"/>
+</div>
+</div>
+</div>
+<!-- Dates -->
+<div class="md:col-span-4 grid grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-bold text-text-muted uppercase tracking-wider mb-1 ml-1">Departure</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-text-muted">calendar_today</span>
+<input class="w-full bg-background-light dark:bg-background-dark border-transparent focus:border-primary focus:ring-0 rounded-lg pl-12 pr-4 py-3.5 text-text-main font-medium dark:text-white transition-all hover:bg-gray-100 dark:hover:bg-black/20" placeholder="Date" type="text" value="Oct 24, 2023"/>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold text-text-muted uppercase tracking-wider mb-1 ml-1">Return</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-text-muted">event</span>
+<input class="w-full bg-background-light dark:bg-background-dark border-transparent focus:border-primary focus:ring-0 rounded-lg pl-12 pr-4 py-3.5 text-text-main font-medium dark:text-white transition-all hover:bg-gray-100 dark:hover:bg-black/20" placeholder="Add return" type="text"/>
+</div>
+</div>
+</div>
+<!-- Search Button -->
+<div class="md:col-span-3">
+<a href="search_results_&_filters.html" class="w-full h-[54px] bg-primary hover:bg-primary/90 text-white font-bold text-lg rounded-lg shadow-lg shadow-primary/30 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">search</span>
+                                    Search
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Section -->
+<section class="py-20 px-4 md:px-20 bg-background-light dark:bg-background-dark">
+<div class="max-w-[960px] mx-auto">
+<div class="text-center mb-12">
+<h2 class="text-3xl md:text-4xl font-bold text-text-main dark:text-white mb-4">Why Sanjay Travel Hub?</h2>
+<p class="text-text-muted text-lg max-w-2xl mx-auto">Everything you need for a smooth journey, powered by intelligence.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Feature 1 -->
+<div class="p-6 rounded-xl bg-white dark:bg-[#1a2c32] shadow-sm hover:shadow-md transition-shadow border border-gray-100 dark:border-white/5">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined text-3xl">school</span>
+</div>
+<h3 class="text-xl font-bold text-text-main dark:text-white mb-2">Student Discounts</h3>
+<p class="text-text-muted">Exclusive deals for students on all transport modes. Verify your ID and save instantly.</p>
+</div>
+<!-- Feature 2 -->
+<div class="p-6 rounded-xl bg-white dark:bg-[#1a2c32] shadow-sm hover:shadow-md transition-shadow border border-gray-100 dark:border-white/5">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined text-3xl">smart_toy</span>
+</div>
+<h3 class="text-xl font-bold text-text-main dark:text-white mb-2">AI Travel Assistant</h3>
+<p class="text-text-muted">Get real-time itinerary suggestions, packing lists, and weather updates from our AI guide.</p>
+</div>
+<!-- Feature 3 -->
+<div class="p-6 rounded-xl bg-white dark:bg-[#1a2c32] shadow-sm hover:shadow-md transition-shadow border border-gray-100 dark:border-white/5">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined text-3xl">hub</span>
+</div>
+<h3 class="text-xl font-bold text-text-main dark:text-white mb-2">Multi-modal Routing</h3>
+<p class="text-text-muted">Seamlessly connect flights, trains, and buses in a single booking. We handle the connections.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Promo/Card Section -->
+<section class="py-10 px-4 md:px-20 bg-white dark:bg-[#0d181b]">
+<div class="max-w-[960px] mx-auto">
+<div class="flex flex-col md:flex-row items-stretch justify-between gap-8 rounded-2xl bg-background-light dark:bg-[#1a2c32] p-8 shadow-sm">
+<div class="flex flex-col justify-center gap-4 flex-1">
+<div>
+<h2 class="text-2xl md:text-3xl font-bold text-text-main dark:text-white mb-2">Find Your Next Adventure</h2>
+<p class="text-text-muted text-lg">Not sure where to go? Let our AI suggest the perfect destination based on your budget and interests.</p>
+</div>
+<div class="pt-2">
+<button class="px-6 py-3 bg-primary/10 text-primary hover:bg-primary hover:text-white font-bold rounded-lg transition-colors flex items-center gap-2 w-fit">
+<span class="material-symbols-outlined">explore</span>
+                                    Explore Destinations
+                                </button>
+</div>
+</div>
+<div class="w-full md:w-1/2 min-h-[250px] bg-center bg-no-repeat bg-cover rounded-xl shadow-inner" data-alt="Collage of famous landmarks including Eiffel Tower and Taj Mahal" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDychhgkyYbl9vb5KOvTtCOHjBaYfES5RSX9WFRaLGi464ZTY_fuvmycjRka_VIdOraTOWhuRAawwaLSu3wHR0GGCmD19QgZz74DyHJts8VX0jT25HHc6dUy62qnXsRIYAZZqW34TkaOEY8FChiQUBOVdgPYvp19TNQGvapnbGMWx_rJnOGoUH-85f902EmXo9KnNMNYpOfHQVXkPs97mjevD-2PBKNwKl40X3Yc2zd5Bulyn4l5aJ3Gp4WcQTBuB6YhrmjjdUtyNY");'>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-background-light dark:bg-background-dark border-t border-[#e7f0f3] dark:border-white/10 py-10 px-6 md:px-20">
+<div class="max-w-[960px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-3 text-text-main dark:text-white">
+<div class="flex items-center justify-center size-8 rounded bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-xl">travel_explore</span>
+</div>
+<span class="text-lg font-bold">Sanjay Travel Hub</span>
+</div>
+<div class="flex gap-8 text-text-muted text-sm font-medium">
+<a class="hover:text-primary" href="#">About</a>
+<a class="hover:text-primary" href="#">Careers</a>
+<a class="hover:text-primary" href="#">Privacy</a>
+<a class="hover:text-primary" href="#">Terms</a>
+</div>
+<div class="text-text-muted text-sm">
+                    © 2023 Sanjay Travel Hub Inc.
+                </div>
+</div>
+</footer>
+<!-- Chatbot removed per single chatbot policy -->
+</div>
+</body></html>

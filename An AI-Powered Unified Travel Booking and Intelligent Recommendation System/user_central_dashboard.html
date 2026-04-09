@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Dashboard | Sanjay Travel Hub</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&family=Noto+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="shared-theme.js"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13b6ec",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#101d22",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1a2c32",
+                        "text-main": "#0d181b",
+                        "text-sub": "#4c869a",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+
+<body
+    class="font-display bg-background-light dark:bg-background-dark text-text-main dark:text-white antialiased transition-colors duration-200">
+    <div class="flex h-screen w-full overflow-hidden">
+        <!-- Sidebar Navigation -->
+        <aside
+            class="w-64 flex flex-col border-r border-gray-200 dark:border-gray-800 bg-card-light dark:bg-card-dark hidden md:flex z-20 shadow-sm">
+            <div class="p-6 pb-2">
+                <div class="flex gap-3 items-center mb-8">
+                    <!-- User Profile Summary in Sidebar -->
+                    <div class="relative bg-center bg-no-repeat bg-cover rounded-full size-12 shadow-inner"
+                        data-alt="Profile picture of Alex Johnson"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBdcQCzmnuvhK6_nzWOWt7AqIGo4tgeaX8-oK4IFTOGaStuQ7KDeGFdi3QEn0B2-E4ZpVJ5Z7AupA9huCAbm18tIkBe4gfM8N8WX9BVkG6qrw2v9ahbq57mcYqrLVTD6xKca1MbSKE_jhhr98ALNhoaTpj4hO1gJ6uFxU3yPCCicuUpkj9SG5Xds0WUbrhTNCtbcrURwPWOWuxacZJNYyqnrJ22XJIQtO6mSldnWAvC31FqdDg0cU0TMl4GMbwVh8SViVcRw1LWqQ0");'>
+                        <div
+                            class="absolute bottom-0 right-0 size-3 bg-green-500 rounded-full border-2 border-white dark:border-card-dark">
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <h1 class="text-text-main dark:text-white text-base font-bold leading-tight"
+                            id="sidebarUserName">Traveler</h1>
+                        <p class="text-text-sub text-xs font-normal">Member</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col gap-2 px-4 flex-1">
+                <nav class="space-y-1">
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary dark:text-primary transition-colors group"
+                        href="/dashboard">
+                        <span class="material-symbols-outlined fill">dashboard</span>
+                        <span class="text-sm font-medium">Dashboard</span>
+                    </a>
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors group"
+                        href="/search">
+                        <span class="material-symbols-outlined">search</span>
+                        <span class="text-sm font-medium">Search</span>
+                    </a>
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors group"
+                        href="/traveler">
+                        <span class="material-symbols-outlined">map</span>
+                        <span class="text-sm font-medium">Trips</span>
+                    </a>
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors group"
+                        href="/profile">
+                        <span class="material-symbols-outlined">account_balance_wallet</span>
+                        <span class="text-sm font-medium">Wallet</span>
+                    </a>
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors group"
+                        href="/" onclick="event.preventDefault(); DarkModeManager.toggle();">
+                        <span class="material-symbols-outlined">dark_mode</span>
+                        <span class="text-sm font-medium">Toggle Theme</span>
+                    </a>
+                </nav>
+            </div>
+            <div class="p-4 mt-auto">
+                <div class="bg-gradient-to-br from-primary/20 to-primary/5 rounded-xl p-4 border border-primary/20">
+                    <div class="flex items-center gap-2 mb-2 text-primary dark:text-white">
+                        <span class="material-symbols-outlined text-xl">auto_awesome</span>
+                        <span class="text-xs font-bold uppercase tracking-wider">AI Planner</span>
+                    </div>
+                    <p class="text-xs text-text-sub dark:text-gray-400 mb-3 leading-relaxed">Let our AI plan your next
+                        student adventure.</p>
+                    <button
+                        class="w-full flex items-center justify-center gap-2 rounded-lg h-8 px-4 bg-primary text-white text-xs font-bold shadow-md hover:bg-primary/90 transition-colors">
+                        <a href="/trip-planner"
+                            style="color: inherit; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; width: 100%; justify-content: center;">Plan
+                            New Trip</a>
+                    </button>
+                </div>
+            </div>
+        </aside>
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto relative scroll-smooth">
+            <div class="max-w-[1200px] mx-auto px-6 py-8 md:px-10 lg:px-12 flex flex-col gap-8">
+                <!-- Welcome Header -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <h1 class="text-text-main dark:text-white tracking-tight text-3xl font-bold leading-tight"
+                            id="welcomeMessage">Welcome back, Traveler!</h1>
+                        <p class="text-text-sub mt-1">You have <span class="text-primary font-bold">2 upcoming
+                                trips</span> planned for this semester.</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <button
+                            class="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-card-dark text-text-main dark:text-gray-200 text-sm font-medium shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700">
+                            <span class="material-symbols-outlined text-lg">notifications</span>
+                            <span class="hidden sm:inline">Alerts</span>
+                            <span class="flex h-2 w-2 rounded-full bg-red-500"></span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Bento Grid Top Row -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Wallet & Loyalty Card (Spans 2 cols) -->
+                    <div
+                        class="lg:col-span-2 bg-card-light dark:bg-card-dark rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-800">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-bold text-text-main dark:text-white flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">stars</span>
+                                Travel Wallet
+                            </h3>
+                            <button class="text-sm text-primary font-medium hover:underline">View History</button>
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-6 mb-6">
+                            <div
+                                class="flex-1 p-4 rounded-xl bg-background-light dark:bg-background-dark border border-gray-100 dark:border-gray-700">
+                                <p class="text-text-sub text-sm font-medium mb-1">Travel Credits</p>
+                                <p class="text-3xl font-bold text-text-main dark:text-white tracking-tight">$120.00</p>
+                            </div>
+                            <div
+                                class="flex-1 p-4 rounded-xl bg-background-light dark:bg-background-dark border border-gray-100 dark:border-gray-700">
+                                <p class="text-text-sub text-sm font-medium mb-1">Loyalty Points</p>
+                                <p class="text-3xl font-bold text-text-main dark:text-white tracking-tight">4,500 <span
+                                        class="text-sm font-normal text-text-sub">pts</span></p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-end">
+                                <div>
+                                    <p class="text-sm font-bold text-text-main dark:text-white">Silver Tier Progress</p>
+                                    <p class="text-xs text-text-sub">Earn 500 more points to reach Gold status</p>
+                                </div>
+                                <span class="text-sm font-bold text-primary">85%</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-primary rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Student Verification Card -->
+                    <div
+                        class="bg-card-light dark:bg-card-dark rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col h-full relative overflow-hidden group">
+                        <!-- Decorative background -->
+                        <div
+                            class="absolute -right-6 -top-6 w-32 h-32 bg-primary/10 rounded-full blur-2xl group-hover:bg-primary/20 transition-all">
+                        </div>
+                        <div class="flex justify-between items-start mb-4 relative z-10">
+                            <h3 class="text-lg font-bold text-text-main dark:text-white">Student Status</h3>
+                            <div
+                                class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 px-2 py-1 rounded text-xs font-bold uppercase tracking-wider flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">verified</span> Verified
+                            </div>
+                        </div>
+                        <div
+                            class="flex-1 flex flex-col justify-center items-center text-center gap-3 relative z-10 py-4">
+                            <div
+                                class="size-16 rounded-full bg-background-light dark:bg-background-dark flex items-center justify-center text-primary text-3xl shadow-sm">
+                                <span class="material-symbols-outlined">school</span>
+                            </div>
+                            <div>
+                                <p class="font-bold text-text-main dark:text-white">University of Design</p>
+                                <p class="text-xs text-text-sub">Valid until Dec 2024</p>
+                            </div>
+                        </div>
+                        <div class="mt-auto relative z-10">
+                            <div
+                                class="p-3 rounded-lg bg-background-light dark:bg-background-dark border border-gray-200 dark:border-gray-700 mb-3">
+                                <p class="text-xs text-text-sub text-center"><span class="font-bold text-primary">15%
+                                        Discount</span> active on all flights.</p>
+                            </div>
+                            <button
+                                class="w-full py-2 text-sm font-medium text-text-main dark:text-white bg-transparent border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">Manage
+                                ID</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Booking History Section -->
+                <section class="flex flex-col gap-4">
+                    <div id="booking-history-section"></div>
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function () {
+                            // Replace with actual user ID from session/auth
+                            const userId = localStorage.getItem('user_id') || 'USR123456';
+                            const section = document.getElementById('booking-history-section');
+                            section.innerHTML = '<div class="text-center py-8 text-text-sub">Loading booking history...</div>';
+                            fetch(`/api/users/${userId}/bookings`)
+                                .then(res => res.json())
+                                .then(data => {
+                                    if (!data.success || !data.bookings || data.bookings.length === 0) {
+                                        section.innerHTML = '<div class="text-center py-8 text-text-sub">No bookings yet.</div>';
+                                        return;
+                                    }
+                                    let html = `<table class="w-full text-left text-sm"><thead class="bg-gray-50 dark:bg-gray-800/50 text-text-sub font-medium border-b border-gray-100 dark:border-gray-800"><tr><th class="px-6 py-4">Transport</th><th class="px-6 py-4">Source → Destination</th><th class="px-6 py-4">Journey Date</th><th class="px-6 py-4">Booking Date</th><th class="px-6 py-4">Seat No</th><th class="px-6 py-4">Status</th><th class="px-6 py-4 text-right">Price</th><th class="px-6 py-4 text-right">Actions</th></tr></thead><tbody class="divide-y divide-gray-100 dark:divide-gray-800">`;
+                                    data.bookings.forEach(b => {
+                                        html += `<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors">
+                    <td class="px-6 py-4">${b.transport_type}</td>
+                    <td class="px-6 py-4">${b.source} → ${b.destination}</td>
+                    <td class="px-6 py-4">${b.journey_date}</td>
+                    <td class="px-6 py-4">${b.booking_date}</td>
+                    <td class="px-6 py-4">${b.seat_no || '-'}</td>
+                    <td class="px-6 py-4">${b.booking_status}</td>
+                    <td class="px-6 py-4 text-right font-bold">₹${b.price}</td>
+                    <td class="px-6 py-4 text-right">
+                        <button class="download-receipt-btn px-2 py-1 rounded bg-primary text-white text-xs font-bold" data-id="${b.booking_id}" ${b.payment_status !== 'Completed' ? 'disabled style="opacity:0.5;cursor:not-allowed"' : ''}>Download Receipt</button>
+                        <button class="view-ticket-btn px-2 py-1 rounded bg-gray-200 text-text-main text-xs font-bold ml-2" data-id="${b.booking_id}">View Ticket</button>
+                    </td>
+                </tr>`;
+                                    });
+                                    html += '</tbody></table>';
+                                    section.innerHTML = html;
+                                    // Download receipt handler
+                                    document.querySelectorAll('.download-receipt-btn').forEach(btn => {
+                                        btn.addEventListener('click', function () {
+                                            const id = this.getAttribute('data-id');
+                                            window.open(`/api/bookings/${id}/receipt`, '_blank');
+                                        });
+                                    });
+                                    // View ticket handler (modal)
+                                    document.querySelectorAll('.view-ticket-btn').forEach(btn => {
+                                        btn.addEventListener('click', function () {
+                                            const id = this.getAttribute('data-id');
+                                            fetch(`/api/bookings/${id}`)
+                                                .then(res => res.json())
+                                                .then(data => {
+                                                    if (data.success && data.booking) {
+                                                        alert(`Booking Details:\n\nID: ${data.booking.booking_id}\nTransport: ${data.booking.transport_type}\nSource: ${data.booking.source}\nDestination: ${data.booking.destination}\nJourney Date: ${data.booking.journey_date}\nSeat No: ${data.booking.seat_no}\nPrice: ₹${data.booking.price}`);
+                                                    } else {
+                                                        alert('Failed to fetch booking details.');
+                                                    }
+                                                });
+                                        });
+                                    });
+                                })
+                                .catch(() => {
+                                    section.innerHTML = '<div class="text-center py-8 text-red-500">Failed to load booking history.</div>';
+                                });
+                        });
+                    </script>
+                </section>
+                <!-- Saved Drafts Section -->
+                <section class="flex flex-col gap-4 pb-12">
+                    <h2 class="text-xl font-bold text-text-main dark:text-white">Saved Drafts</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Draft Card 1 -->
+                        <div
+                            class="bg-card-light dark:bg-card-dark rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800 group hover:shadow-md transition-shadow">
+                            <div class="h-32 bg-gray-200 relative overflow-hidden">
+                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
+                                    data-alt="Backpacking across Europe draft cover"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC9QfO4UMRO_3mEZ8LtKroNsnd3Nz8JoLBFk2_prpwGsbxXR7VGLyQnmRgcIRImOm9yLg2NpLi_RyvoTJDyRsxo4vWaFbbZBkTWv4tHR7L8sKruXrIlIzJdpkiV9PZf_hRh-RCtTHDbQhDM4w65KJspk68HWdWpxNoXQaTh61FaC5okyqgNN8hxw14ksbBA4dNQjtRQL18u4zzB1RRzYbiYRtD_8F4LenIXsrGs_yfosn2VAud-rgMyZMU1VpGWUlQ4FFsVlFL88To");'>
+                                </div>
+                                <div class="absolute inset-0 bg-black/30"></div>
+                                <div class="absolute top-3 right-3">
+                                    <span
+                                        class="bg-white/90 dark:bg-black/60 text-text-main dark:text-white text-[10px] font-bold px-2 py-1 rounded backdrop-blur-sm">3
+                                        STOPS</span>
+                                </div>
+                            </div>
+                            <div class="p-4 flex flex-col gap-2">
+                                <h4 class="text-base font-bold text-text-main dark:text-white">European Summer</h4>
+                                <p class="text-sm text-text-sub line-clamp-2">Planned stops in Berlin, Prague, and
+                                    Budapest. Hostel options saved.</p>
+                                <div
+                                    class="mt-2 pt-3 border-t border-gray-100 dark:border-gray-700 flex justify-between items-center">
+                                    <span class="text-xs text-text-sub">Edited 2h ago</span>
+                                    <button class="text-primary text-sm font-bold hover:underline">Resume</button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Draft Card 2 -->
+                        <div
+                            class="bg-card-light dark:bg-card-dark rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800 group hover:shadow-md transition-shadow">
+                            <div class="h-32 bg-gray-200 relative overflow-hidden">
+                                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
+                                    data-alt="Cancun beach draft cover"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA09IzXr7OS_65fR7PWZyQB8IW3kiqqqmp3Cnqh0BXRE3Rd2w2Ybmj9-0wnMNgeEUfXY9XsDAvMzQjRfGW8t4in0ndYZ6clgOPWl42PopCBH9mfChM0vTqsOM2ofMQqh62H5wQ43-88ytKx_S3_JU1cV205k0FjlbrRZ9yLF889R9jrMN4SKzQgPM8ipXW8IO63Yny7lZmYs8Gv_DLrUlLymMWtVZcZ1_S6lF2ToGF_W3JioohjEBiIS93HvzYIp3ylGUIlAsRD2UM");'>
+                                </div>
+                                <div class="absolute inset-0 bg-black/30"></div>
+                                <div class="absolute top-3 right-3">
+                                    <span
+                                        class="bg-white/90 dark:bg-black/60 text-text-main dark:text-white text-[10px] font-bold px-2 py-1 rounded backdrop-blur-sm">10%
+                                        DONE</span>
+                                </div>
+                            </div>
+                            <div class="p-4 flex flex-col gap-2">
+                                <h4 class="text-base font-bold text-text-main dark:text-white">Spring Break 2024</h4>
+                                <p class="text-sm text-text-sub line-clamp-2">Cancun trip with the study group. Looking
+                                    for group flight rates.</p>
+                                <div
+                                    class="mt-2 pt-3 border-t border-gray-100 dark:border-gray-700 flex justify-between items-center">
+                                    <span class="text-xs text-text-sub">Edited 1d ago</span>
+                                    <button class="text-primary text-sm font-bold hover:underline">Resume</button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Add New Draft -->
+                        <button
+                            class="flex flex-col items-center justify-center gap-3 p-4 bg-background-light dark:bg-background-dark/50 border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-xl hover:border-primary dark:hover:border-primary hover:bg-white dark:hover:bg-card-dark transition-all h-full min-h-[220px]">
+                            <div
+                                class="size-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined">add</span>
+                            </div>
+                            <span class="font-bold text-text-main dark:text-white">Create New Plan</span>
+                            <span class="text-xs text-text-sub text-center px-4">Start from scratch or use our AI
+                                assistant to build an itinerary.</span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Auth guard
+            if (!AuthManager.isLoggedIn()) {
+                ToastManager.show('Please login to access dashboard', 'warning');
+                setTimeout(() => { window.location.href = '/auth'; }, 1000);
+                return;
+            }
+
+            const user = AuthManager.getUser();
+            const firstName = AuthManager.getFirstName();
+
+            // Update sidebar name
+            const sidebarNameEl = document.getElementById('sidebarUserName');
+            if (sidebarNameEl) sidebarNameEl.textContent = user.fullName || firstName;
+
+            // Update welcome message
+            const welcomeEl = document.getElementById('welcomeMessage');
+            if (welcomeEl) welcomeEl.textContent = `Welcome back, ${firstName}!`;
+
+            console.log('✅ Dashboard loaded for:', firstName);
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Tickets | Sanjay Travel Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="booking.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Sanjay Travel Hub</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="assi.html">AI</a></li>
+                <li><a href="user_authentication_screen.html">Login</a></li>
+                <li><a href="signup.html">Sign Up</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="booking-container">
+        <h1 class="booking-title">Book Your Next Adventure</h1>
+        
+        <div class="booking-tabs">
+            <button class="tab-button active" data-tab="flights">✈️ Flights</button>
+            <button class="tab-button" data-tab="hotels">🏨 Hotels</button>
+            <button class="tab-button" data-tab="cars">🚗 Car Rentals</button>
+        </div>
+
+        <!-- Flights Tab -->
+        <div class="tab-content active" id="flights">
+            <form class="booking-form" id="flightForm">
+                <div class="trip-type">
+                    <label class="radio-label">
+                        <input type="radio" name="tripType" value="roundtrip" checked> Round Trip
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="tripType" value="oneway"> One Way
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="tripType" value="multicity"> Multi-City
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>From</label>
+                        <input type="text" id="fromFlight" placeholder="City or Airport" required list="airports-from">
+                        <datalist id="airports-from">
+                            <option value="New York (JFK)">
+                            <option value="Los Angeles (LAX)">
+                            <option value="London (LHR)">
+                            <option value="Paris (CDG)">
+                            <option value="Tokyo (NRT)">
+                            <option value="Dubai (DXB)">
+                        </datalist>
+                    </div>
+                    <button type="button" class="swap-button" onclick="swapLocations()">⇄</button>
+                    <div class="form-group">
+                        <label>To</label>
+                        <input type="text" id="toFlight" placeholder="City or Airport" required list="airports-to">
+                        <datalist id="airports-to">
+                            <option value="New York (JFK)">
+                            <option value="Los Angeles (LAX)">
+                            <option value="London (LHR)">
+                            <option value="Paris (CDG)">
+                            <option value="Tokyo (NRT)">
+                            <option value="Dubai (DXB)">
+                        </datalist>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Departure Date</label>
+                        <input type="date" id="departDate" required>
+                    </div>
+                    <div class="form-group" id="returnDateGroup">
+                        <label>Return Date</label>
+                        <input type="date" id="returnDate" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Passengers</label>
+                        <select id="passengers" required>
+                            <option value="1">1 Passenger</option>
+                            <option value="2">2 Passengers</option>
+                            <option value="3">3 Passengers</option>
+                            <option value="4">4 Passengers</option>
+                            <option value="5+">5+ Passengers</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Class</label>
+                        <select id="flightClass" required>
+                            <option value="economy">Economy</option>
+                            <option value="premium">Premium Economy</option>
+                            <option value="business">Business</option>
+                            <option value="first">First Class</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="search-button">🔍 Search Flights</button>
+            </form>
+        </div>
+
+        <!-- Hotels Tab -->
+        <div class="tab-content" id="hotels">
+            <form class="booking-form" id="hotelForm">
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label>Destination</label>
+                        <input type="text" id="hotelDestination" placeholder="City, Hotel, or Landmark" required list="destinations">
+                        <datalist id="destinations">
+                            <option value="New York">
+                            <option value="Los Angeles">
+                            <option value="London">
+                            <option value="Paris">
+                            <option value="Tokyo">
+                            <option value="Dubai">
+                        </datalist>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Check-in Date</label>
+                        <input type="date" id="checkIn" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Check-out Date</label>
+                        <input type="date" id="checkOut" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Rooms</label>
+                        <select id="rooms" required>
+                            <option value="1">1 Room</option>
+                            <option value="2">2 Rooms</option>
+                            <option value="3">3 Rooms</option>
+                            <option value="4+">4+ Rooms</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Guests</label>
+                        <select id="guests" required>
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5+">5+ Guests</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Room Type</label>
+                    <select id="roomType" required>
+                        <option value="any">Any</option>
+                        <option value="standard">Standard</option>
+                        <option value="deluxe">Deluxe</option>
+                        <option value="suite">Suite</option>
+                        <option value="penthouse">Penthouse</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="search-button">🔍 Search Hotels</button>
+            </form>
+        </div>
+
+        <!-- Car Rentals Tab -->
+        <div class="tab-content" id="cars">
+            <form class="booking-form" id="carForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Pick-up Location</label>
+                        <input type="text" id="pickupLocation" placeholder="City or Airport" required list="pickup-locations">
+                        <datalist id="pickup-locations">
+                            <option value="New York (JFK)">
+                            <option value="Los Angeles (LAX)">
+                            <option value="London (LHR)">
+                            <option value="Paris (CDG)">
+                        </datalist>
+                    </div>
+                    <div class="form-group">
+                        <label>Drop-off Location</label>
+                        <input type="text" id="dropoffLocation" placeholder="Same as pick-up" list="dropoff-locations">
+                        <datalist id="dropoff-locations">
+                            <option value="Same as pick-up">
+                            <option value="New York (JFK)">
+                            <option value="Los Angeles (LAX)">
+                        </datalist>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Pick-up Date & Time</label>
+                        <input type="datetime-local" id="pickupDateTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Drop-off Date & Time</label>
+                        <input type="datetime-local" id="dropoffDateTime" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Car Type</label>
+                    <select id="carType" required>
+                        <option value="any">Any</option>
+                        <option value="economy">Economy</option>
+                        <option value="compact">Compact</option>
+                        <option value="midsize">Midsize</option>
+                        <option value="suv">SUV</option>
+                        <option value="luxury">Luxury</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="search-button">🔍 Search Cars</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Results Section -->
+    <div id="resultsSection" class="results-section" style="display: none;">
+        <h2 class="results-title">Available Options</h2>
+        <div id="resultsContainer" class="results-grid"></div>
+    </div>
+
+    <!-- Booking Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-header">
+                <h2>✓ Booking Confirmed!</h2>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <button class="modal-button" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script src="booking.js"></script>
+</body>
+</html>

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Login | Sanjay Travel Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; }
+        .error-message { animation: slideDown 0.3s ease-out; }
+        .success-message { animation: slideDown 0.3s ease-out; }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .error-input { border-color: #dc2626 !important; }
+        .input-icon { pointer-events: none; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-slate-100 to-indigo-100 min-h-screen">
+    <div class="flex min-h-screen w-full flex-row overflow-hidden">
+        <!-- Left Side: Visual/Image -->
+        <div class="hidden lg:flex relative w-1/2 bg-gradient-to-br from-blue-700 to-indigo-900 items-end justify-start overflow-hidden">
+            <div class="absolute inset-0 z-0 h-full w-full bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-900"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent z-10"></div>
+            <div class="relative z-20 p-12 mb-8 max-w-xl space-y-5">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-plane-departure text-4xl text-white"></i>
+                    <h2 class="text-3xl font-bold text-white">Sanjay Travel Hub</h2>
+                </div>
+                <h3 class="text-4xl font-bold leading-tight text-white">Your Journey Starts Here</h3>
+                <p class="text-lg text-blue-100 leading-relaxed">Book buses, trains, flights, and ships with AI-powered smart recommendations.</p>
+                <div class="flex gap-3">
+                    <a href="index.html#home" class="inline-flex items-center bg-white text-blue-700 px-5 py-3 rounded-lg font-semibold hover:bg-blue-50 transition shadow-lg shadow-black/15">
+                        <i class="fas fa-home mr-2"></i>Back to Home
+                    </a>
+                    <a href="search_results_&_filters.html" class="inline-flex items-center border border-white/60 text-white px-5 py-3 rounded-lg font-semibold hover:bg-white/10 transition">
+                        <i class="fas fa-compass mr-2"></i>Explore Trips
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Auth Forms -->
+        <div class="flex w-full lg:w-1/2 flex-col justify-center items-center p-6 lg:p-12 xl:p-20 relative bg-white">
+            <div class="absolute inset-0 lg:hidden z-0 opacity-10 pointer-events-none bg-gradient-to-br from-blue-600 to-indigo-800"></div>
+            <div class="w-full max-w-[520px] z-10 flex flex-col gap-8">
+                <!-- Logo Header -->
+                <header class="flex items-center gap-3">
+                    <div class="flex size-12 items-center justify-center rounded-xl bg-blue-600 text-white text-xl shadow-lg shadow-blue-500/30">
+                        <i class="fas fa-plane-departure"></i>
+                    </div>
+                    <div>
+                        <p class="text-gray-500 text-xs tracking-wide">AI-Powered Travel Booking</p>
+                        <h1 class="text-gray-900 text-2xl font-bold leading-tight">Sanjay Travel Hub</h1>
+                    </div>
+                </header>
+
+                <!-- Toggle Tabs -->
+                <div class="flex rounded-xl bg-slate-100 p-1">
+                    <button id="login-tab" class="flex-1 py-3 px-4 text-sm font-semibold rounded-lg transition bg-white shadow text-gray-900 cursor-pointer" type="button">Login</button>
+                    <button id="register-tab" class="flex-1 py-3 px-4 text-sm font-semibold rounded-lg transition text-slate-600 cursor-pointer hover:text-slate-800" type="button">Create Account</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" class="flex flex-col gap-5">
+                    <div id="login-error" class="hidden error-message bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg"></div>
+                    <div id="login-success" class="hidden success-message bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg"></div>
+
+                    <div class="flex flex-col gap-2">
+                        <h2 class="text-gray-900 text-3xl font-bold leading-tight">Welcome back</h2>
+                        <p class="text-gray-600 text-base">Sign in to book your next journey.</p>
+                    </div>
+
+                    <label class="flex flex-col gap-2">
+                        <span class="text-gray-900 text-sm font-semibold">Email Address</span>
+                        <input class="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-blue-500 focus:outline-none transition text-sm" placeholder="name@example.com" type="email" name="email" />
+                        <span class="email-error text-red-600 text-xs font-semibold hidden"></span>
+                    </label>
+
+                    <label class="flex flex-col gap-2">
+                        <span class="text-gray-900 text-sm font-semibold">Password</span>
+                        <div class="relative flex items-center">
+                            <input class="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-blue-500 focus:outline-none transition text-sm pr-10" placeholder="Enter your password" type="password" name="password" />
+                            <button type="button" class="toggle-password absolute right-3 text-gray-500 hover:text-gray-700 transition" id="login-toggle-password" title="Show/Hide Password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="password-error text-red-600 text-xs font-semibold hidden"></span>
+                    </label>
+
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input class="w-4 h-4 rounded border-gray-300 accent-blue-600" type="checkbox" name="remember" />
+                            <span class="text-sm text-gray-600 font-medium">Remember me</span>
+                        </label>
+                        <a class="text-sm font-semibold text-blue-600 hover:text-blue-700 transition" href="erro.html">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3.5 text-white font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-500/30 text-base">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Sign In</span>
+                    </button>
+
+                    <div class="text-center text-sm text-gray-600">
+                        Don't have an account? <button type="button" class="font-bold text-blue-600 hover:text-blue-700 transition" id="switch-to-register">Create one</button>
+                    </div>
+
+                    <a href="index.html" class="w-full text-center bg-slate-100 text-gray-900 px-6 py-3 rounded-lg font-semibold hover:bg-slate-200 transition">
+                        <i class="fas fa-arrow-left mr-2"></i>Back to Home
+                    </a>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" class="hidden flex flex-col gap-5">
+                    <div id="register-error" class="hidden error-message bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg"></div>
+                    <div id="register-success" class="hidden success-message bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg"></div>
+
+                    <div class="flex flex-col gap-2">
+                        <h2 class="text-gray-900 text-3xl font-bold leading-tight">Create your account</h2>
+                        <p class="text-gray-600 text-base">Join Sanjay Travel Hub and unlock AI-powered recommendations.</p>
+                    </div>
+
+                    <label class="flex flex-col gap-2">
+                        <span class="text-gray-900 text-sm font-semibold">Full Name</span>
+                        <input class="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-blue-500 focus:outline-none transition text-sm" placeholder="Alex Morgan" type="text" name="name" />
+                        <span class="name-error text-red-600 text-xs font-semibold hidden"></span>
+                    </label>
+
+                    <label class="flex flex-col gap-2">
+                        <span class="text-gray-900 text-sm font-semibold">Email Address</span>
+                        <input class="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-blue-500 focus:outline-none transition text-sm" placeholder="name@example.com" type="email" name="email" />
+                        <span class="email-error text-red-600 text-xs font-semibold hidden"></span>
+                    </label>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label class="flex flex-col gap-2">
+                            <span class="text-gray-900 text-sm font-semibold">Password</span>
+                            <div class="relative flex items-center">
+                                <input class="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-blue-500 focus:outline-none transition text-sm pr-10" placeholder="Create a password" type="password" name="password" />
+                                <button type="button" class="toggle-password absolute right-3 text-gray-500 hover:text-gray-700 transition" id="register-toggle-password" title="Show/Hide Password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="password-error text-red-600 text-xs font-semibold hidden"></span>
+                        </label>
+                        <label class="flex flex-col gap-2">
+                            <span class="text-gray-900 text-sm font-semibold">Confirm Password</span>
+                            <div class="relative flex items-center">
+                                <input class="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-blue-500 focus:outline-none transition text-sm pr-10" placeholder="Re-enter password" type="password" name="confirm" />
+                                <button type="button" class="toggle-password absolute right-3 text-gray-500 hover:text-gray-700 transition" id="register-toggle-confirm" title="Show/Hide Password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="confirm-error text-red-600 text-xs font-semibold hidden"></span>
+                        </label>
+                    </div>
+
+                    <label class="flex items-start gap-3 text-sm text-gray-600">
+                        <input class="mt-1 w-4 h-4 rounded border-gray-300 accent-blue-600" type="checkbox" name="terms" />
+                        <span>By creating an account, you agree to our <a class="text-blue-600 hover:text-blue-700 font-semibold" href="#">Terms</a> and <a class="text-blue-600 hover:text-blue-700 font-semibold" href="#">Privacy Policy</a>.</span>
+                    </label>
+                    <span class="terms-error text-red-600 text-xs font-semibold hidden"></span>
+
+                    <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-6 py-3.5 text-white font-bold hover:bg-indigo-700 transition shadow-lg shadow-indigo-500/30 text-base">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Create Account</span>
+                    </button>
+
+                    <div class="text-center text-sm text-gray-600">
+                        Already have an account? <button type="button" class="font-bold text-blue-600 hover:text-blue-700 transition" id="switch-to-login">Log in</button>
+                    </div>
+
+                    <a href="index.html" class="w-full text-center bg-slate-100 text-gray-900 px-6 py-3 rounded-lg font-semibold hover:bg-slate-200 transition">
+                        <i class="fas fa-arrow-left mr-2"></i>Back to Home
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ========================================
+         * SANJAY TRAVEL HUB - AUTHENTICATION SYSTEM
+         * Client-side Authentication with localStorage
+         * ========================================
+         */
+
+        // ============= DOM ELEMENTS =============
+        const loginTab = document.getElementById('login-tab');
+        const registerTab = document.getElementById('register-tab');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const switchToRegister = document.getElementById('switch-to-register');
+        const switchToLogin = document.getElementById('switch-to-login');
+
+        // ============= UTILITY FUNCTIONS =============
+
+        /**
+         * Clear all error messages for a form
+         */
+        function clearErrors(form) {
+            const errorSpans = form.querySelectorAll('[class*="-error"]');
+            errorSpans.forEach(span => span.classList.add('hidden'));
+        }
+
+        /**
+         * Display error message
+         */
+        function showError(form, fieldName, message) {
+            const errorSpan = form.querySelector(`.${fieldName}-error`);
+            if (errorSpan) {
+                errorSpan.textContent = message;
+                errorSpan.classList.remove('hidden');
+            }
+            const input = form.querySelector(`input[name="${fieldName}"]`);
+            if (input) input.classList.add('error-input');
+        }
+
+        /**
+         * Display alert message (error or success)
+         */
+        function showAlert(containerId, message, type = 'error') {
+            const container = document.getElementById(containerId);
+            if (container) {
+                container.textContent = message;
+                container.classList.remove('hidden');
+                container.className = `${type === 'error' ? 'error-message' : 'success-message'} bg-${type === 'error' ? 'red' : 'green'}-100 border border-${type === 'error' ? 'red' : 'green'}-400 text-${type === 'error' ? 'red' : 'green'}-700 px-4 py-3 rounded-lg`;
+                
+                if (type === 'success') {
+                    setTimeout(() => container.classList.add('hidden'), 3000);
+                }
+            }
+        }
+
+        /**
+         * Hide alert message
+         */
+        function hideAlert(containerId) {
+            const container = document.getElementById(containerId);
+            if (container) container.classList.add('hidden');
+        }
+
+        /**
+         * Remove error styling from input
+         */
+        function clearInputError(input) {
+            input.classList.remove('error-input');
+            const errorSpan = input.parentElement.parentElement.querySelector('[class*="-error"]');
+            if (errorSpan) errorSpan.classList.add('hidden');
+        }
+
+        /**
+         * Validate email format
+         */
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        // ============= TAB SWITCHING =============
+
+        /**
+         * Switch to Login tab
+         */
+        function showLogin() {
+            loginTab.classList.add('bg-white', 'shadow', 'text-gray-900');
+            loginTab.classList.remove('text-slate-600');
+            registerTab.classList.remove('bg-white', 'shadow', 'text-gray-900');
+            registerTab.classList.add('text-slate-600');
+            loginForm.classList.remove('hidden');
+            registerForm.classList.add('hidden');
+            hideAlert('login-error');
+            hideAlert('login-success');
+            clearErrors(loginForm);
+        }
+
+        /**
+         * Switch to Register tab
+         */
+        function showRegister() {
+            registerTab.classList.add('bg-white', 'shadow', 'text-gray-900');
+            registerTab.classList.remove('text-slate-600');
+            loginTab.classList.remove('bg-white', 'shadow', 'text-gray-900');
+            loginTab.classList.add('text-slate-600');
+            registerForm.classList.remove('hidden');
+            loginForm.classList.add('hidden');
+            hideAlert('register-error');
+            hideAlert('register-success');
+            clearErrors(registerForm);
+        }
+
+        // ============= PASSWORD TOGGLE =============
+
+        /**
+         * Toggle password visibility
+         */
+        function togglePasswordVisibility(button, inputSelector) {
+            const input = button.closest('div').querySelector(inputSelector);
+            if (input) {
+                const isPassword = input.type === 'password';
+                input.type = isPassword ? 'text' : 'password';
+                button.innerHTML = isPassword ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+            }
+        }
+
+        // Password toggle for login
+        document.getElementById('login-toggle-password')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            togglePasswordVisibility(this, 'input[name="password"]');
+        });
+
+        // Password toggle for register
+        document.getElementById('register-toggle-password')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            togglePasswordVisibility(this, 'input[name="password"]');
+        });
+
+        // Confirm password toggle for register
+        document.getElementById('register-toggle-confirm')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            togglePasswordVisibility(this, 'input[name="confirm"]');
+        });
+
+        // ============= FORM VALIDATION & SUBMISSION =============
+
+        /**
+         * Handle Login Form Submission
+         */
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            clearErrors(loginForm);
+            hideAlert('login-error');
+
+            const email = loginForm.querySelector('input[name="email"]').value.trim();
+            const password = loginForm.querySelector('input[name="password"]').value;
+
+            let isValid = true;
+
+            // Validate email
+            if (!email) {
+                showError(loginForm, 'email', '📧 Email is required');
+                isValid = false;
+            } else if (!isValidEmail(email)) {
+                showError(loginForm, 'email', '📧 Invalid email format');
+                isValid = false;
+            }
+
+            // Validate password
+            if (!password) {
+                showError(loginForm, 'password', '🔐 Password is required');
+                isValid = false;
+            } else if (password.length < 6) {
+                showError(loginForm, 'password', '🔐 Password must be at least 6 characters');
+                isValid = false;
+            }
+
+            if (!isValid) return;
+
+            // Check credentials against localStorage
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (!user) {
+                showAlert('login-error', '❌ Invalid email or password. Please try again or create an account.', 'error');
+                return;
+            }
+
+            // Login successful
+            localStorage.setItem('currentUser', JSON.stringify({
+                id: user.id,
+                name: user.name,
+                email: user.email
+            }));
+
+            showAlert('login-success', '✅ Login successful! Redirecting...', 'success');
+
+            setTimeout(() => {
+                window.location.href = 'user_central_dashboard.html';
+            }, 1500);
+        });
+
+        /**
+         * Handle Register Form Submission
+         */
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            clearErrors(registerForm);
+            hideAlert('register-error');
+
+            const name = registerForm.querySelector('input[name="name"]').value.trim();
+            const email = registerForm.querySelector('input[name="email"]').value.trim();
+            const password = registerForm.querySelector('input[name="password"]').value;
+            const confirm = registerForm.querySelector('input[name="confirm"]').value;
+            const termsCheckbox = registerForm.querySelector('input[name="terms"]');
+
+            let isValid = true;
+
+            // Validate full name
+            if (!name) {
+                showError(registerForm, 'name', '👤 Full name is required');
+                isValid = false;
+            } else if (name.length < 2) {
+                showError(registerForm, 'name', '👤 Name must be at least 2 characters');
+                isValid = false;
+            }
+
+            // Validate email
+            if (!email) {
+                showError(registerForm, 'email', '📧 Email is required');
+                isValid = false;
+            } else if (!isValidEmail(email)) {
+                showError(registerForm, 'email', '📧 Invalid email format');
+                isValid = false;
+            }
+
+            // Validate password
+            if (!password) {
+                showError(registerForm, 'password', '🔐 Password is required');
+                isValid = false;
+            } else if (password.length < 6) {
+                showError(registerForm, 'password', '🔐 Password must be at least 6 characters');
+                isValid = false;
+            }
+
+            // Validate confirm password
+            if (!confirm) {
+                showError(registerForm, 'confirm', '🔐 Please confirm your password');
+                isValid = false;
+            } else if (password !== confirm) {
+                showError(registerForm, 'confirm', '🔐 Passwords do not match');
+                isValid = false;
+            }
+
+            // Validate terms checkbox
+            if (!termsCheckbox.checked) {
+                const termsError = registerForm.querySelector('.terms-error');
+                if (termsError) {
+                    termsError.textContent = '✓ You must agree to the terms';
+                    termsError.classList.remove('hidden');
+                }
+                isValid = false;
+            }
+
+            if (!isValid) return;
+
+            // Check if email already exists
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            if (users.some(u => u.email === email)) {
+                showAlert('register-error', '❌ This email is already registered. Please login or use a different email.', 'error');
+                return;
+            }
+
+            // Create new user
+            const newUser = {
+                id: Date.now().toString(),
+                name,
+                email,
+                password,
+                createdAt: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+
+            // Show success and switch to login
+            showAlert('register-success', '✅ Account created successfully! Switching to login...', 'success');
+
+            setTimeout(() => {
+                registerForm.reset();
+                document.querySelector('.terms-error').classList.add('hidden');
+                showLogin();
+                loginForm.querySelector('input[name="email"]').value = email;
+                loginForm.querySelector('input[name="email"]').focus();
+            }, 2000);
+        });
+
+        // ============= INPUT LISTENERS =============
+
+        /**
+         * Clear error when user starts typing
+         */
+        loginForm.querySelectorAll('input[type="email"], input[type="password"]').forEach(input => {
+            input.addEventListener('focus', function() {
+                clearInputError(this);
+            });
+        });
+
+        registerForm.querySelectorAll('input[type="text"], input[type="email"], input[type="password"]').forEach(input => {
+            input.addEventListener('focus', function() {
+                clearInputError(this);
+            });
+        });
+
+        // ============= TAB EVENT LISTENERS =============
+
+        loginTab.addEventListener('click', showLogin);
+        registerTab.addEventListener('click', showRegister);
+        switchToRegister.addEventListener('click', (e) => {
+            e.preventDefault();
+            showRegister();
+        });
+        switchToLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            showLogin();
+        });
+
+        console.log('🔐 Authentication system loaded successfully');
+        console.log('💾 Using localStorage for user management (Student Project)');
+    </script>
+</body>
+</html>

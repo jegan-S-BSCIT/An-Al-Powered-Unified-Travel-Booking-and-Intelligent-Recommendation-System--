@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Traveler Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13b6ec",
+                        "primary-dark": "#0e9bc9",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#101d22",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1a2c32",
+                        "text-main": "#0d181b",
+                        "text-muted": "#4c869a",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-white font-display min-h-screen flex flex-col relative overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-30 flex items-center justify-between whitespace-nowrap border-b border-solid border-[#e7f0f3] dark:border-slate-800 bg-card-light dark:bg-card-dark px-6 py-3 shadow-sm">
+<div class="flex items-center gap-8 w-full max-w-[1200px] mx-auto">
+<div class="flex items-center gap-4 text-text-main dark:text-white shrink-0">
+<div class="size-8 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">public</span>
+</div>
+<h2 class="text-text-main dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Sanjay Travel Hub</h2>
+</div>
+<label class="hidden md:flex flex-col min-w-40 !h-10 max-w-96 flex-1">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-background-light dark:bg-slate-800 border border-transparent focus-within:border-primary transition-colors">
+<div class="text-text-muted flex items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-main dark:text-white focus:outline-0 focus:ring-0 border-none bg-transparent focus:border-none h-full placeholder:text-text-muted px-3 rounded-l-none border-l-0 text-sm font-normal leading-normal" placeholder="Search destinations or ask AI..." value=""/>
+<div class="text-primary flex items-center justify-center pr-3 cursor-pointer hover:text-primary-dark" title="Ask AI">
+<span class="material-symbols-outlined text-[20px] icon-filled">spark</span>
+</div>
+</div>
+</label>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-primary text-sm font-bold leading-normal" href="traveler_dashboard.html">Dashboard</a>
+<a class="text-text-main dark:text-slate-300 hover:text-primary transition-colors text-sm font-medium leading-normal" href="user_profile_&_history.html">My Trips</a>
+<a class="text-text-main dark:text-slate-300 hover:text-primary transition-colors text-sm font-medium leading-normal" href="user_profile_&_history.html">Wallet</a>
+<a class="text-text-main dark:text-slate-300 hover:text-primary transition-colors text-sm font-medium leading-normal" href="aitravel.html">Support</a>
+</nav>
+<button class="flex items-center justify-center overflow-hidden rounded-full size-10 bg-background-light dark:bg-slate-800 text-text-main dark:text-white hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-800"></span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-white dark:ring-slate-700 shadow-sm cursor-pointer" data-alt="User profile picture of a young traveler" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCuHevdxEOMhjLxHi5Z5LfM-R-PfzxkMYxtSWED_NHEa59yQAXIVpuzen5oQ8FG7Ie09UjIO1FYlt2hdrkg1lL-mvU2QfZGvNRG5GE38CVwdMDTInWC9vWOBbfyy5qDqLXpcHlYKu72SG-ZYfvuqG8XYetlNBs-cOb1W2Ry6Z1NX-59iCAGNAAg6Sa9UkHfbygTeJRTMlj6wT4HBJWukxYPqpPfO7w0S38VOIG28XKNwxL8RsvRxgUlMdx6ye83YijZNTNtkZ6CxRA");'></div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<div class="flex-1 w-full max-w-[1200px] mx-auto p-6 md:p-8">
+<div class="flex flex-col lg:flex-row gap-8">
+<!-- Left Main Column -->
+<div class="flex-1 flex flex-col gap-8 min-w-0">
+<!-- Greeting Header -->
+<div class="flex flex-col gap-2">
+<h1 id="dashboardGreeting" class="text-text-main dark:text-white text-3xl md:text-4xl font-extrabold leading-tight tracking-tight">Hello, Traveler!</h1>
+<p class="text-text-muted text-base md:text-lg font-normal">Ready for your next adventure?</p>
+</div>
+<!-- Transport Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<!-- Flight Card -->
+<a class="group flex flex-col gap-4 rounded-xl border border-[#cfe1e7] dark:border-slate-700 bg-card-light dark:bg-card-dark p-6 items-center justify-center hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer" href="search_results_&_filters.html">
+<div class="size-14 rounded-full bg-primary/10 group-hover:bg-primary flex items-center justify-center transition-colors duration-300">
+<span class="material-symbols-outlined text-primary group-hover:text-white text-3xl icon-filled transition-colors">flight</span>
+</div>
+<h2 class="text-text-main dark:text-white text-base font-bold leading-tight group-hover:text-primary transition-colors">Flight</h2>
+</a>
+<!-- Train Card -->
+<a class="group flex flex-col gap-4 rounded-xl border border-[#cfe1e7] dark:border-slate-700 bg-card-light dark:bg-card-dark p-6 items-center justify-center hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer" href="search_results_&_filters.html">
+<div class="size-14 rounded-full bg-primary/10 group-hover:bg-primary flex items-center justify-center transition-colors duration-300">
+<span class="material-symbols-outlined text-primary group-hover:text-white text-3xl transition-colors">train</span>
+</div>
+<h2 class="text-text-main dark:text-white text-base font-bold leading-tight group-hover:text-primary transition-colors">Train</h2>
+</a>
+<!-- Bus Card -->
+<a class="group flex flex-col gap-4 rounded-xl border border-[#cfe1e7] dark:border-slate-700 bg-card-light dark:bg-card-dark p-6 items-center justify-center hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer" href="search_results_&_filters.html">
+<div class="size-14 rounded-full bg-primary/10 group-hover:bg-primary flex items-center justify-center transition-colors duration-300">
+<span class="material-symbols-outlined text-primary group-hover:text-white text-3xl transition-colors">directions_bus</span>
+</div>
+<h2 class="text-text-main dark:text-white text-base font-bold leading-tight group-hover:text-primary transition-colors">Bus</h2>
+</a>
+<!-- Ship Card -->
+<a class="group flex flex-col gap-4 rounded-xl border border-[#cfe1e7] dark:border-slate-700 bg-card-light dark:bg-card-dark p-6 items-center justify-center hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer" href="search_results_&_filters.html">
+<div class="size-14 rounded-full bg-primary/10 group-hover:bg-primary flex items-center justify-center transition-colors duration-300">
+<span class="material-symbols-outlined text-primary group-hover:text-white text-3xl transition-colors">directions_boat</span>
+</div>
+<h2 class="text-text-main dark:text-white text-base font-bold leading-tight group-hover:text-primary transition-colors">Ship</h2>
+</a>
+</div>
+<!-- Recent Bookings Section -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="text-text-main dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em]">Recent Bookings</h2>
+<a class="text-primary text-sm font-semibold hover:underline" href="#">View all</a>
+</div>
+<div class="flex overflow-hidden rounded-xl border border-[#cfe1e7] dark:border-slate-700 bg-card-light dark:bg-card-dark shadow-sm">
+<div class="w-full overflow-x-auto">
+<table class="w-full min-w-[600px]">
+<thead>
+<tr class="bg-background-light dark:bg-slate-800/50 border-b border-[#cfe1e7] dark:border-slate-700">
+<th class="px-6 py-4 text-left text-text-muted text-xs uppercase tracking-wider font-semibold">Route</th>
+<th class="px-6 py-4 text-left text-text-muted text-xs uppercase tracking-wider font-semibold">Mode</th>
+<th class="px-6 py-4 text-left text-text-muted text-xs uppercase tracking-wider font-semibold">Date</th>
+<th class="px-6 py-4 text-left text-text-muted text-xs uppercase tracking-wider font-semibold">Price</th>
+<th class="px-6 py-4 text-left text-text-muted text-xs uppercase tracking-wider font-semibold">Status</th>
+<th class="px-6 py-4 text-left text-text-muted text-xs uppercase tracking-wider font-semibold"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#cfe1e7] dark:divide-slate-700">
+<tr class="group hover:bg-background-light dark:hover:bg-slate-800 transition-colors">
+<td class="px-6 py-4 text-text-main dark:text-white text-sm font-medium">
+                                            London <span class="text-text-muted mx-1">→</span> Paris
+                                        </td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-text-muted text-[20px]">train</span>
+<span class="text-sm text-text-main dark:text-slate-300">Eurostar</span>
+</div>
+</td>
+<td class="px-6 py-4 text-text-muted text-sm">Oct 24, 2023</td>
+<td class="px-6 py-4 text-text-main dark:text-white font-semibold text-sm">$120.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
+<span class="size-1.5 rounded-full bg-emerald-500"></span>
+                                                Confirmed
+                                            </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-text-muted hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-background-light dark:hover:bg-slate-800 transition-colors">
+<td class="px-6 py-4 text-text-main dark:text-white text-sm font-medium">
+                                            NYC <span class="text-text-muted mx-1">→</span> Boston
+                                        </td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-text-muted text-[20px]">directions_bus</span>
+<span class="text-sm text-text-main dark:text-slate-300">Express Bus</span>
+</div>
+</td>
+<td class="px-6 py-4 text-text-muted text-sm">Nov 02, 2023</td>
+<td class="px-6 py-4 text-text-main dark:text-white font-semibold text-sm">$45.50</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">
+<span class="size-1.5 rounded-full bg-amber-500"></span>
+                                                Pending
+                                            </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-text-muted hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-background-light dark:hover:bg-slate-800 transition-colors">
+<td class="px-6 py-4 text-text-main dark:text-white text-sm font-medium">
+                                            Tokyo <span class="text-text-muted mx-1">→</span> Osaka
+                                        </td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-text-muted text-[20px]">flight</span>
+<span class="text-sm text-text-main dark:text-slate-300">JAL 724</span>
+</div>
+</td>
+<td class="px-6 py-4 text-text-muted text-sm">Dec 15, 2023</td>
+<td class="px-6 py-4 text-text-main dark:text-white font-semibold text-sm">$230.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
+<span class="size-1.5 rounded-full bg-blue-500"></span>
+                                                Ticketed
+                                            </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-text-muted hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Sidebar -->
+<aside class="w-full lg:w-80 shrink-0 flex flex-col gap-6">
+<!-- Promo Card -->
+<div class="rounded-xl p-5 bg-gradient-to-br from-primary to-[#0aa1d3] text-white shadow-md relative overflow-hidden">
+<div class="absolute -top-10 -right-10 size-32 bg-white/10 rounded-full blur-2xl"></div>
+<div class="relative z-10 flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined icon-filled">smart_toy</span>
+<span class="text-xs font-bold uppercase tracking-wider opacity-90">AI Assistant</span>
+</div>
+<h3 class="font-bold text-xl leading-tight">Need travel ideas?</h3>
+<p class="text-sm opacity-90 leading-relaxed">Let our AI plan your perfect itinerary based on your preferences.</p>
+<button class="mt-2 bg-white text-primary text-sm font-bold py-2 px-4 rounded-lg shadow-sm hover:bg-slate-50 transition-colors w-fit">
+                            Try AI Planner
+                        </button>
+</div>
+</div>
+<!-- Saved Trips -->
+<div class="flex flex-col gap-4">
+<h2 class="text-text-main dark:text-white text-lg font-bold">Saved Trips</h2>
+<div class="flex flex-col gap-3">
+<!-- Saved Trip Card 1 -->
+<div class="group cursor-pointer rounded-xl border border-[#cfe1e7] dark:border-slate-700 bg-card-light dark:bg-card-dark p-4 hover:border-primary/50 hover:shadow-md transition-all">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<div class="size-8 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">beach_access</span>
+</div>
+<span class="text-xs font-bold text-orange-600 bg-orange-50 dark:bg-orange-900/20 px-2 py-0.5 rounded-full">Draft</span>
+</div>
+<button class="text-text-muted hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+<h3 class="text-text-main dark:text-white font-bold mb-1">Spring Break Trip</h3>
+<div class="flex items-center text-sm text-text-muted gap-2">
+<span>Miami, FL</span>
+<span class="size-1 rounded-full bg-gray-300"></span>
+<span>5 Days</span>
+</div>
+</div>
+<!-- Saved Trip Card 2 -->
+<div class="group cursor-pointer rounded-xl border border-[#cfe1e7] dark:border-slate-700 bg-card-light dark:bg-card-dark p-4 hover:border-primary/50 hover:shadow-md transition-all">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<div class="size-8 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">school</span>
+</div>
+<span class="text-xs font-bold text-purple-600 bg-purple-50 dark:bg-purple-900/20 px-2 py-0.5 rounded-full">Frequent</span>
+</div>
+<button class="text-text-muted hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+<h3 class="text-text-main dark:text-white font-bold mb-1">Home to Campus</h3>
+<div class="flex items-center text-sm text-text-muted gap-2">
+<span>Chicago → Urbana</span>
+<span class="size-1 rounded-full bg-gray-300"></span>
+<span>Amtrak</span>
+</div>
+</div>
+<!-- Saved Trip Card 3 -->
+<div class="group cursor-pointer rounded-xl border border-[#cfe1e7] dark:border-slate-700 bg-card-light dark:bg-card-dark p-4 hover:border-primary/50 hover:shadow-md transition-all">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<div class="size-8 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">work</span>
+</div>
+</div>
+<button class="text-text-muted hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+<h3 class="text-text-main dark:text-white font-bold mb-1">Tech Conference</h3>
+<div class="flex items-center text-sm text-text-muted gap-2">
+<span>San Francisco</span>
+<span class="size-1 rounded-full bg-gray-300"></span>
+<span>Dec 10</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<!-- AI FAB removed per single chatbot policy -->
+
+<script>
+    /**
+     * Traveler Dashboard - Session Management
+     * Loads real user data from localStorage (backend database)
+     */
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get user data from localStorage (set by login API)
+        const userDataString = localStorage.getItem('user');
+        
+        if (!userDataString) {
+            // No user logged in - redirect to login
+            console.warn('❌ No user session found. Redirecting to login...');
+            window.location.href = 'user_authentication_screen.html';
+            return;
+        }
+        
+        try {
+            const userData = JSON.parse(userDataString);
+            
+            // Validate user data structure
+            if (!userData.fullName || !userData.email) {
+                throw new Error('Invalid user data structure');
+            }
+            
+            // Update greeting with real user name from database
+            const greetingElement = document.getElementById('dashboardGreeting');
+            if (greetingElement) {
+                const firstName = userData.fullName.split(' ')[0];
+                greetingElement.textContent = `Hello, ${firstName}!`;
+            }
+            
+            // Update profile section if available
+            updateProfileSection(userData);
+            
+            console.log('✅ Dashboard loaded for:', userData.fullName);
+            console.log('📧 Email:', userData.email);
+            
+        } catch (error) {
+            console.error('Error loading user session:', error);
+            // Clear invalid session and redirect
+            localStorage.removeItem('user');
+            window.location.href = 'user_authentication_screen.html';
+        }
+    });
+    
+    /**
+     * Update profile information on the page
+     */
+    function updateProfileSection(userData) {
+        // Update any profile name elements
+        const profileNameElements = document.querySelectorAll('[data-user-name]');
+        profileNameElements.forEach(el => {
+            el.textContent = userData.fullName;
+        });
+        
+        // Update any profile email elements
+        const profileEmailElements = document.querySelectorAll('[data-user-email]');
+        profileEmailElements.forEach(el => {
+            el.textContent = userData.email;
+        });
+    }
+    
+    /**
+     * Logout functionality
+     * Clears user session and redirects to home
+     */
+    function logout() {
+        // Clear user data from localStorage
+        localStorage.removeItem('user');
+        console.log('🔓 User logged out');
+        
+        // Redirect to home
+        window.location.href = 'index.html';
+    }
+    
+    // Make logout available globally
+    window.logout = logout;
+</script>
+            sessionStorage.removeItem('user');
+            window.location.href = 'user_authentication_screen.html';
+        }
+    });
+    
+    /**
+     * Update all profile-related sections with user data
+     */
+    function updateProfileSection(userData) {
+        // Update profile name in navbar if exists
+        const profileNameElements = document.querySelectorAll('[data-user-name]');
+        profileNameElements.forEach(el => {
+            el.textContent = userData.name;
+        });
+        
+        // Update profile email if exists
+        const profileEmailElements = document.querySelectorAll('[data-user-email]');
+        profileEmailElements.forEach(el => {
+            el.textContent = userData.email;
+        });
+    }
+    
+    /**
+     * Logout functionality
+     */
+    function logout() {
+        // Clear session data
+        sessionStorage.removeItem('user');
+        console.log('User logged out');
+        
+        // Redirect to home
+        window.location.href = 'index.html';
+    }
+    
+    // Make logout available globally
+    window.logout = logout;
+</script>
+
+</body></html>

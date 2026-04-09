@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Booking Confirmation | Sanjay Travel Hub</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13b6ec",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#101d22",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1a2c32",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: "Plus Jakarta Sans", sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white transition-colors duration-200 min-h-screen flex flex-col font-display">
+<!-- Top Navigation -->
+<nav class="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-card-dark/80 backdrop-blur-md">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<!-- Logo -->
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">travel_explore</span>
+</div>
+<span class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">Sanjay Travel Hub</span>
+</div>
+<!-- Desktop Links -->
+<div class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary transition-colors" href="index.html">Home</a>
+<a class="text-sm font-medium text-slate-900 dark:text-white" href="services.html">Services</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary transition-colors" href="about.html">About</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary transition-colors" href="contact.html">Contact</a>
+</div>
+<!-- Profile -->
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="size-9 rounded-full bg-slate-200 dark:bg-slate-700 bg-center bg-cover" data-alt="User profile avatar placeholder" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBbWVliw4GtHtUB9Ck_AtfzgaQZ_owdvSzGuwyoBI0OoUntbJR_ra1h2ADAi75IiazIBjyQ1mi8V_UJ0uPWTNT9cZv3cqEbuj02TnxUaGlx2UJxuN5abWWHGiB97wxRlPR23MGSXTXPnyd1tjbdwYqGvEJ_7eiA_i896kwnegxglSmFH9LkBGMq9W51peIzuviOOu1WZz_fwgBPpWcX9TJLDXicnK8hMbqf4aj9Cni3DG-PHB2OUx4MxOkIPO5up7UMeq_nOlGTYDA');"></div>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow container mx-auto px-4 py-8 md:py-12 max-w-4xl">
+<!-- Success Banner -->
+<div class="bg-card-light dark:bg-card-dark rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-6 mb-6 flex flex-col md:flex-row items-center md:items-start gap-6 relative overflow-hidden">
+<!-- Decorative background blob -->
+<div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-green-500/5 rounded-full blur-3xl"></div>
+<div class="flex-shrink-0 bg-green-100 dark:bg-green-900/30 rounded-full p-3 text-green-600 dark:text-green-400">
+<span class="material-symbols-outlined text-4xl filled">check_circle</span>
+</div>
+<div class="flex-grow text-center md:text-left z-10">
+<h1 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">Payment Successful</h1>
+<p class="text-slate-500 dark:text-slate-400">Your booking has been confirmed. A confirmation email has been sent to <span id="confirmationEmailDisplay" class="font-medium text-slate-900 dark:text-slate-200">john.doe@university.edu</span>.</p>
+<div class="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+<span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Booking ID</span>
+<span class="text-sm font-bold text-slate-900 dark:text-white">#TRV-88291</span>
+</div>
+</div>
+<!-- Destination Image (Right side on desktop) -->
+<div class="hidden md:block w-32 h-24 rounded-lg bg-cover bg-center shadow-inner" data-alt="London city abstract landscape" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDUBy-_hltmOJGjxuW6rh6CBqwt65RVpz9iyqH4prvMbu8G6nkcMvIh0r01ciqn1mjZXZXcp2MbAH4tdw-ju2ZjROx4s7u7u_ojPSicGKfbtToqCKUFwyO9ZnXvqBbCXXnmnEAkuAPThccEM8h3_XNNY_A4tnl4e4-JtXTmZp3lrYmC3j5NjQjFB62e84cAFJF7b_WrijpvGe01rBg-xlTUlKSssHUIaMcps-3w9DYt1V0jxiyyF09_YHfwRl7A8b42Lu-RGofXBC4');"></div>
+</div>
+<!-- Ticket / Itinerary Card -->
+<div class="bg-card-light dark:bg-card-dark rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+<!-- Card Header: Route -->
+<div class="bg-slate-50 dark:bg-slate-800/50 p-6 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-3">
+<div class="bg-white dark:bg-slate-700 p-2 rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-primary">flight_takeoff</span>
+</div>
+<div>
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Flight Details</p>
+<h2 class="text-lg font-bold text-slate-900 dark:text-white">New York (JFK) <span class="text-slate-400 mx-1">→</span> London (LHR)</h2>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-slate-900 dark:text-white">12 Oct 2023</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">Non-stop • 7h 30m</p>
+</div>
+</div>
+<div class="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12">
+<!-- Left Column: Timeline & Passenger Info -->
+<div class="lg:col-span-2 space-y-8">
+<!-- Timeline Component -->
+<div>
+<h3 class="text-base font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400">calendar_clock</span>
+                            Itinerary
+                        </h3>
+<div class="grid grid-cols-[32px_1fr] gap-x-4">
+<!-- Departure -->
+<div class="flex flex-col items-center pt-1">
+<div class="size-3 rounded-full bg-primary ring-4 ring-primary/20"></div>
+<div class="w-0.5 bg-slate-200 dark:bg-slate-700 h-full my-1"></div>
+</div>
+<div class="pb-6">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-base font-bold text-slate-900 dark:text-white">14:00</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">New York, JFK Terminal 4</p>
+</div>
+<div class="text-right">
+<span class="inline-block px-2 py-0.5 rounded text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Oct 12</span>
+</div>
+</div>
+</div>
+<!-- Duration / In-flight -->
+<div class="flex flex-col items-center">
+<div class="w-0.5 bg-slate-200 dark:bg-slate-700 h-full"></div>
+</div>
+<div class="py-2">
+<div class="flex items-center gap-2 text-xs text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined text-[16px]">flight</span>
+<span>British Airways • BA 112 • Economy</span>
+</div>
+</div>
+<!-- Arrival -->
+<div class="flex flex-col items-center pb-1">
+<div class="w-0.5 bg-slate-200 dark:bg-slate-700 h-full my-1"></div>
+<div class="size-3 rounded-full border-2 border-slate-300 dark:border-slate-500 bg-white dark:bg-card-dark"></div>
+</div>
+<div class="pt-6">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-base font-bold text-slate-900 dark:text-white">22:00</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">London, LHR Terminal 5</p>
+</div>
+<div class="text-right">
+<span class="inline-block px-2 py-0.5 rounded text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Oct 12</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<hr class="border-slate-100 dark:border-slate-800"/>
+<!-- Passengers Section -->
+<div>
+<h3 class="text-base font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400">group</span>
+                            Passengers
+                        </h3>
+<div class="bg-slate-50 dark:bg-slate-800/30 rounded-lg p-4 space-y-3">
+<!-- Passenger 1 -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold" id="passengerInitials">JD</div>
+<div>
+<p id="passengerDisplayName" class="text-sm font-semibold text-slate-900 dark:text-white">John Doe</p>
+<p class="text-xs text-primary">Student ID Verified</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs text-slate-500 dark:text-slate-400">Seat</p>
+<p class="text-sm font-bold text-slate-900 dark:text-white">14A</p>
+</div>
+</div>
+<!-- Separator -->
+<div class="h-px bg-slate-200 dark:bg-slate-700 w-full"></div>
+<!-- Passenger 2 -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">JD</div>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Jane Doe</p>
+<p class="text-xs text-slate-500">Adult</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs text-slate-500 dark:text-slate-400">Seat</p>
+<p class="text-sm font-bold text-slate-900 dark:text-white">14B</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Details & Payment -->
+<div class="space-y-6">
+<!-- Trip Stats Grid (Adapted DescriptionList) -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-slate-50 dark:bg-slate-800/30 p-3 rounded-lg">
+<p class="text-xs text-slate-500 dark:text-slate-400 mb-1">PNR Number</p>
+<p class="text-sm font-bold text-slate-900 dark:text-white font-mono">XY7729</p>
+</div>
+<div class="bg-slate-50 dark:bg-slate-800/30 p-3 rounded-lg">
+<p class="text-xs text-slate-500 dark:text-slate-400 mb-1">Class</p>
+<p class="text-sm font-bold text-slate-900 dark:text-white">Economy</p>
+</div>
+<div class="bg-slate-50 dark:bg-slate-800/30 p-3 rounded-lg">
+<p class="text-xs text-slate-500 dark:text-slate-400 mb-1">Baggage</p>
+<p class="text-sm font-bold text-slate-900 dark:text-white">2 x 23kg</p>
+</div>
+<div class="bg-slate-50 dark:bg-slate-800/30 p-3 rounded-lg">
+<p class="text-xs text-slate-500 dark:text-slate-400 mb-1">Status</p>
+<p class="text-sm font-bold text-green-600 dark:text-green-400">Confirmed</p>
+</div>
+</div>
+<!-- AI Assistant Tip -->
+<div class="relative bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 rounded-lg p-4 border border-indigo-100 dark:border-indigo-800/50">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-indigo-500 dark:text-indigo-400">auto_awesome</span>
+<div>
+<p class="text-xs font-bold text-indigo-900 dark:text-indigo-200 mb-1">AI Travel Assistant</p>
+<p class="text-xs text-indigo-800 dark:text-indigo-300 leading-relaxed">
+                                    Don't forget to carry your physical Student ID card for verification at the check-in counter to avail the student baggage allowance.
+                                </p>
+</div>
+</div>
+</div>
+<!-- Payment Summary -->
+<div>
+<h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">Payment Summary</h3>
+<div class="bg-slate-50 dark:bg-slate-800/30 rounded-lg p-4">
+<div class="flex justify-between text-sm mb-2">
+<span class="text-slate-500 dark:text-slate-400">Base Fare (x2)</span>
+<span class="text-slate-900 dark:text-white font-medium">$900.00</span>
+</div>
+<div class="flex justify-between text-sm mb-2">
+<span class="text-slate-500 dark:text-slate-400">Taxes &amp; Fees</span>
+<span class="text-slate-900 dark:text-white font-medium">$120.00</span>
+</div>
+<div class="flex justify-between text-sm mb-3">
+<span class="text-primary font-medium">Student Discount</span>
+<span class="text-primary font-medium">-$102.00</span>
+</div>
+<div class="border-t border-slate-200 dark:border-slate-700 pt-3 flex justify-between items-end">
+<span class="text-sm font-bold text-slate-900 dark:text-white">Total Paid</span>
+<span class="text-xl font-extrabold text-slate-900 dark:text-white">$918.00</span>
+</div>
+</div>
+<div class="mt-2 text-right">
+<p class="text-xs text-slate-400">Paid via Visa ending in 4242</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="bg-slate-50 dark:bg-slate-800/50 px-6 py-4 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row justify-end gap-3">
+<a href="traveler_dashboard.html" class="flex-1 sm:flex-none items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 font-medium text-sm hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors" style="display: flex;">
+                    Go to Dashboard
+                </a>
+<button class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-white font-bold text-sm shadow-md shadow-primary/20 hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                    Download E-Ticket
+                </button>
+</div>
+</div>
+<!-- Help Link -->
+<div class="mt-8 text-center">
+<p class="text-sm text-slate-500 dark:text-slate-400">
+                Need help with your booking? <a class="text-primary hover:underline" href="aitravel.html">Contact Support</a>
+</p>
+</div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const userDataString = localStorage.getItem('user');
+    
+    if (!userDataString) {
+        console.warn('User not logged in. Redirecting...');
+        window.location.href = 'user_authentication_screen.html';
+        return;
+    }
+    
+    try {
+        const userData = JSON.parse(userDataString);
+        
+        // Update confirmation email from database
+        const emailDisplay = document.getElementById('confirmationEmailDisplay');
+        if (emailDisplay && userData.email) {
+            emailDisplay.textContent = userData.email;
+        }
+        
+        // Update passenger name and initials from database
+        const passengerName = document.getElementById('passengerDisplayName');
+        const initials = document.getElementById('passengerInitials');
+        if (passengerName && userData.fullName) {
+            passengerName.textContent = userData.fullName;
+            
+            // Generate initials from name
+            const nameParts = userData.fullName.split(' ');
+            const userInitials = (nameParts[0].charAt(0) + (nameParts[1] ? nameParts[1].charAt(0) : '')).toUpperCase();
+            if (initials) {
+                initials.textContent = userInitials;
+            }
+        }
+        
+        console.log('✅ Booking confirmation page loaded for:', userData.fullName);
+    } catch (e) {
+        console.error('Error loading user data:', e);
+        localStorage.removeItem('user');
+        window.location.href = 'user_authentication_screen.html';
+    }
+});
+</script>
+</body></html>

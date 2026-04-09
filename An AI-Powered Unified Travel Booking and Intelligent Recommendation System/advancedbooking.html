@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seat Selection | Sanjay Travel Hub</title>
+    <meta name="description" content="Select your preferred seat and complete your booking">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <script src="shared-theme.js"></script>
+    <style>
+        /* ===== SEAT MAP STYLES ===== */
+        .seat {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .15s;
+            border: 2px solid transparent;
+            user-select: none;
+        }
+
+        .seat.available {
+            background: #e0f2fe;
+            color: #0369a1;
+            border-color: #bae6fd;
+        }
+
+        .seat.available:hover {
+            background: #7dd3fc;
+            border-color: #38bdf8;
+            transform: scale(1.1);
+        }
+
+        .seat.selected {
+            background: #13b6ec;
+            color: #fff;
+            border-color: #0e9bc9;
+            box-shadow: 0 0 0 3px rgba(19, 182, 236, .25);
+            transform: scale(1.05);
+        }
+
+        .seat.occupied {
+            background: #f1f5f9;
+            color: #cbd5e1;
+            cursor: not-allowed;
+        }
+
+        .seat.blocked {
+            background: #fecaca;
+            color: #f87171;
+            cursor: not-allowed;
+        }
+
+        .seat.premium {
+            background: #fef3c7;
+            color: #d97706;
+            border-color: #fcd34d;
+        }
+
+        .seat.premium.selected {
+            background: #f59e0b;
+            color: #fff;
+            border-color: #d97706;
+        }
+
+        .seat.legroom {
+            background: #d1fae5;
+            color: #059669;
+            border-color: #6ee7b7;
+        }
+
+        .seat.legroom.selected {
+            background: #10b981;
+            color: #fff;
+            border-color: #047857;
+        }
+
+        .seat.window {
+            position: relative;
+        }
+
+        .aisle-gap {
+            width: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 10px;
+        }
+
+        .seat-row-label {
+            width: 28px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Train berth styles */
+        .berth {
+            padding: 10px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all .15s;
+            border: 2px solid #e2e8f0;
+            min-width: 120px;
+        }
+
+        .berth.available {
+            background: #f0fdf4;
+            border-color: #86efac;
+        }
+
+        .berth.available:hover {
+            border-color: #22c55e;
+            background: #dcfce7;
+        }
+
+        .berth.selected {
+            background: #13b6ec;
+            color: #fff;
+            border-color: #0e9bc9;
+        }
+
+        .berth.occupied {
+            background: #f8fafc;
+            border-color: #e2e8f0;
+            color: #cbd5e1;
+            cursor: not-allowed;
+        }
+
+        /* Ship cabin card */
+        .cabin-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .cabin-card:hover {
+            border-color: #13b6ec;
+            box-shadow: 0 4px 20px rgba(19, 182, 236, .15);
+        }
+
+        .cabin-card.selected {
+            border-color: #13b6ec;
+            background: rgba(19, 182, 236, .05);
+            box-shadow: 0 0 0 3px rgba(19, 182, 236, .15);
+        }
+
+        .dark .seat.available {
+            background: #1e3a5f;
+            color: #93c5fd;
+            border-color: #1e40af;
+        }
+
+        .dark .seat.occupied {
+            background: #1e293b;
+            color: #475569;
+        }
+
+        .dark .berth.available {
+            background: #14532d;
+            border-color: #166534;
+        }
+
+        .dark .berth.occupied {
+            background: #1e293b;
+            border-color: #334155;
+            color: #475569;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main dark:text-white min-h-screen">
+    <div id="navbar-container"></div>
+
+    <main class="container mx-auto px-4 py-6 max-w-6xl">
+        <!-- Progress Stepper -->
+        <div class="max-w-4xl mx-auto mb-6">
+            <div class="flex items-center justify-between relative">
+                <div
+                    class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-gray-200 dark:bg-gray-700 rounded-full -z-10">
+                </div>
+                <div class="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-primary rounded-full -z-10"
+                    style="width:50%"></div>
+                <div class="flex flex-col items-center gap-1">
+                    <div
+                        class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white font-bold shadow-md ring-4 ring-background-light dark:ring-background-dark">
+                        <span class="material-symbols-outlined text-lg">check</span></div><span
+                        class="text-[10px] font-bold text-primary">Search</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                    <div
+                        class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white font-bold shadow-md ring-4 ring-background-light dark:ring-background-dark">
+                        2</div><span class="text-[10px] font-bold text-primary">Select Seat</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                    <div
+                        class="w-8 h-8 rounded-full bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 flex items-center justify-center text-gray-400 font-bold shadow-sm ring-4 ring-background-light dark:ring-background-dark">
+                        3</div><span class="text-[10px] font-medium text-gray-400">Payment</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                    <div
+                        class="w-8 h-8 rounded-full bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 flex items-center justify-center text-gray-400 font-bold shadow-sm ring-4 ring-background-light dark:ring-background-dark">
+                        4</div><span class="text-[10px] font-medium text-gray-400">Confirm</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- LEFT: Seat Selection -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- AI Tip -->
+                <div id="ai-tip-bar"
+                    class="bg-gradient-to-r from-primary/10 to-transparent border-l-4 border-primary rounded-r-lg p-4 flex items-start gap-3">
+                    <div class="bg-primary/20 p-2 rounded-full text-primary shrink-0"><span
+                            class="material-symbols-outlined">auto_awesome</span></div>
+                    <div>
+                        <h4 class="text-sm font-bold mb-0.5">AI Seat Recommendation</h4>
+                        <p class="text-sm text-text-muted" id="ai-tip-text">Loading smart recommendations...</p>
+                    </div>
+                </div>
+
+                <!-- Trip Header -->
+                <div
+                    class="bg-surface-light dark:bg-surface-dark rounded-xl border border-border-light dark:border-border-dark p-5 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div id="transport-icon-box"
+                                class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center"><span
+                                    class="material-symbols-outlined text-primary text-2xl"
+                                    id="transport-icon">directions_bus</span></div>
+                            <div>
+                                <h2 class="text-lg font-bold" id="trip-operator">---</h2>
+                                <p class="text-sm text-text-muted" id="trip-route">--- → ---</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-4 text-sm text-text-muted">
+                            <span class="flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">schedule</span><span
+                                    id="trip-departure">--:--</span></span>
+                            <span class="flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">timer</span><span
+                                    id="trip-duration">--</span></span>
+                            <span class="flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">category</span><span
+                                    id="trip-class">--</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seat Map Container -->
+                <div
+                    class="bg-surface-light dark:bg-surface-dark rounded-xl border border-border-light dark:border-border-dark p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-lg flex items-center gap-2"><span
+                                class="material-symbols-outlined text-primary">event_seat</span>Choose Your Seat</h3>
+                        <span class="text-xs text-text-muted" id="seat-count-info">Select up to <span id="max-seats"
+                                class="font-bold text-primary">1</span> seat(s)</span>
+                    </div>
+
+                    <!-- Loading skeleton -->
+                    <div id="seat-skeleton" class="space-y-3">
+                        <div class="h-8 sth-skeleton w-2/3 mx-auto"></div>
+                        <div class="grid grid-cols-6 gap-2 max-w-sm mx-auto">
+                            <div class="h-10 sth-skeleton"></div>
+                            <div class="h-10 sth-skeleton"></div>
+                            <div class="h-10 sth-skeleton"></div>
+                            <div class="h-10 sth-skeleton"></div>
+                            <div class="h-10 sth-skeleton"></div>
+                            <div class="h-10 sth-skeleton"></div>
+                        </div>
+                        <div class="grid grid-cols-6 gap-2 max-w-sm mx-auto">
+                            <div class="h-10 sth-skeleton"></div>
+                            <div class="h-10 sth-skeleton"></div>
+                            <div class="h-10 sth-skeleton"></div>
+                            <div class="h-10 sth-skeleton"></div>
+                            <div class="h-10 sth-skeleton"></div>
+                            <div class="h-10 sth-skeleton"></div>
+                        </div>
+                        <div class="grid grid-cols-6 gap-2 max-w-sm mx-auto">
+                            <div class="h-10 sth-skeleton"></div>
+                            <div class="h-10 sth-skeleton"></div>
+                            <div class="h-10 sth-skeleton"></div>
+                            <div class="h-10 sth-skeleton"></div>
+                            <div class="h-10 sth-skeleton"></div>
+                            <div class="h-10 sth-skeleton"></div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic seat map -->
+                    <div id="seat-map" class="hidden"></div>
+
+                    <!-- Legend -->
+                    <div id="seat-legend"
+                        class="hidden flex flex-wrap items-center gap-4 mt-6 pt-4 border-t border-border-light dark:border-border-dark text-xs">
+                    </div>
+                </div>
+
+                <!-- Passenger Details -->
+                <div
+                    class="bg-surface-light dark:bg-surface-dark rounded-xl border border-border-light dark:border-border-dark p-6 shadow-sm">
+                    <h3 class="font-bold text-lg flex items-center gap-2 mb-4"><span
+                            class="material-symbols-outlined text-primary">person</span>Passenger Details</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-1.5">Full Name *</label>
+                            <input type="text" id="passenger-name" placeholder="Enter full name"
+                                class="w-full px-4 py-2.5 border-2 border-border-light dark:border-border-dark rounded-lg bg-background-light dark:bg-background-dark focus:border-primary focus:outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1.5">Email *</label>
+                            <input type="email" id="passenger-email" placeholder="email@example.com"
+                                class="w-full px-4 py-2.5 border-2 border-border-light dark:border-border-dark rounded-lg bg-background-light dark:bg-background-dark focus:border-primary focus:outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1.5">Phone</label>
+                            <input type="tel" id="passenger-phone" placeholder="+91 98765 43210"
+                                class="w-full px-4 py-2.5 border-2 border-border-light dark:border-border-dark rounded-lg bg-background-light dark:bg-background-dark focus:border-primary focus:outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1.5">Age</label>
+                            <input type="number" id="passenger-age" placeholder="25" min="1" max="120"
+                                class="w-full px-4 py-2.5 border-2 border-border-light dark:border-border-dark rounded-lg bg-background-light dark:bg-background-dark focus:border-primary focus:outline-none text-sm">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: Summary Sidebar -->
+            <div class="lg:col-span-1">
+                <div
+                    class="bg-surface-light dark:bg-surface-dark rounded-xl border border-border-light dark:border-border-dark p-5 sticky top-20 shadow-sm space-y-5">
+                    <h3 class="font-bold text-lg flex items-center gap-2"><span
+                            class="material-symbols-outlined text-primary">receipt_long</span>Trip Summary</h3>
+
+                    <div class="space-y-3 pb-4 border-b border-border-light dark:border-border-dark text-sm">
+                        <div class="flex justify-between"><span class="text-text-muted">Transport</span><span
+                                class="font-bold" id="sum-type">---</span></div>
+                        <div class="flex justify-between"><span class="text-text-muted">Operator</span><span
+                                class="font-semibold" id="sum-operator">---</span></div>
+                        <div class="flex justify-between"><span class="text-text-muted">Route</span><span
+                                class="font-semibold" id="sum-route">---</span></div>
+                        <div class="flex justify-between"><span class="text-text-muted">Departure</span><span
+                                class="font-semibold" id="sum-departure">---</span></div>
+                        <div class="flex justify-between"><span class="text-text-muted">Duration</span><span
+                                class="font-semibold" id="sum-duration">---</span></div>
+                    </div>
+
+                    <div class="space-y-3 pb-4 border-b border-border-light dark:border-border-dark text-sm">
+                        <div class="flex justify-between"><span class="text-text-muted">Selected Seat(s)</span><span
+                                class="font-bold text-primary" id="sum-seats">None</span></div>
+                        <div class="flex justify-between"><span class="text-text-muted">Base Fare</span><span
+                                class="font-semibold" id="sum-base">₹0</span></div>
+                        <div class="flex justify-between"><span class="text-text-muted">Seat Charges</span><span
+                                class="font-semibold" id="sum-seat-charge">₹0</span></div>
+                        <div class="flex justify-between"><span class="text-text-muted">Taxes (5%)</span><span
+                                class="font-semibold" id="sum-taxes">₹0</span></div>
+                    </div>
+
+                    <div class="p-4 bg-primary/10 rounded-lg border border-primary/20">
+                        <div class="flex justify-between items-center">
+                            <span class="text-base font-bold">Total</span>
+                            <span class="text-2xl font-extrabold text-primary" id="sum-total">₹0</span>
+                        </div>
+                    </div>
+
+                    <button id="proceed-btn" disabled
+                        class="sth-btn w-full bg-primary text-white py-3.5 rounded-lg font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-primary/20 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none">
+                        <span class="material-symbols-outlined">payments</span>
+                        Proceed to Payment
+                    </button>
+
+                    <a href="/search"
+                        class="block w-full text-center py-2.5 text-text-muted hover:text-text-main dark:hover:text-white font-medium text-xs border border-border-light dark:border-border-dark rounded-lg hover:bg-background-light dark:hover:bg-background-dark transition">
+                        ← Back to Search
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ==================== GLOBALS ====================
+        let seatData = null;
+        let selectedSeats = [];
+        let maxSeats = 1;
+        let basePrice = 0;
+        let transportType = '';
+        let transportDetails = {};
+
+        document.addEventListener('DOMContentLoaded', async function () {
+            document.getElementById('navbar-container').innerHTML = NavRenderer.render('');
+
+            if (!AuthManager.requireAuth()) return;
+
+            const user = AuthManager.getUser();
+            const transport = BookingManager.getSelectedTransport();
+            const search = BookingManager.getSearch();
+            maxSeats = parseInt(search?.passengers) || 1;
+
+            if (!transport || !transport.id) {
+                ToastManager.show('No transport selected. Please search first.', 'error');
+                setTimeout(() => { window.location.href = '/search'; }, 1200);
+                return;
+            }
+
+            transportDetails = transport;
+            transportType = transport.type;
+            basePrice = transport.price || 0;
+
+            // Pre-fill passenger
+            document.getElementById('passenger-name').value = user?.fullName || '';
+            document.getElementById('passenger-email').value = user?.email || '';
+            document.getElementById('max-seats').textContent = maxSeats;
+
+            // Fill trip header
+            const icons = { flight: 'flight', train: 'train', bus: 'directions_bus', ship: 'sailing' };
+            document.getElementById('transport-icon').textContent = icons[transportType] || 'commute';
+            document.getElementById('trip-operator').textContent = transport.operator || transport.name || '---';
+            document.getElementById('trip-route').textContent = `${transport.from} → ${transport.to}`;
+            document.getElementById('trip-departure').textContent = transport.departure || transport.departureTime || '--:--';
+            document.getElementById('trip-duration').textContent = transport.duration || '--';
+            document.getElementById('trip-class').textContent = transport.class || transport.category || '--';
+
+            // Fill summary
+            document.getElementById('sum-type').textContent = (transportType || '').toUpperCase();
+            document.getElementById('sum-operator').textContent = transport.operator || transport.name || '---';
+            document.getElementById('sum-route').textContent = `${transport.from} → ${transport.to}`;
+            document.getElementById('sum-departure').textContent = transport.departure || transport.departureTime || '---';
+            document.getElementById('sum-duration').textContent = transport.duration || '---';
+
+            // Load seat data from API
+            try {
+                const res = await fetch(`/api/seats/${transport.id}`);
+                seatData = await res.json();
+                if (seatData.success) {
+                    document.getElementById('ai-tip-text').textContent = seatData.aiTip || 'Choose your preferred seat below.';
+                    renderSeatMap();
+                } else {
+                    ToastManager.show('Could not load seats. Please try again.', 'error');
+                }
+            } catch (err) {
+                ToastManager.show('Failed to load seat data.', 'error');
+                console.error(err);
+            }
+
+            // Proceed to payment button
+            document.getElementById('proceed-btn').addEventListener('click', handleProceed);
+
+            console.log('🪑 Booking page loaded for:', transportType, transport.id);
+        });
+
+        // ==================== RENDER SEAT MAP ====================
+        function renderSeatMap() {
+            document.getElementById('seat-skeleton').classList.add('hidden');
+            const mapEl = document.getElementById('seat-map');
+            const legendEl = document.getElementById('seat-legend');
+            mapEl.classList.remove('hidden');
+            legendEl.classList.remove('hidden');
+
+            if (transportType === 'bus') renderBusSeats(mapEl, legendEl);
+            else if (transportType === 'train') renderTrainSeats(mapEl, legendEl);
+            else if (transportType === 'flight') renderFlightSeats(mapEl, legendEl);
+            else if (transportType === 'ship') renderShipCabins(mapEl, legendEl);
+        }
+
+        // ==================== BUS 2+2 ====================
+        function renderBusSeats(mapEl, legendEl) {
+            const seats = seatData.seats;
+            const rows = seatData.rows;
+            let html = '<div class="flex flex-col items-center gap-1">';
+            // Driver row
+            html += '<div class="flex items-center gap-1 mb-3"><div class="w-full max-w-[200px] h-8 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center text-xs text-text-muted font-semibold"><span class="material-symbols-outlined text-sm mr-1">directions_bus</span>DRIVER</div></div>';
+            // Column headers
+            html += '<div class="flex items-center gap-1 mb-1"><div class="seat-row-label"></div><div class="seat text-center !bg-transparent !border-none !cursor-default text-text-muted">A</div><div class="seat text-center !bg-transparent !border-none !cursor-default text-text-muted">B</div><div class="aisle-gap"></div><div class="seat text-center !bg-transparent !border-none !cursor-default text-text-muted">C</div><div class="seat text-center !bg-transparent !border-none !cursor-default text-text-muted">D</div></div>';
+            for (let r = 1; r <= rows; r++) {
+                html += '<div class="flex items-center gap-1">';
+                html += `<div class="seat-row-label">${r}</div>`;
+                ['A', 'B'].forEach(c => { const s = seats.find(x => x.row === r && x.col === c); html += seatBtn(s); });
+                html += '<div class="aisle-gap">|</div>';
+                ['C', 'D'].forEach(c => { const s = seats.find(x => x.row === r && x.col === c); html += seatBtn(s); });
+                html += '</div>';
+            }
+            html += '</div>';
+            mapEl.innerHTML = html;
+            legendEl.innerHTML = legendItem('#e0f2fe', '#0369a1', 'Available') + legendItem('#13b6ec', '#fff', 'Selected') + legendItem('#f1f5f9', '#cbd5e1', 'Occupied') + legendItem('#fef3c7', '#d97706', 'Window (+₹100)');
+            attachSeatEvents();
+        }
+
+        // ==================== TRAIN BERTHS ====================
+        function renderTrainSeats(mapEl, legendEl) {
+            const seats = seatData.seats;
+            const compartments = seatData.compartments;
+            let html = '<div class="space-y-4">';
+            for (let c = 1; c <= compartments; c++) {
+                const compSeats = seats.filter(s => s.compartment === c);
+                html += `<div class="border border-border-light dark:border-border-dark rounded-xl p-4"><h4 class="text-xs font-bold text-text-muted mb-3 flex items-center gap-1"><span class="material-symbols-outlined text-sm">train</span>Compartment ${c}</h4><div class="flex flex-wrap gap-2">`;
+                compSeats.forEach(s => {
+                    const cls = s.status === 'occupied' ? 'berth occupied' : 'berth available';
+                    const bColors = { Lower: 'text-green-600', Middle: 'text-blue-600', Upper: 'text-orange-600', 'Side Lower': 'text-purple-600', 'Side Upper': 'text-pink-600', Window: 'text-green-600', Aisle: 'text-blue-600' };
+                    html += `<div class="${cls}" data-seat-id="${s.id}" data-price="${s.price}"><div class="text-xs font-bold">${s.id}</div><div class="text-[10px] ${bColors[s.berthType] || ''}">${s.berthType}</div><div class="text-[10px] font-semibold">₹${s.price}</div></div>`;
+                });
+                html += '</div></div>';
+            }
+            html += '</div>';
+            mapEl.innerHTML = html;
+            legendEl.innerHTML = legendItem('#f0fdf4', '#22c55e', 'Available', 'border') + legendItem('#13b6ec', '#fff', 'Selected', 'border') + legendItem('#f8fafc', '#e2e8f0', 'Occupied', 'border');
+            // Attach events for train berths
+            mapEl.querySelectorAll('.berth.available').forEach(el => {
+                el.addEventListener('click', () => toggleSeat(el.dataset.seatId, parseFloat(el.dataset.price), el));
+            });
+        }
+
+        // ==================== FLIGHT 3+3 ====================
+        function renderFlightSeats(mapEl, legendEl) {
+            const seats = seatData.seats;
+            const rows = seatData.rows;
+            let html = '<div class="flex flex-col items-center gap-1">';
+            // Cockpit
+            html += '<div class="w-32 h-10 bg-gray-100 dark:bg-gray-800 rounded-t-full flex items-center justify-center text-xs text-text-muted font-bold mb-2"><span class="material-symbols-outlined text-sm mr-1">flight</span>COCKPIT</div>';
+            // Col headers
+            html += '<div class="flex items-center gap-1 mb-1"><div class="seat-row-label"></div>';
+            ['A', 'B', 'C'].forEach(c => html += `<div class="seat text-center !bg-transparent !border-none !cursor-default text-text-muted">${c}</div>`);
+            html += '<div class="aisle-gap"></div>';
+            ['D', 'E', 'F'].forEach(c => html += `<div class="seat text-center !bg-transparent !border-none !cursor-default text-text-muted">${c}</div>`);
+            html += '<div class="seat-row-label"></div></div>';
+            for (let r = 1; r <= rows; r++) {
+                html += '<div class="flex items-center gap-1">';
+                html += `<div class="seat-row-label">${r}</div>`;
+                ['A', 'B', 'C'].forEach(c => { const s = seats.find(x => x.row === r && x.col === c); html += seatBtn(s, true); });
+                html += '<div class="aisle-gap">|</div>';
+                ['D', 'E', 'F'].forEach(c => { const s = seats.find(x => x.row === r && x.col === c); html += seatBtn(s, true); });
+                html += `<div class="seat-row-label">${r}</div>`;
+                html += '</div>';
+            }
+            html += '</div>';
+            mapEl.innerHTML = html;
+            legendEl.innerHTML = legendItem('#e0f2fe', '#0369a1', 'Available') + legendItem('#13b6ec', '#fff', 'Selected') + legendItem('#f1f5f9', '#cbd5e1', 'Occupied') + legendItem('#fef3c7', '#d97706', 'Premium +₹500') + legendItem('#d1fae5', '#059669', 'Legroom +₹300') + legendItem('#fecaca', '#f87171', 'Emergency');
+            attachSeatEvents();
+        }
+
+        // ==================== SHIP CABINS ====================
+        function renderShipCabins(mapEl, legendEl) {
+            const cabins = seatData.cabinTypes;
+            let html = '<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">';
+            cabins.forEach(cab => {
+                html += `<div class="cabin-card" data-cabin-id="${cab.id}" data-price="${cab.price}">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center"><span class="material-symbols-outlined text-primary text-2xl">${cab.icon}</span></div>
+                    <div><h4 class="font-bold text-sm">${cab.name}</h4><p class="text-xs text-text-muted">${cab.available}/${cab.total} available</p></div>
+                </div>
+                <p class="text-2xl font-extrabold text-primary mb-3">₹${cab.price.toLocaleString()}</p>
+                <ul class="space-y-1 text-xs text-text-muted">${cab.amenities.map(a => `<li class="flex items-center gap-1"><span class="material-symbols-outlined text-green-500 text-sm">check_circle</span>${a}</li>`).join('')}</ul>
+            </div>`;
+            });
+            html += '</div>';
+            mapEl.innerHTML = html;
+            legendEl.innerHTML = '<span class="text-text-muted">Click a cabin type to select it</span>';
+            // Attach events for cabins
+            mapEl.querySelectorAll('.cabin-card').forEach(el => {
+                el.addEventListener('click', () => {
+                    mapEl.querySelectorAll('.cabin-card').forEach(c => c.classList.remove('selected'));
+                    el.classList.add('selected');
+                    selectedSeats = [{ id: el.dataset.cabinId, price: parseFloat(el.dataset.price) }];
+                    updatePricing();
+                });
+            });
+        }
+
+        // ==================== HELPERS ====================
+        function seatBtn(s, isFlight = false) {
+            if (!s) return '<div class="seat" style="visibility:hidden"></div>';
+            let cls = 'seat ';
+            if (s.status === 'occupied') cls += 'occupied';
+            else if (s.status === 'blocked') cls += 'blocked';
+            else if (isFlight && s.premium) cls += 'available premium';
+            else if (isFlight && s.extraLegroom) cls += 'available legroom';
+            else cls += 'available';
+            const surcharge = s.surcharge ? `+₹${s.surcharge}` : '';
+            return `<div class="${cls}" data-seat-id="${s.id}" data-price="${s.price}" title="${s.label}${surcharge ? ' (' + surcharge + ')' : ''}">${s.id}</div>`;
+        }
+
+        function legendItem(bg, fg, label, type = '') {
+            return `<div class="flex items-center gap-1.5"><div style="width:16px;height:16px;border-radius:4px;background:${bg};${type === 'border' ? 'border:2px solid ' + fg : ''}" class="flex items-center justify-center"><span style="color:${fg};font-size:8px;font-weight:900;">●</span></div><span class="text-text-muted">${label}</span></div>`;
+        }
+
+        function attachSeatEvents() {
+            document.querySelectorAll('.seat.available, .seat.premium, .seat.legroom').forEach(el => {
+                el.addEventListener('click', () => toggleSeat(el.dataset.seatId, parseFloat(el.dataset.price), el));
+            });
+        }
+
+        function toggleSeat(seatId, price, el) {
+            const idx = selectedSeats.findIndex(s => s.id === seatId);
+            if (idx >= 0) {
+                selectedSeats.splice(idx, 1);
+                el.classList.remove('selected');
+            } else {
+                if (selectedSeats.length >= maxSeats) {
+                    ToastManager.show(`Maximum ${maxSeats} seat(s) allowed`, 'warning', 2000);
+                    return;
+                }
+                selectedSeats.push({ id: seatId, price });
+                el.classList.add('selected');
+            }
+            updatePricing();
+        }
+
+        function updatePricing() {
+            const seatNames = selectedSeats.map(s => s.id).join(', ') || 'None';
+            const seatCharge = selectedSeats.reduce((sum, s) => sum + (s.price - basePrice), 0);
+            const subtotal = selectedSeats.reduce((sum, s) => sum + s.price, 0) || 0;
+            const taxes = Math.round(subtotal * 0.05);
+            const total = subtotal + taxes;
+
+            document.getElementById('sum-seats').textContent = seatNames;
+            document.getElementById('sum-base').textContent = `₹${(selectedSeats.length * basePrice).toLocaleString()}`;
+            document.getElementById('sum-seat-charge').textContent = seatCharge > 0 ? `+₹${seatCharge.toLocaleString()}` : '₹0';
+            document.getElementById('sum-taxes').textContent = `₹${taxes.toLocaleString()}`;
+            document.getElementById('sum-total').textContent = `₹${total.toLocaleString()}`;
+
+            const btn = document.getElementById('proceed-btn');
+            btn.disabled = selectedSeats.length === 0;
+        }
+
+        // ==================== PROCEED TO PAYMENT ====================
+        async function handleProceed() {
+            const name = document.getElementById('passenger-name').value.trim();
+            const email = document.getElementById('passenger-email').value.trim();
+            if (!name || !email) {
+                ToastManager.show('Please enter passenger name and email', 'error');
+                return;
+            }
+            if (selectedSeats.length === 0) {
+                ToastManager.show('Please select at least one seat', 'error');
+                return;
+            }
+
+            const subtotal = selectedSeats.reduce((sum, s) => sum + s.price, 0);
+            const taxes = Math.round(subtotal * 0.05);
+            const totalAmount = subtotal + taxes;
+            const seatLabels = selectedSeats.map(s => s.id).join(', ');
+
+            const btn = document.getElementById('proceed-btn');
+            LoadingManager.show(btn, 'Creating booking...');
+
+            try {
+                const res = await fetch('/api/bookings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        userId: AuthManager.getUser()?.id || 'guest',
+                        transportType: transportType,
+                        transportId: transportDetails.id,
+                        operator: transportDetails.operator || transportDetails.name,
+                        source: transportDetails.from,
+                        destination: transportDetails.to,
+                        date: BookingManager.getSearch()?.date || new Date().toISOString().split('T')[0],
+                        departure: transportDetails.departure || transportDetails.departureTime,
+                        arrival: transportDetails.arrival || transportDetails.arrivalTime,
+                        duration: transportDetails.duration,
+                        seatNumber: seatLabels,
+                        passengers: selectedSeats.length,
+                        price: totalAmount,
+                        passengerName: name,
+                        passengerEmail: email,
+                        passengerPhone: document.getElementById('passenger-phone').value.trim(),
+                        passengerAge: document.getElementById('passenger-age').value,
+                        selectedSeats: selectedSeats
+                    })
+                });
+                const result = await res.json();
+                LoadingManager.hide(btn);
+
+                if (result.success) {
+                    // Save booking for payment page
+                    BookingManager.saveBooking({
+                        ...result.booking,
+                        totalAmount,
+                        seatNumber: seatLabels,
+                        transport_type: transportType,
+                        operator: transportDetails.operator || transportDetails.name,
+                        source: transportDetails.from,
+                        destination: transportDetails.to,
+                        departure_time: transportDetails.departure || transportDetails.departureTime,
+                        journey_date: BookingManager.getSearch()?.date || '',
+                        price: totalAmount
+                    });
+                    BookingManager.saveSeats(selectedSeats);
+
+                    ToastManager.show(`✅ Booking ${result.booking_id} created! Redirecting to payment...`, 'success');
+                    setTimeout(() => { window.location.href = '/payment'; }, 1200);
+                } else {
+                    ToastManager.show('❌ ' + (result.message || 'Booking failed'), 'error');
+                }
+            } catch (err) {
+                LoadingManager.hide(btn);
+                ToastManager.show('Network error. Please try again.', 'error');
+                console.error(err);
+            }
+        }
+    </script>
+</body>
+
+</html>
